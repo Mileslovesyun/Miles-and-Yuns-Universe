@@ -1,0 +1,9 @@
+pond {"frame":2,"calls":125,"triangles":1190670,"points":12866,"lines":0}
+massing {"frame":2,"calls":125,"triangles":1190670,"points":12866,"lines":0}
+stair {"frame":3,"calls":39,"triangles":400322,"points":6433,"lines":0}
+glass {"frame":4,"calls":35,"triangles":399518,"points":5409,"lines":0}
+east {"frame":6,"calls":91,"triangles":849744,"points":12866,"lines":0}
+north {"frame":8,"calls":276,"triangles":1660446,"points":14000,"lines":480}
+west {"frame":10,"calls":84,"triangles":802204,"points":10818,"lines":0}
+facade {"frame":12,"calls":75,"triangles":814786,"points":10818,"lines":0}
+sample {"frame":12,"calls":75,"triangles":814786,"points":10818,"lines":0}

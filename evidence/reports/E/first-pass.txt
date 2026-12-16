@@ -1,0 +1,21 @@
+pond {"frame":2,"calls":112,"triangles":746518,"points":10566,"lines":0}
+massing {"frame":2,"calls":112,"triangles":746518,"points":10566,"lines":0}
+village {"frame":3,"calls":131,"triangles":824040,"points":6191,"lines":0}
+overlook {"frame":4,"calls":41,"triangles":262058,"points":5283,"lines":0}
+bridge {"frame":6,"calls":113,"triangles":746642,"points":10566,"lines":0}
+terrace {"frame":8,"calls":72,"triangles":498848,"points":10566,"lines":0}
+stair {"frame":9,"calls":34,"triangles":237102,"points":5283,"lines":0}
+glass {"frame":10,"calls":31,"triangles":236298,"points":5283,"lines":0}
+east {"frame":12,"calls":81,"triangles":523304,"points":10566,"lines":0}
+north {"frame":14,"calls":268,"triangles":1334006,"points":13748,"lines":480}
+west {"frame":16,"calls":76,"triangles":475764,"points":10566,"lines":0}
+south {"frame":18,"calls":81,"triangles":523304,"points":10566,"lines":0}
+aerial {"frame":20,"calls":82,"triangles":524196,"points":5966,"lines":0}
+arches {"frame":22,"calls":83,"triangles":524196,"points":10566,"lines":0}
+facade {"frame":24,"calls":68,"triangles":489018,"points":10566,"lines":0}
+sample {"frame":24,"calls":68,"triangles":489018,"points":10566,"lines":0}
+porch {"frame":50,"calls":31,"triangles":235964,"points":5283,"lines":0}
+Door stop 30,26.65,-238.167140000001
+plan {"frame":65,"calls":39,"triangles":262058,"points":0,"lines":0}
+square {"frame":74,"calls":190,"triangles":838690,"points":6191,"lines":288}
+Map, walk, reset and location switch passed

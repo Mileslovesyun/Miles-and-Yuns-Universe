@@ -1,0 +1,162 @@
+{
+  "name": "ashlar",
+  "type": "graph",
+  "label": "ashlar",
+  "node_position": {
+    "x": 0,
+    "y": 0
+  },
+  "parameters": {},
+  "nodes": [
+    {
+      "name": "Courses",
+      "type": "bricks3",
+      "node_position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "bevel": 0.075,
+        "columns": 5,
+        "rows": 10,
+        "corner": 0.24,
+        "pattern": 0,
+        "repeat": 1,
+        "round": 0.04,
+        "row_offset": 0.5,
+        "mortar": 0.027
+      }
+    },
+    {
+      "name": "Grain",
+      "type": "perlin",
+      "node_position": {
+        "x": 0,
+        "y": 400
+      },
+      "parameters": {
+        "scale_x": 8,
+        "scale_y": 8,
+        "iterations": 6,
+        "persistence": 0.72
+      }
+    },
+    {
+      "name": "Relief",
+      "type": "blend",
+      "node_position": {
+        "x": 320,
+        "y": 120
+      },
+      "parameters": {
+        "amount": 0.31,
+        "blend_type": 0
+      }
+    },
+    {
+      "name": "Minerals",
+      "type": "colorize",
+      "node_position": {
+        "x": 640,
+        "y": 0
+      },
+      "parameters": {
+        "gradient": {
+          "type": "Gradient",
+          "interpolation": 1,
+          "points": [
+            {
+              "pos": 0.13,
+              "r": 0.6078431372549019,
+              "g": 0.5333333333333333,
+              "b": 0.4627450980392157,
+              "a": 1
+            },
+            {
+              "pos": 1,
+              "r": 0.9647058823529412,
+              "g": 0.9215686274509803,
+              "b": 0.8470588235294118,
+              "a": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bevels",
+      "type": "normal_map",
+      "node_position": {
+        "x": 640,
+        "y": 300
+      },
+      "parameters": {
+        "param0": 9,
+        "param1": 0.19,
+        "param2": 0,
+        "param4": 0
+      }
+    },
+    {
+      "name": "Material",
+      "type": "material",
+      "node_position": {
+        "x": 950,
+        "y": 100
+      },
+      "parameters": {
+        "size": 9,
+        "metallic": 0,
+        "roughness": 0.83,
+        "normal": 1,
+        "ao": 1,
+        "flags_transparent": false,
+        "albedo_color": {
+          "type": "Color",
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "Grain",
+      "from_port": 0,
+      "to": "Relief",
+      "to_port": 0
+    },
+    {
+      "from": "Courses",
+      "from_port": 0,
+      "to": "Relief",
+      "to_port": 1
+    },
+    {
+      "from": "Relief",
+      "from_port": 0,
+      "to": "Minerals",
+      "to_port": 0
+    },
+    {
+      "from": "Relief",
+      "from_port": 0,
+      "to": "Bevels",
+      "to_port": 0
+    },
+    {
+      "from": "Minerals",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "Bevels",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+pond {"frame":1,"calls":53,"triangles":109892,"points":4600,"lines":0}
+massing {"frame":1,"calls":53,"triangles":109892,"points":4600,"lines":0}
+facade {"frame":2,"calls":25,"triangles":49952,"points":4600,"lines":0}

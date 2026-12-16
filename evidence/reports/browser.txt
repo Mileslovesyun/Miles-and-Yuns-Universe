@@ -1,0 +1,13 @@
+
+> moonpine-christmas@1.0.0 capture
+> node tools/capture.mjs
+
+square {"frame":1,"calls":26,"triangles":59024,"points":0,"lines":0}
+arrival {"frame":2,"calls":20,"triangles":31100,"points":0,"lines":0}
+tree {"frame":3,"calls":21,"triangles":31112,"points":0,"lines":0}
+market {"frame":4,"calls":20,"triangles":31100,"points":0,"lines":0}
+sightline {"frame":5,"calls":18,"triangles":31076,"points":0,"lines":0}
+gateway {"frame":6,"calls":24,"triangles":31104,"points":0,"lines":0}
+plan {"frame":8,"calls":9,"triangles":30924,"points":0,"lines":0}
+Asset retry passed
+Walking and reset passed

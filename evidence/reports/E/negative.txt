@@ -1,0 +1,4 @@
+Missing map rejected as expected
+Mismatched sizes rejected as expected
+Flat map rejected as expected
+Inverted green rejected as expected

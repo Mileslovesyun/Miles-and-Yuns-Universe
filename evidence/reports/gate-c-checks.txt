@@ -1,0 +1,35 @@
+
+> moonpine-christmas@1.0.0 test
+> vitest run && node tools/validate.mjs && node tools/validate.mjs art/blender/square.glb && node tools/validate.mjs public/assets/village/central.glb
+
+
+ RUN  v5.1.2 /workspace/moonpine-christmas
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:25:55
+   Duration  191ms (tests 42%, import 27%, transform 21%, worker 10%)
+
+kit 0 errors 0 warnings 0 info
+art/blender/square.glb 0 errors 0 warnings 32 info
+public/assets/village/central.glb 0 errors 0 warnings 34 info
+
+> moonpine-christmas@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 18 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.85 kB │ gzip:   0.91 kB
+dist/assets/index-Dw0VDwzP.css    1.83 kB │ gzip:   0.84 kB
+dist/assets/index-CBi_S26v.js   663.98 kB │ gzip: 170.75 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 215ms

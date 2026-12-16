@@ -1,0 +1,46 @@
+
+> moonpine-christmas@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.93 kB │ gzip:   0.94 kB
+dist/assets/index-Bf-JYI0c.css    2.15 kB │ gzip:   0.94 kB
+dist/assets/index-35fA_mwm.js   716.49 kB │ gzip: 188.44 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 724ms
+
+> moonpine-christmas@1.0.0 test
+> vitest run && node tools/validate.mjs && node tools/validate.mjs art/blender/square.glb && node tools/validate.mjs public/assets/village/central.glb && node tools/validate.mjs public/assets/castle/moonpine-D.glb
+
+
+ RUN  v5.1.2 /workspace/moonpine-christmas
+
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  18:05:37
+   Duration  2.71s (import 57%, tests 36%, transform 5%, worker 2%)
+
+    Isolate  3 workers spawned · ~455ms startup each (spawn + environment, per file)
+             at least ~911ms faster with isolate: false — reuses workers across files instead of one per file
+
+kit 0 errors 0 warnings 0 info
+art/blender/square.glb 0 errors 0 warnings 38 info
+public/assets/village/central.glb 0 errors 0 warnings 40 info
+public/assets/castle/moonpine-D.glb 0 errors 0 warnings 0 info
+public/assets/village/central.glb: OK
+public/assets/village/cobble-normal.jpg: OK
+public/assets/village/cobble.jpg: OK
+public/assets/village/lime.jpg: OK
+public/assets/village/pinewood.jpg: OK
+public/assets/village/stone-normal.jpg: OK
+public/assets/village/stone.jpg: OK

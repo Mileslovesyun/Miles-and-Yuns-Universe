@@ -1,0 +1,4 @@
+# Moonpine production
+Read docs/MASTER_PLAN.md, PROGRESS.md and APPROVALS.md before changes. The lead owns code, 3D work, integration, evidence and corrections. Respect the six human gates. Stop at each until the user approves. Preserve the original brief in docs/BRIEF.md. Do not reuse another village implementation.
+
+At each stage test the work, record evidence and delegate two independent inspection-only reviews. Use the two project agent definitions or relay their instructions via native delegation. Agents inherit permissions. Check project state for unintended edits. Never infer visual quality from a build. Log missing evidence as NOT VERIFIED. Critical and major issues block progression. Fix, repeat the tests, and have reviewers verify. Track each significant asset separately in ASSET_REGISTER.md.

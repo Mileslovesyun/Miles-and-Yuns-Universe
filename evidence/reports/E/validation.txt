@@ -1,0 +1,36 @@
+Skill metadata OK
+c8e3b6f1993540875d26fe49645c91511bba36cda0412c715bd13249f7141647  /tmp/mm17.tgz
+dd6fc75a33a23b67dc83e0c2f91fab410db9c1393f9bf1a8c022b78e4fc27714  ../.tools/material_maker_1_7_linux/material_maker.x86_64
+078f7ea2a6ebd168affb16285da4660bc1e443f08b8bd93d2b355290dcfda1d7  art/materials/ashlar.ptex
+f67a6018c2e2f7d1a6dcef1168bfa61a33dcb83a8184f004fd3bf63f3875ef99  art/materials/granite.ptex
+5240ccf1568c96eced0fb30cb341e2143f6928ce1ba72652a721dbf9472958e2  art/materials/slate.ptex
+/tmp/six/ashlar_albedo.png PNG 2048x2048 2048x2048+0+0 8-bit sRGB 1.26805MiB 0.000u 0:00.000
+/tmp/six/ashlar_normal.png PNG 2048x2048 2048x2048+0+0 8-bit sRGB 1.97398MiB 0.000u 0:00.000
+/tmp/six/granite_albedo.png PNG 2048x2048 2048x2048+0+0 8-bit sRGB 1.24316MiB 0.000u 0:00.000
+/tmp/six/granite_normal.png PNG 2048x2048 2048x2048+0+0 8-bit sRGB 1.96806MiB 0.000u 0:00.000
+/tmp/six/slate_albedo.png PNG 2048x2048 2048x2048+0+0 8-bit sRGB 1.05492MiB 0.000u 0:00.000
+/tmp/six/slate_normal.png PNG 2048x2048 2048x2048+0+0 8-bit sRGB 2.06962MiB 0.000u 0:00.000
+Three original export sets match
+ashlar (2048, 2048) to 512, +Y, mean color [216.1 202.6 183.9]
+slate (2048, 2048) to 512, +Y, mean color [ 49.2  74.5 109.2]
+granite (2048, 2048) to 512, +Y, mean color [147.6 141.3 135.5]
+Reprocessed maps match
+6970d7198e0bc1cb37f391a2c85ae35e54f0ac0ecb617f877f3c2a989fb423bb  public/assets/castle/maps/ashlar_albedo.png
+827b2a9dc074612ad0402b08e15a86f9dd8233d6c80268bc40ba771bb8f5df23  public/assets/castle/maps/ashlar_normal.png
+995d9542c7f1c64e4fb7fa0401c44a57a9340f80a7fd1db159d8ad42f17b391c  public/assets/castle/maps/granite_albedo.png
+f2bcf4c38f687d66904cd2007882bc4a42f6257f623cc8d6f919f9556664dc05  public/assets/castle/maps/granite_normal.png
+8f2f7417f677f6e559792d2ebede92d319eb7d7e315101bed1af8c76a0b5a02e  public/assets/castle/maps/slate_albedo.png
+d6d019c5ec960539b133f823d5ebe02c50685a408fc9242dce1f07c5cc1032f2  public/assets/castle/maps/slate_normal.png
+public/assets/village/central.glb: OK
+public/assets/village/cobble-normal.jpg: OK
+public/assets/village/cobble.jpg: OK
+public/assets/village/lime.jpg: OK
+public/assets/village/pinewood.jpg: OK
+public/assets/village/stone-normal.jpg: OK
+public/assets/village/stone.jpg: OK
+77c3bdd98a83611dc98bc6a31ef0d474e0cfac20196827a6e82012bab4b16e43  art/materials/exports/ashlar_albedo.png
+b6fcaca19f97aeda8e23f35796f2d35d9e2656588b07d1efd718b8e1aed60a7e  art/materials/exports/ashlar_normal.png
+2268644c5beae0c8b2cb731fd0138fbd66762e59a01d803b632fa423be65e35d  art/materials/exports/granite_albedo.png
+98b9b5a810edc58d7bd80e70cc3ce0bfb469f8fe2c05a1a0bbbe141f82b3d248  art/materials/exports/granite_normal.png
+108a20956704d019a8649fb73ad21ed9248783c2dc757d3829a83e130430b1d0  art/materials/exports/slate_albedo.png
+ed92cb401e099c5864cf4e50e31dc79d3ad3b5ec9237b6289f7ec3576ff24daf  art/materials/exports/slate_normal.png

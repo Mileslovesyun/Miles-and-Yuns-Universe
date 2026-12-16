@@ -1,0 +1,7 @@
+pond {"frame":2,"calls":109,"triangles":524404,"points":9902,"lines":0}
+massing {"frame":2,"calls":109,"triangles":524404,"points":9902,"lines":0}
+village {"frame":3,"calls":131,"triangles":821584,"points":6191,"lines":0}
+bridge {"frame":5,"calls":110,"triangles":524528,"points":9902,"lines":0}
+stair {"frame":6,"calls":33,"triangles":163064,"points":4951,"lines":0}
+facade {"frame":8,"calls":66,"triangles":340942,"points":9902,"lines":0}
+sample {"frame":8,"calls":66,"triangles":340942,"points":9902,"lines":0}

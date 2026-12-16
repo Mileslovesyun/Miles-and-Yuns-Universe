@@ -1,0 +1,12 @@
+# Site plan and circulation
+See evidence/screenshots/plan.png for the orthographic plan, north up. One unit equals one metre, Y up. Negative Z is north. The tree is centered at (0,0) in X,Z. The Blender kit is Z up with glTF axis conversion on export. The runtime layout in src/world/layout.ts holds the dimensioned placement list. Eaves and roof rise are separate. Positive quarter turns face east from south.
+
+The 42 × 42 m square has a 25 m central apron. Two rows of four stalls at X ±15, Z ±3 and ±9 leave 9 m from the tree plinth to each row and 4.5 m between stalls and side facades. Six principal houses and six supporting masses frame the square and approach. Burgundy markers stand 1.72 m tall. The first camera is a raised study only. Walk enters at pedestrian height from an eligible bookmark or starts at (0,1.65,34).
+
+Movement follows the 8 m corridor from Z 44 to −42 and the central 40 × 40 m walkable interior. Walk around either side of the tree at X ±7. Ground is flat with 35 cm horizontal clearance from obstacles. The narrow study boundary will expand at Gate D. Distant steps reserve 90 × 65 m on the hill at (35,25,−245), with a 65 m tower allowance above grade. The approach strip indicates direction only. Terrain profile, bridge, architecture and actual through route await subsequent gates.
+
+## Gate D extension
+The preceding limits describe the Gate B study. The new route starts at Z −47, passes the western overlook at (−10,10.4,−105), and reaches the level bridge at (30,20,−173). The deck ends at Z −209. The lower platform is 20 m above the square. Two flights of 14 risers with a 2 m landing climb to 25 m. A smooth camera ramp follows the treads to within one riser. Walkers can cross the upper terrace and go under the porch to the closed outer door. The hilltop residence supersedes the provisional 65 m allowance. See CASTLE.md for its current dimensions.
+
+## Gate F • Guided walk
+The route starts at (0, 18) in X,Z, bends east around the tree to X 7.15 and rejoins the street axis. It samples the walkable road at 0.1 m intervals in Z, follows the bridge and stairs, and ends on the terrace at (30, −232.4). Cumulative 3D distance controls progress in either direction. The camera travels at 4.25 m/s of simulation time with an eye height of 1.65 m. The guide looks eight metres ahead and blends toward the final sightline. Walking uses the same ground height.

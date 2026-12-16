@@ -1,0 +1,4 @@
+village {"frame":3,"calls":137,"triangles":919532,"points":7246,"lines":0}
+overlook {"frame":4,"calls":50,"triangles":469974,"points":5440,"lines":0}
+bridge {"frame":6,"calls":131,"triangles":1252898,"points":10849,"lines":0}
+arches {"frame":8,"calls":101,"triangles":940028,"points":10880,"lines":0}

@@ -1,0 +1,23 @@
+
+> moonpine-christmas@1.0.0 capture:castle
+> node tools/castle.mjs
+
+pond {"frame":1,"calls":47,"triangles":102932,"points":4600,"lines":0}
+massing {"frame":1,"calls":47,"triangles":102932,"points":4600,"lines":0}
+village {"frame":2,"calls":131,"triangles":821584,"points":6191,"lines":0}
+overlook {"frame":3,"calls":28,"triangles":70888,"points":4600,"lines":0}
+bridge {"frame":4,"calls":47,"triangles":102932,"points":4600,"lines":0}
+terrace {"frame":5,"calls":23,"triangles":46756,"points":4600,"lines":0}
+stair {"frame":6,"calls":22,"triangles":46472,"points":4600,"lines":0}
+glass {"frame":7,"calls":19,"triangles":45668,"points":4600,"lines":0}
+east {"frame":8,"calls":28,"triangles":70888,"points":4600,"lines":0}
+north {"frame":9,"calls":173,"triangles":484920,"points":6191,"lines":480}
+west {"frame":10,"calls":25,"triangles":47056,"points":4600,"lines":0}
+south {"frame":11,"calls":28,"triangles":70888,"points":4600,"lines":0}
+aerial {"frame":12,"calls":28,"triangles":70888,"points":4600,"lines":0}
+arches {"frame":13,"calls":28,"triangles":70888,"points":4600,"lines":0}
+porch {"frame":34,"calls":19,"triangles":45334,"points":4600,"lines":0}
+Door stop 30,26.65,-238.628740000001
+plan {"frame":50,"calls":27,"triangles":70888,"points":0,"lines":0}
+square {"frame":58,"calls":190,"triangles":836234,"points":6191,"lines":288}
+Map, walk, reset and location switch passed

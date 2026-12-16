@@ -1,0 +1,32 @@
+{
+  "name": "moonpine-christmas",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "vitest run && node tools/validate.mjs && node tools/validate.mjs art/blender/square.glb && node tools/validate.mjs public/assets/village/central.glb && node tools/validate.mjs public/assets/castle/moonpine-D.glb",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "capture": "node tools/capture.mjs",
+    "kit": "blender -b -t 2 --factory-startup --python-exit-code 1 -P art/scripts/kit.py",
+    "square": "bash tools/square.sh 8",
+    "castle": "blender -b -t 2 --factory-startup --python-exit-code 1 -P art/scripts/moonpine.py && node tools/validate.mjs public/assets/castle/moonpine-D.glb",
+    "capture:castle": "node tools/castle.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,1 @@
+art/blender/square.glb 0 errors 0 warnings 38 info

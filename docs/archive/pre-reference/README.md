@@ -1,0 +1,1 @@
+Historical Gate D studies prepared before the seven exterior references arrived. These are superseded and are not the approved Moonpine Castle. No 3D castle had been authored at this point. See docs/CASTLE.md for the current design.

@@ -1,0 +1,10 @@
+chromium 156.0.8078.79
+mobile 72.2,28.6,-167.42 {"frame":5,"calls":131,"triangles":1226378,"points":9866,"lines":0}
+mobile-tour -9.114539148511154,10.564670362986915,-93.84867772261393 {"frame":7,"calls":206,"triangles":847918,"points":4722,"lines":480}
+Touch slider and walking pad PASS
+Failed to load resource: net::ERR_FAILED
+TypeError: Failed to fetch
+    at Es.load (http://127.0.0.1:3000/assets/index-CwfHyUMa.js:5:26103)
+    at kf.load (http://127.0.0.1:3000/assets/index-CwfHyUMa.js:4266:2316)
+    at http://127.0.0.1:3000/assets/i
+Intentional castle load failure and recovery PASS

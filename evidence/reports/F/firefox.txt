@@ -1,0 +1,13 @@
+firefox 162.0
+Square rendered while castle GLB held
+square 5,9.5,21 {"frame":2,"calls":196,"triangles":934182,"points":5746,"lines":288}
+forest -1.360096964932933,3.7305997350115834,-60.94511186813473 {"frame":10,"calls":52,"triangles":486562,"points":4155,"lines":0}
+Free walk button 308 -1.360096964932933,3.7305997350115834,-60.94511186813473 PASS
+Free walk keyboard 857 30,21.65,-194.42112625225 PASS
+Free walk drag 963 30,23.63931146322802,-222.97862292645604 PASS
+light -9.75297411057601,11.609098481709893,-99.18504648634757 {"frame":27,"calls":50,"triangles":469974,"points":1864,"lines":0}
+high 30,21.65,-195.2426482166259 {"frame":31,"calls":129,"triangles":1221102,"points":12866,"lines":0}
+castle 72.2,28.6,-167.42 {"frame":35,"calls":95,"triangles":884560,"points":12866,"lines":0}
+Free walk button 440 2.5316554102967146,14.161862382651721,-123.61734083616359 PASS
+return -9.34315328741343,10.895541292569964,-95.44170097530073 {"frame":42,"calls":209,"triangles":847958,"points":6222,"lines":480}
+Round trip, slider, motion, settings, handoff and console PASS

@@ -1,0 +1,106 @@
+# Asset register
+Original sources only. No third-party models or maps shipped. Palette board in art/references/direction.svg. Geometry generated from art/scripts/kit.py into art/blender/kit.blend and public/assets/kit.glb. Khronos validation clean. Generated unit meshes serve as massing proxies only. No acquired license obligations for these original works.
+
+Stages 1 concept, 2 dimensions and 3 massing are submitted for Gate B. Each row needs separate records for stages 4 structure, 5 secondary forms, 6 details, 7 UV and export, 8 materials, 9 lighting, 10 integration, 11 polish. Dashes mean work has not started.
+
+| Asset | 1–3 evidence | 4–11 |
+|---|---|---|
+| Square | Site plan, square and all five pedestrian views | — |
+| Gingerbread Bakery | Direction board 1, houses[0] | — |
+| Lantern Inn | Board 2, houses[3] | — |
+| Toymaker | Board 3, houses[4] | — |
+| Christmas Florist | Board 4, houses[1] | — |
+| Alpine Guesthouse | Board 5, houses[6] | — |
+| Clockmaker | Board 6, houses[5] | — |
+| Central fir | ART_DIRECTION, layout, tree.png | — |
+| Market kit | ART_DIRECTION, layout, market.png | — |
+| Bridge, castle and components | Awaiting C, reserve only | — |
+
+For future acquisitions record author, source URL, retrieval date, distribution rights, attribution, format, dimensions, edits, runtime path and both verdicts. Evaluate ambientCG Snow 001 and Paving Stones 036, and Quaternius Ultimate Stylized Nature before adoption.
+
+## Gate C production record
+The table above preserves the B checkpoint. Stage 4–8 studies for the reference bakery and the expanded square are in evidence/C, numbered by stage. Assets were reviewed in coordinated stage batches. Every house uses its own parameter row in art/houses.json and a distinct named plaster material. World-space tiled UVs intentionally overlap for shared surfaces. There is no lightmap bake.
+
+| Asset | 4 shell | 5 forms | 6 detail | 7–8 preparation and surfaces | 9–11 runtime evidence |
+|---|---|---|---|---|---|
+| Square | Approved perimeter | Routes and apron | Benches, lamps, fences | Tiled stone, snow and cobbles | square, arrival and plan |
+| Bakery | Gabled ochre shell | Wide bays and door | Loaves, shutters, wreath | Bakery reference GLB, pinewood and lime | bakery |
+| Lantern Inn | High gable | Gallery | Balcony rails | Shared timber and tinted plaster | square, plan |
+| Toymaker | Rose gable | Shop bays | Striped canopy | Tinted plaster, green shutters | gateway, plan |
+| Florist | Low hip | Dormers | Striped canopy | Lime and slate colors | market, square |
+| Alpine Guesthouse | Hip | Paired dormers | Loggia rails | Snow cap and timber | gateway, plan |
+| Clockmaker | Tall gable | Attic bay | Clock face, ticks and hands | Iron, warm plaster | clock |
+| Supporting six | Varied shells | Bays and chimneys | Signs and shutters | Per-house tints | arrival, gateway, plan |
+| Fir | Trunk and tiers | Asymmetric branches | Ornaments, star, gifts | Tiled snow and foliage variants | tree, square |
+| Stalls | Timber frames | Shelves and counters | Lit garlands and four merchandise families | Pinewood and seasonal finishes | market, square |
+
+All square geometry and six tile maps are original. No third-party art added. Source exports in art/blender, production asset public/assets/village/central.glb. Close views of every individual elevation have not been reviewed separately.
+
+## Gate C refinement
+The approved dimensions remain unchanged. The village polish pass uses the established stage 1–5 palette, locations, building shells and shelf dimensions. The west snowman is a small dressing prop at X −6, Z 13. All additions are original, with no new downloads.
+- Stage 6 adds gable trim, lighting fixtures, corner stones, ornaments, ribbon loops and tails, scalloped greenery, eight merchandise arrangements and inset counter panels. The expanded Blender scene is authoritative for these refinements. The individual bakery file remains the previous reference sample.
+- Stages 7–8 reuse the metre-based surface projection and add enamel, foil, icing, cocoa and ribbon colors. Texture coordinates can span multiple tiles. Meshopt uses 16-bit positions to preserve small decorations.
+- Stages 9–11 use the existing warm lighting, new lamp greenery, cup steam, street frost mask, paving inlay and nearby snowy fir branches. See evidence/refined for the review gallery and evidence/reports/refined.txt for browser measurements.
+
+## Gate D • Stages 1–3
+All new geometry is original. The seven user images establish the approved final exterior. No external art or reference image is embedded in the runtime. The numbered rows below correspond to separate subjects for future review. See the Gate E continuation below for stages 4–11.
+
+| Asset | 1 • Reference | 2 • Placement | 3 • Blockout evidence in evidence/D |
+|---|---|---|---|
+| Castle composition | Image 1 and castle.png | Upper terrace in site.png | massing, south, north, aerial |
+| West tower and spire | Images 1, 2, 5 | West of the porch axis | massing, west |
+| Main gable | Image 1 | Projects from the cross ridge | south, terrace |
+| West connecting residence | Images 1, 2 | Recessed beside west spire | bridge, west |
+| Rear hall and gable | Images 3, 4, 7 | North of the main gable | north, aerial |
+| East gallery and crosswing | Images 1, 5 | Behind rotunda and pavilion | east, aerial |
+| Projecting garden bay | Images 1, 5 | Between gable and rotunda | terrace, south |
+| Round tower and glazed crown | Images 1, 7 | Right flank | massing, east |
+| Conservatory | Images 1, 5 | Ground floor at east end | glass, east |
+| Porch and entrance | Images 1, 6 | Offset to stair axis | stair, porch |
+| Terraces and stairs | Image 1 | 5 m rise to porch | bridge, stair, plan |
+| Pond | Image 1 | One oval east of ascent | massing, aerial |
+| Three-span bridge | Site approach | 36 m deck at +20 m | arches, bridge |
+| Hill road and overlook | Village sightline | Curved west then east | village, overlook |
+
+The editable castle source is art/blender/moonpine-D.blend, generated by art/scripts/moonpine.py. The runtime model is public/assets/castle/moonpine-D.glb. The site meshes and glazed study material are in src/world/approach.ts and src/world/castle.ts. The independent verdicts and corrections are in docs/reviews/GATE_D.md.
+
+## Gate E • Exterior finish
+The table continues the corresponding Gate D assets. Refer to [stage evidence and corrections](reviews/GATE_E.md). Final image names below have prefix 11 in evidence/E. Procedural detail runs after the approved GLB loads.
+
+| Asset | 4–6 • Form and trim | 7–8 • Surface | 9–10 • Lighting and integration | 11 • Inspection |
+|---|---|---|---|---|
+| Castle | Joined roofs, bands and trim | Metre projections, ivory wash | Batches and distance visibility | massing, aerial |
+| West tower | Spire, corbels, openings, balcony | Cylindrical stone and slate | Lanterns, lit lancets | west, sample |
+| Main gable | Verge, ridge, paired arches | Lime wash and slate | Decorated balconies and varied glazing | sample, south |
+| West residence | Dormers and recessed bays | Pitched roof UVs | Warm apertures | west |
+| Rear hall | Gable and spaced windows | Stone and slate | Window emission | north |
+| East gallery | Crosswing and openings | Stone and slate | Integrated windows | east |
+| Garden bay | Framed stacked openings | Pale surrounds and iron | Garland lights | terrace |
+| Rotunda | Cornice, tower windows, ribs | Curved stone, retained glazing | Sorted crown and highlights | massing, east |
+| Conservatory | Mullions, open rings and planters | Transparent roof and walls | Hanging lamps | glass |
+| Entrance | Columns, arch, shield, paired doors | Stained wood, iron and gold | Mounted lamps and door stop | stair, porch |
+| Stair and terraces | Two flights, rails, banks | Stone treads and snow | Post lights and walk margins | stair, plan |
+| Pond | Rim and two crystal groups | Snow, ice and crystal facets | Rippled reflection and exclusion ellipse | terrace, massing |
+| Bridge | Spans, snow caps and posts | Existing masonry and snow | Lamp rhythm and reset | arches, bridge |
+| Hill approach | Existing road, firs, valley backdrop | Snow fans and winter foliage | Distant silhouette and valley lights | overlook, village |
+
+### Gate E garden refinement
+| Asset | Change | Review evidence in evidence/E/gardens |
+|---|---|---|
+| Conservatory | Folded palm fronds, terracotta planters, blossoms, suspended baskets and more transparent glass | glass.png |
+| Stair planting | Mounted urns, snowy foliage and illuminated garlands on both flights | stair.png |
+| Outer promenade | Snow-capped extension, continuous paving, railing lamps and side beds | east.png, west.png, north.png, start.png |
+| On-foot controls | Garden walk entry, touch pad and keyboard steering | touch.png and evidence/reports/E/garden-walk.txt |
+
+### Gate F additions and revisions
+See reviews/GATE_F.md for stages 1–11. No changes to the exported village or castle files.
+
+| Asset | Construction and review | Evidence in evidence/F |
+|---|---|---|
+| Uphill road | Existing profile with metre-scaled cobble and normal map | chromium-forest.png |
+| Stone bridge | Retained arches and deck, updated UVs and stone | arches.png, bridge.png |
+| Fir stands | Shared evergreen crowns and instanced trunks | overlook.png |
+| Snowbanks | Variable drifts fitted to both shoulders | chromium-return.png |
+| Lantern posts | Iron, gold and warm panes placed outside the walking bounds | chromium-forest.png |
+| Western overlook | Fence and open approach to the sightline | overlook.png, chromium-light.png |
+| Guided path | Bidirectional distance samples with on-foot handoff | chromium-high.png, ../reports/F/tests.txt |

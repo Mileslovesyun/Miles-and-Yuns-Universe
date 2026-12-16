@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Moonpine Castle &amp; Christmas Village</title>
+  </head>
+  <body>
+    <canvas
+      aria-label="Three-dimensional model of Moonpine Castle and Central Square"
+    ></canvas>
+    <header>
+      <div class="brand">
+        <svg
+          width="40"
+          height="46"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          viewBox="0 0 40 46"
+        >
+          <path
+            d="M20 0v10M15 5h10M20 11L10 24h5L5 36h30L25 24h5Z M20 36v8M13 44h14"
+          />
+        </svg>
+        <div>Moonpine<small>CHRISTMAS VILLAGE</small></div>
+      </div>
+      <nav>
+        <button
+          id="options"
+          aria-label="Display settings"
+          aria-haspopup="dialog"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h5m4 0h9M3 17h10m4 0h4" />
+            <circle cx="10" cy="7" r="2.4" />
+            <circle cx="15" cy="17" r="2.4" />
+          </svg>
+        </button>
+        <button id="location">Castle</button>
+        <button id="plan">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16" /></svg
+          >Site plan</button
+        ><button id="walk">
+          <svg viewBox="0 0 24 24">
+            <circle cx="14" cy="4" r="2" />
+            <path
+              d="M5 13l2-4 5-2 4 5 4 1m-8-6-2 7 5 3 1 5m-6-8-2 5-4 2"
+            /></svg
+          >Walk
+        </button>
+      </nav>
+    </header>
+    <footer>
+      <div>
+        <small id="tag">MOONPINE　/　WINTER EVENING</small>
+        <h1 aria-live="polite">Central Square</h1>
+        <p id="hint">Drag to look around　·　Use ← → to change view</p>
+      </div>
+      <div id="routes">
+        <button id="journey">Walk to castle</button>
+        <button id="garden" hidden>Garden walk</button>
+        <div id="switcher">
+          <button aria-label="Previous view">←</button><span id="count"></span
+          ><button aria-label="Next view">→</button>
+        </div>
+      </div>
+      <div id="travel" hidden>
+        <button id="pause">Pause</button>
+        <input
+          id="progress"
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          aria-label="Journey progress"
+        />
+        <button id="free">Free walk</button>
+      </div>
+      <div id="steps" hidden aria-label="Walk controls">
+        <button data-key="KeyW" aria-label="Walk forward">↑</button>
+        <button data-key="KeyA" aria-label="Step left">←</button>
+        <button data-key="KeyS" aria-label="Walk backward">↓</button>
+        <button data-key="KeyD" aria-label="Step right">→</button>
+      </div>
+    </footer>
+    <dialog aria-labelledby="display-title">
+      <form method="dialog">
+        <h2 id="display-title">Display settings</h2>
+        <label
+          >Graphics
+          <select id="quality">
+            <option value="low">Light</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="high">High</option>
+          </select></label
+        >
+        <label>Falling snow <input id="snow" type="checkbox" checked /></label>
+        <label>Reduce motion <input id="reduce" type="checkbox" /></label>
+        <p>
+          Use WASD or the pad to walk. Drag to look, or use the arrow keys to
+          turn. Shift speeds up walking. R resets your position and Esc leaves
+          the walk.
+        </p>
+        <button>Done</button>
+      </form>
+    </dialog>
+    <div id="loading" role="status" hidden>Preparing the castle…</div>
+    <div id="status" role="status">Preparing Moonpine…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
