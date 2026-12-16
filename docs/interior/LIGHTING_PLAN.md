@@ -1,0 +1,6 @@
+# Winter light
+Use a single manual 24-hour controller. Day 12, sunset 17, evening 18 and night 23 are initial art anchors. At evening return all saved Gate F values exactly. Interpolate sky, solar and lunar directions, key, hemisphere, fog, snow brightness, shadows, pond and glazing reflections. Keep the facade windows opaque. Update environment uniforms and invalidate static shadows when the sun, door or quality changes.
+
+Exclude snow particles spatially from enclosed room volumes even when seen from the porch. Apply indoor atmosphere to interior surfaces only. Use room-level indirect fill for perceived daylight behind opaque windows, baked gradients, emissive panels and a small pooled set of nearby local lights. Prevent exterior fill and interior shadows from leaking through walls. Never switch off a visible room by camera position alone.
+
+Warm chandelier in the entry, low amber simulated hearths, task lighting in kitchen and library, warmer soft bedroom and intimate memory lighting. Cool moonlight in dome with warm instruments below and original pavilion lanterns. At Stage 7 inspect transitions looking in and out, stair turns, glass sorting, enclosed fog suppression and evening reference at each camera. Leave costly effects off pending comparison.

@@ -1,0 +1,179 @@
+{
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "glass-tower": {
+    "v": [
+      56,
+      41,
+      -222,
+      45.3,
+      40,
+      -240.6,
+      50
+    ],
+    "stats": {
+      "frame": 3,
+      "calls": 73,
+      "triangles": 740576,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 158,
+      "textures": 31
+    }
+  },
+  "glass-tower-probe": {
+    "v": [
+      56,
+      41,
+      -222,
+      45.3,
+      40,
+      -240.6,
+      50
+    ],
+    "stats": {
+      "frame": 4,
+      "calls": 41,
+      "triangles": 399674,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 160,
+      "textures": 31
+    }
+  },
+  "glass-room": {
+    "v": [
+      52,
+      27.4,
+      -230.5,
+      51.6,
+      28.1,
+      -241,
+      48
+    ],
+    "stats": {
+      "frame": 5,
+      "calls": 36,
+      "triangles": 399518,
+      "points": 3909,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 160,
+      "textures": 31
+    }
+  },
+  "glass-room-probe": {
+    "v": [
+      52,
+      27.4,
+      -230.5,
+      51.6,
+      28.1,
+      -241,
+      48
+    ],
+    "stats": {
+      "frame": 6,
+      "calls": 42,
+      "triangles": 399590,
+      "points": 3909,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 164,
+      "textures": 31
+    }
+  },
+  "dome-detail": {
+    "v": [
+      53,
+      44,
+      -234,
+      45.3,
+      41.8,
+      -240.6,
+      34
+    ],
+    "stats": {
+      "frame": 7,
+      "calls": 36,
+      "triangles": 399268,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 164,
+      "textures": 31
+    }
+  },
+  "dome-detail-probe": {
+    "v": [
+      53,
+      44,
+      -234,
+      45.3,
+      41.8,
+      -240.6,
+      34
+    ],
+    "stats": {
+      "frame": 8,
+      "calls": 38,
+      "triangles": 399292,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 164,
+      "textures": 31
+    }
+  },
+  "garden-detail": {
+    "v": [
+      59,
+      27,
+      -238,
+      52,
+      26.5,
+      -240.5,
+      46
+    ],
+    "stats": {
+      "frame": 9,
+      "calls": 39,
+      "triangles": 399554,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 164,
+      "textures": 31
+    }
+  },
+  "garden-detail-probe": {
+    "v": [
+      59,
+      27,
+      -238,
+      52,
+      26.5,
+      -240.5,
+      46
+    ],
+    "stats": {
+      "frame": 10,
+      "calls": 45,
+      "triangles": 399626,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 164,
+      "textures": 31
+    }
+  }
+}

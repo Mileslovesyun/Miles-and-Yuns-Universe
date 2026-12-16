@@ -1,0 +1,6 @@
+# Recovery record
+Original /workspace/moonpine-christmas was an unborn local repository. Preserve it unchanged. The approved source and independent /workspace/recovery/Moonpine-Gate-F-Approved.zip both match SHA-256 81e11a29cd21620757db015acc9bcc2eef9194d175fc5cbb3d6bbf9615eb05d4. Both passed CRC and unique safe path checks. All 334 restored files matched the live originals byte for byte.
+
+Baseline 0ab427a on main is tagged gate-f-exterior-approved. Development branch interior/development contains separate audit input commit 60e3997. Original art provenance is in the asset register. Manifest ISC, Three.js MIT. Preserve third-party license notices in the lockfile and tooling. No private key, common token pattern or .env file found by baseline scan. Dependencies, builds, caches and environment files excluded. No remote configured.
+
+Restore into a new empty directory. Check the ZIP digest and member paths, extract its moonpine-christmas subtree, compare every relative path and byte with the baseline tree, install locked tools, build and test. For later milestones restore a new clone from a verified local bundle and check out the desired tag there. Preserve the source archive and original checkout. No destructive cleanup, reset, force push or unapproved remote.

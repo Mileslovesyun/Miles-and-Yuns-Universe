@@ -104,3 +104,6 @@ See reviews/GATE_F.md for stages 1–11. No changes to the exported village or c
 | Lantern posts | Iron, gold and warm panes placed outside the walking bounds | chromium-forest.png |
 | Western overlook | Fence and open approach to the sightline | overlook.png, chromium-light.png |
 | Guided path | Bidirectional distance samples with on-foot handoff | chromium-high.png, ../reports/F/tests.txt |
+
+## Interior 01
+Survey only. No changes to approved exterior assets. See interior/ROOM_SCHEDULE.md for 01–20 and the seven balcony candidates. Separate measured records for house shell 00–22, west tower 23–25, rotunda 26–31, conservatory 32–36, porch 37–46 and terrace 47–59 remain in interior-audit/inspection/components.md. All new architectural assets awaiting greybox.
