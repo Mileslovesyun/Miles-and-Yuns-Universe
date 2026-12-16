@@ -1,0 +1,4 @@
+77c3bdd98a83611dc98bc6a31ef0d474e0cfac20196827a6e82012bab4b16e43  /tmp/tmp.aSphZSOEYE/out/ashlar_albedo.png
+b6fcaca19f97aeda8e23f35796f2d35d9e2656588b07d1efd718b8e1aed60a7e  /tmp/tmp.aSphZSOEYE/out/ashlar_normal.png
+77c3bdd98a83611dc98bc6a31ef0d474e0cfac20196827a6e82012bab4b16e43  ../../art/materials/exports/ashlar_albedo.png
+b6fcaca19f97aeda8e23f35796f2d35d9e2656588b07d1efd718b8e1aed60a7e  ../../art/materials/exports/ashlar_normal.png

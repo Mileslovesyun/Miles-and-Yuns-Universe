@@ -1,0 +1,20 @@
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) 3650.2000000029802 10332.29999999702 144
+square 144 [ 14.200000002980232, 4101.9000000059605 ]
+approach 97 [ 9, 4119.5999999940395 ]
+entrance 35 [ 7.700000002980232, 7405.20000000298 ]
+close 78 [ 5.700000002980232, 3221.7000000029802 ]
+aerial 102 [ 6.200000002980232, 3348 ]
+front 96 undefined
+rear 195 undefined
+left 84 undefined
+right 95 undefined
+main-gable 39 undefined
+left-spire 39 undefined
+glass-tower 39 undefined
+glass-room 36 undefined
+evening 95 undefined
+from-square 137 undefined
+inside-hall 68 undefined
+inside-glass 271 undefined
+inside-dome 189 undefined
+inside-west 268 undefined

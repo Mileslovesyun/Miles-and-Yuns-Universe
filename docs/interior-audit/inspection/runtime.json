@@ -1,0 +1,3241 @@
+{
+  "squareTime": 3650.2000000029802,
+  "readyTime": 10332.29999999702,
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "tone": 0,
+  "exposure": 1,
+  "space": "srgb",
+  "geometryCount": 188,
+  "materials": [
+    {
+      "id": 0,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.95,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 1,
+      "zone": "world",
+      "name": "stone",
+      "type": "MeshStandardMaterial",
+      "color": "9a8786",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.4,
+      "maps": {
+        "map": 0,
+        "normalMap": 1
+      }
+    },
+    {
+      "id": 2,
+      "zone": "world",
+      "name": "plaster.0",
+      "type": "MeshStandardMaterial",
+      "color": "e5ac8a",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 3,
+      "zone": "world",
+      "name": "wood",
+      "type": "MeshStandardMaterial",
+      "color": "582c27",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 3
+      }
+    },
+    {
+      "id": 4,
+      "zone": "world",
+      "name": "roof",
+      "type": "MeshStandardMaterial",
+      "color": "2d415e",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 5,
+      "zone": "world",
+      "name": "snow",
+      "type": "MeshStandardMaterial",
+      "color": "e5eeff",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 6,
+      "zone": "world",
+      "name": "brick",
+      "type": "MeshStandardMaterial",
+      "color": "9a4936",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.4,
+      "maps": {
+        "map": 0,
+        "normalMap": 1
+      }
+    },
+    {
+      "id": 7,
+      "zone": "world",
+      "name": "glass",
+      "type": "MeshStandardMaterial",
+      "color": "ffba52",
+      "rough": 0.29,
+      "metal": 0,
+      "em": "ff8526",
+      "intensity": 0.93,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 8,
+      "zone": "world",
+      "name": "oak",
+      "type": "MeshStandardMaterial",
+      "color": "9a4d2a",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 3
+      }
+    },
+    {
+      "id": 9,
+      "zone": "world",
+      "name": "green",
+      "type": "MeshStandardMaterial",
+      "color": "357767",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 3
+      }
+    },
+    {
+      "id": 10,
+      "zone": "world",
+      "name": "iron",
+      "type": "MeshStandardMaterial",
+      "color": "1f2c47",
+      "rough": 0.32,
+      "metal": 0.55,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 11,
+      "zone": "world",
+      "name": "amber",
+      "type": "MeshStandardMaterial",
+      "color": "ff9632",
+      "rough": 0.29,
+      "metal": 0,
+      "em": "ff8526",
+      "intensity": 0.93,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 12,
+      "zone": "world",
+      "name": "gold",
+      "type": "MeshStandardMaterial",
+      "color": "ffc264",
+      "rough": 0.32,
+      "metal": 0.55,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 13,
+      "zone": "world",
+      "name": "pine",
+      "type": "MeshStandardMaterial",
+      "color": "125340",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 14,
+      "zone": "world",
+      "name": "red",
+      "type": "MeshStandardMaterial",
+      "color": "9e212d",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 15,
+      "zone": "world",
+      "name": "bread",
+      "type": "MeshStandardMaterial",
+      "color": "e59540",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 16,
+      "zone": "world",
+      "name": "cream",
+      "type": "MeshStandardMaterial",
+      "color": "fff0c0",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 17,
+      "zone": "world",
+      "name": "velvet",
+      "type": "MeshStandardMaterial",
+      "color": "be0a23",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "9b0715",
+      "intensity": 0.4,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 18,
+      "zone": "world",
+      "name": "crimson",
+      "type": "MeshStandardMaterial",
+      "color": "e72434",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "9b0715",
+      "intensity": 0.4,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 19,
+      "zone": "world",
+      "name": "wine",
+      "type": "MeshStandardMaterial",
+      "color": "760e1f",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 20,
+      "zone": "world",
+      "name": "foil",
+      "type": "MeshStandardMaterial",
+      "color": "ffbe40",
+      "rough": 0.32,
+      "metal": 0.55,
+      "em": "fc8a29",
+      "intensity": 0.33,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 21,
+      "zone": "world",
+      "name": "light",
+      "type": "MeshStandardMaterial",
+      "color": "fff7b1",
+      "rough": 0.29,
+      "metal": 0,
+      "em": "ffda76",
+      "intensity": 2.2,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 22,
+      "zone": "world",
+      "name": "spruce",
+      "type": "MeshStandardMaterial",
+      "color": "0a4334",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 23,
+      "zone": "world",
+      "name": "plaster.1",
+      "type": "MeshStandardMaterial",
+      "color": "f4d5a5",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 24,
+      "zone": "world",
+      "name": "dim",
+      "type": "MeshStandardMaterial",
+      "color": "ea7322",
+      "rough": 0.29,
+      "metal": 0,
+      "em": "ac4b21",
+      "intensity": 0.47,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 25,
+      "zone": "world",
+      "name": "plaster.2",
+      "type": "MeshStandardMaterial",
+      "color": "c57e71",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 26,
+      "zone": "world",
+      "name": "plaster.3",
+      "type": "MeshStandardMaterial",
+      "color": "f0c99c",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 27,
+      "zone": "world",
+      "name": "plaster.4",
+      "type": "MeshStandardMaterial",
+      "color": "bd8f89",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 28,
+      "zone": "world",
+      "name": "plaster.5",
+      "type": "MeshStandardMaterial",
+      "color": "b0766d",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 29,
+      "zone": "world",
+      "name": "plaster.6",
+      "type": "MeshStandardMaterial",
+      "color": "efb890",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 30,
+      "zone": "world",
+      "name": "plaster.7",
+      "type": "MeshStandardMaterial",
+      "color": "efd7b1",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 31,
+      "zone": "world",
+      "name": "plaster.8",
+      "type": "MeshStandardMaterial",
+      "color": "eec191",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 32,
+      "zone": "world",
+      "name": "plaster.9",
+      "type": "MeshStandardMaterial",
+      "color": "b77868",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 33,
+      "zone": "world",
+      "name": "plaster.10",
+      "type": "MeshStandardMaterial",
+      "color": "ca9481",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 34,
+      "zone": "world",
+      "name": "plaster.11",
+      "type": "MeshStandardMaterial",
+      "color": "e6b991",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "id": 35,
+      "zone": "world",
+      "name": "sky",
+      "type": "MeshStandardMaterial",
+      "color": "7694af",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 36,
+      "zone": "world",
+      "name": "icing",
+      "type": "MeshStandardMaterial",
+      "color": "fff2db",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 37,
+      "zone": "world",
+      "name": "cocoa",
+      "type": "MeshStandardMaterial",
+      "color": "4a1b10",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 38,
+      "zone": "world",
+      "name": "tip",
+      "type": "MeshStandardMaterial",
+      "color": "326554",
+      "rough": 0.8199999928474426,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 39,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 40,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 41,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 4
+      }
+    },
+    {
+      "id": 42,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 5
+      }
+    },
+    {
+      "id": 43,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 6
+      }
+    },
+    {
+      "id": 44,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 7
+      }
+    },
+    {
+      "id": 45,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 8
+      }
+    },
+    {
+      "id": 46,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 9
+      }
+    },
+    {
+      "id": 47,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 10
+      }
+    },
+    {
+      "id": 48,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 11
+      }
+    },
+    {
+      "id": 49,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 12
+      }
+    },
+    {
+      "id": 50,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 13
+      }
+    },
+    {
+      "id": 51,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 14
+      }
+    },
+    {
+      "id": 52,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 15
+      }
+    },
+    {
+      "id": 53,
+      "zone": "world",
+      "name": "",
+      "type": "ShaderMaterial",
+      "side": 0,
+      "transparent": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "maps": {}
+    },
+    {
+      "id": 54,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": true,
+      "opacity": 0.52,
+      "depthWrite": false,
+      "maps": {
+        "map": 16
+      }
+    },
+    {
+      "id": 55,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 56,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 57,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 58,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 59,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 60,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 61,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 62,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 63,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 64,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 65,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 66,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 67,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 68,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 69,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 70,
+      "zone": "world",
+      "name": "",
+      "type": "LineBasicMaterial",
+      "color": "222337",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 71,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "9c5532",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 72,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "e5efff",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 73,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "175143",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 74,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "df122e",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 75,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "222337",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 76,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "dda349",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 77,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffecac",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 78,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "222337",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 79,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "e5efff",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 80,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "dda349",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 81,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffecac",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 82,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "9c5532",
+      "rough": 0.77,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 83,
+      "zone": "world",
+      "name": "",
+      "type": "ShaderMaterial",
+      "side": 0,
+      "transparent": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "maps": {}
+    },
+    {
+      "id": 84,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 17
+      }
+    },
+    {
+      "id": 85,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 18
+      }
+    },
+    {
+      "id": 86,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 19
+      }
+    },
+    {
+      "id": 87,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 20
+      }
+    },
+    {
+      "id": 88,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 21
+      }
+    },
+    {
+      "id": 89,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 22
+      }
+    },
+    {
+      "id": 90,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 23
+      }
+    },
+    {
+      "id": 91,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffffff",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {
+        "map": 24
+      }
+    },
+    {
+      "id": 92,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.86,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 93,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "9da0b4",
+      "rough": 0.72,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.37,
+      "maps": {
+        "map": 25,
+        "normalMap": 26
+      }
+    },
+    {
+      "id": 94,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "9da0b4",
+      "rough": 0.72,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.37,
+      "maps": {
+        "map": 25,
+        "normalMap": 26
+      }
+    },
+    {
+      "id": 95,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "b9adac",
+      "rough": 0.72,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.37,
+      "maps": {
+        "map": 25,
+        "normalMap": 26
+      }
+    },
+    {
+      "id": 96,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.94,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 97,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "b1aeba",
+      "rough": 0.82,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.27,
+      "maps": {
+        "map": 25,
+        "normalMap": 26
+      }
+    },
+    {
+      "id": 98,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 99,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "543931",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 100,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "afa69f",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 0
+      }
+    },
+    {
+      "id": 101,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "aaa4af",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 25
+      }
+    },
+    {
+      "id": 102,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "d5ced1",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 0
+      }
+    },
+    {
+      "id": 103,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 104,
+      "zone": "world",
+      "name": "",
+      "type": "MeshBasicMaterial",
+      "color": "ffdf94",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 105,
+      "zone": "world",
+      "name": "",
+      "type": "ShaderMaterial",
+      "side": 0,
+      "transparent": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "maps": {}
+    },
+    {
+      "id": 106,
+      "zone": "world",
+      "name": "",
+      "type": "ShaderMaterial",
+      "side": 1,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": false,
+      "maps": {}
+    },
+    {
+      "id": 107,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "8290ae",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 108,
+      "zone": "world",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "cbd4e9",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 109,
+      "zone": "world",
+      "name": "",
+      "type": "ShaderMaterial",
+      "side": 0,
+      "transparent": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "maps": {}
+    },
+    {
+      "id": 110,
+      "zone": "castle",
+      "name": "",
+      "type": "ShaderMaterial",
+      "side": 2,
+      "transparent": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "maps": {}
+    },
+    {
+      "id": 111,
+      "zone": "castle",
+      "name": "Limestone",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.85,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.22,
+      "maps": {
+        "map": 27,
+        "normalMap": 28
+      }
+    },
+    {
+      "id": 112,
+      "zone": "castle",
+      "name": "Slate blue",
+      "type": "MeshStandardMaterial",
+      "color": "e9f0ff",
+      "rough": 0.55,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.58,
+      "maps": {
+        "map": 29,
+        "normalMap": 30
+      }
+    },
+    {
+      "id": 113,
+      "zone": "castle",
+      "name": "Tower stone",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.85,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.22,
+      "maps": {
+        "map": 27,
+        "normalMap": 28
+      }
+    },
+    {
+      "id": 114,
+      "zone": "castle",
+      "name": "Light stone",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.85,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.22,
+      "maps": {
+        "map": 27,
+        "normalMap": 28
+      }
+    },
+    {
+      "id": 115,
+      "zone": "castle",
+      "name": "Plinth",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.85,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.47,
+      "maps": {
+        "map": 31,
+        "normalMap": 32
+      }
+    },
+    {
+      "id": 116,
+      "zone": "castle",
+      "name": "Iron",
+      "type": "MeshStandardMaterial",
+      "color": "354662",
+      "rough": 0.42,
+      "metal": 0.56,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 117,
+      "zone": "castle",
+      "name": "Door mass",
+      "type": "MeshStandardMaterial",
+      "color": "693d29",
+      "rough": 0.6,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 33
+      }
+    },
+    {
+      "id": 118,
+      "zone": "castle",
+      "name": "Rock",
+      "type": "MeshStandardMaterial",
+      "color": "88899c",
+      "rough": 0.85,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.47,
+      "maps": {
+        "map": 31,
+        "normalMap": 32
+      }
+    },
+    {
+      "id": 119,
+      "zone": "castle",
+      "name": "Retaining stone",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.85,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.47,
+      "maps": {
+        "map": 31,
+        "normalMap": 32
+      }
+    },
+    {
+      "id": 120,
+      "zone": "castle",
+      "name": "Snow",
+      "type": "MeshStandardMaterial",
+      "color": "e1ecfa",
+      "rough": 0.96,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 121,
+      "zone": "castle",
+      "name": "Approach",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.85,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.47,
+      "maps": {
+        "map": 31,
+        "normalMap": 32
+      }
+    },
+    {
+      "id": 122,
+      "zone": "castle",
+      "name": "Ice",
+      "type": "MeshStandardMaterial",
+      "color": "6994b7",
+      "rough": 0.23,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 123,
+      "zone": "castle",
+      "name": "",
+      "type": "PointsMaterial",
+      "color": "ffd49a",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 124,
+      "zone": "castle",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 125,
+      "zone": "castle",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 126,
+      "zone": "castle",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 127,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ffffff",
+      "rough": 0.76,
+      "metal": 0,
+      "em": "0a1004",
+      "intensity": 1,
+      "side": 2,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 128,
+      "zone": "estate",
+      "name": "",
+      "type": "ShaderMaterial",
+      "side": 0,
+      "transparent": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "maps": {}
+    },
+    {
+      "id": 129,
+      "zone": "estate",
+      "name": "ReflectorShader",
+      "type": "ShaderMaterial",
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "maps": {}
+    },
+    {
+      "id": 130,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "f5debb",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 131,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ab8873",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 132,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "302838",
+      "rough": 0.42,
+      "metal": 0.56,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 133,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "693d29",
+      "rough": 0.6,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {
+        "map": 33
+      }
+    },
+    {
+      "id": 134,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "b67d43",
+      "rough": 0.18,
+      "metal": 0,
+      "em": "ff952e",
+      "intensity": 1.13,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 135,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "dca454",
+      "rough": 0.31,
+      "metal": 0.52,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 136,
+      "zone": "estate",
+      "name": "Slate blue",
+      "type": "MeshStandardMaterial",
+      "color": "e9f0ff",
+      "rough": 0.55,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 0.58,
+      "maps": {
+        "map": 29,
+        "normalMap": 30
+      }
+    },
+    {
+      "id": 137,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "f4faff",
+      "rough": 0.96,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 138,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "154535",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 139,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ab2021",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 140,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "964c31",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 141,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "777c90",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 142,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "b8a89e",
+      "rough": 1,
+      "metal": 0,
+      "em": "000000",
+      "intensity": 1,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    },
+    {
+      "id": 143,
+      "zone": "estate",
+      "name": "",
+      "type": "MeshStandardMaterial",
+      "color": "ade4ff",
+      "rough": 0.17,
+      "metal": 0,
+      "em": "6bb3ff",
+      "intensity": 0.36,
+      "side": 0,
+      "transparent": false,
+      "opacity": 1,
+      "depthWrite": true,
+      "normal": 1,
+      "maps": {}
+    }
+  ],
+  "textures": [
+    {
+      "id": 0,
+      "src": "village/stone.jpg",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 1,
+      "src": "village/stone-normal.jpg",
+      "w": 512,
+      "h": 512,
+      "space": "",
+      "mips": true
+    },
+    {
+      "id": 2,
+      "src": "village/lime.jpg",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 3,
+      "src": "village/pinewood.jpg",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 4,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 5,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 6,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 7,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 8,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 9,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 10,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 11,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 12,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 13,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 14,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 15,
+      "w": 512,
+      "h": 88,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 16,
+      "w": 128,
+      "h": 128,
+      "space": "",
+      "mips": true
+    },
+    {
+      "id": 17,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 18,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 19,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 20,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 21,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 22,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 23,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 24,
+      "w": 512,
+      "h": 112,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 25,
+      "src": "village/cobble.jpg",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 26,
+      "src": "village/cobble-normal.jpg",
+      "w": 512,
+      "h": 512,
+      "space": "",
+      "mips": true
+    },
+    {
+      "id": 27,
+      "src": "castle/maps/ashlar_albedo.png",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 28,
+      "src": "castle/maps/ashlar_normal.png",
+      "w": 512,
+      "h": 512,
+      "space": "",
+      "mips": true
+    },
+    {
+      "id": 29,
+      "src": "castle/maps/slate_albedo.png",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 30,
+      "src": "castle/maps/slate_normal.png",
+      "w": 512,
+      "h": 512,
+      "space": "",
+      "mips": true
+    },
+    {
+      "id": 31,
+      "src": "castle/maps/granite_albedo.png",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    },
+    {
+      "id": 32,
+      "src": "castle/maps/granite_normal.png",
+      "w": 512,
+      "h": 512,
+      "space": "",
+      "mips": true
+    },
+    {
+      "id": 33,
+      "src": "village/pinewood.jpg",
+      "w": 512,
+      "h": 512,
+      "space": "srgb",
+      "mips": true
+    }
+  ],
+  "objects": [
+    {
+      "name": "Dome_glass",
+      "zone": "castle",
+      "ids": [
+        110
+      ],
+      "min": [
+        42.260000228881836,
+        40.31999969482422,
+        -243.63999998569489
+      ],
+      "max": [
+        48.34000015258789,
+        46.097564697265625,
+        -237.55999994277954
+      ],
+      "triangles": 768
+    },
+    {
+      "name": "Conservatory_glass",
+      "zone": "castle",
+      "ids": [
+        110
+      ],
+      "min": [
+        47.176658630371094,
+        25.319999992847443,
+        -245.00999999977648
+      ],
+      "max": [
+        56.11000061035156,
+        31.09999990463257,
+        -235.98999977111816
+      ],
+      "triangles": 246
+    },
+    {
+      "name": "Skylight",
+      "zone": "castle",
+      "ids": [
+        110
+      ],
+      "min": [
+        49.94999980926514,
+        31.09999990463257,
+        -242.15000009536743
+      ],
+      "max": [
+        53.25,
+        31.15999984741211,
+        -238.84999990463257
+      ],
+      "triangles": 124
+    },
+    {
+      "name": "Limestone",
+      "zone": "castle",
+      "ids": [
+        111
+      ],
+      "min": [
+        27.425000190734863,
+        19.960000038146973,
+        -257.07499980926514
+      ],
+      "max": [
+        52,
+        42.89999961853027,
+        -219
+      ],
+      "triangles": 192
+    },
+    {
+      "name": "Slate blue",
+      "zone": "castle",
+      "ids": [
+        112
+      ],
+      "min": [
+        22.43000030517578,
+        28.930000066757202,
+        -257.4350004196167
+      ],
+      "max": [
+        53.48500061035156,
+        49.14999961853027,
+        -233.11999988555908
+      ],
+      "triangles": 1272
+    },
+    {
+      "name": "Tower stone",
+      "zone": "castle",
+      "ids": [
+        113
+      ],
+      "min": [
+        22.5,
+        25,
+        -251.90000009536743
+      ],
+      "max": [
+        39.53999996185303,
+        43.20000076293945,
+        -237.55000019073486
+      ],
+      "triangles": 716
+    },
+    {
+      "name": "Light stone",
+      "zone": "castle",
+      "ids": [
+        114
+      ],
+      "min": [
+        27.449999809265137,
+        19.949999809265137,
+        -258.94999980926514
+      ],
+      "max": [
+        53.125,
+        43.38999938964844,
+        -219
+      ],
+      "triangles": 1216
+    },
+    {
+      "name": "Plinth",
+      "zone": "castle",
+      "ids": [
+        115
+      ],
+      "min": [
+        23.6899995803833,
+        25,
+        -259.1800003051758
+      ],
+      "max": [
+        56.239999771118164,
+        33.80000019073486,
+        -235.85999965667725
+      ],
+      "triangles": 432
+    },
+    {
+      "name": "Iron",
+      "zone": "castle",
+      "ids": [
+        116
+      ],
+      "min": [
+        42.2090859413147,
+        25.267478436231613,
+        -245.06091445684433
+      ],
+      "max": [
+        56.16091537475586,
+        46.15008544921875,
+        -235.93908500671387
+      ],
+      "triangles": 8780
+    },
+    {
+      "name": "Door mass",
+      "zone": "castle",
+      "ids": [
+        117
+      ],
+      "min": [
+        28.789999961853027,
+        25,
+        -239.2300000190735
+      ],
+      "max": [
+        31.210000038146973,
+        28.420000076293945,
+        -239.05999994277954
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Rock",
+      "zone": "castle",
+      "ids": [
+        118
+      ],
+      "min": [
+        18,
+        -0.2999992370605469,
+        -260
+      ],
+      "max": [
+        58,
+        24.189999997615814,
+        -209
+      ],
+      "triangles": 24
+    },
+    {
+      "name": "Retaining stone",
+      "zone": "castle",
+      "ids": [
+        119
+      ],
+      "min": [
+        18,
+        24.189999997615814,
+        -260
+      ],
+      "max": [
+        58,
+        24.810000002384186,
+        -231
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Snow",
+      "zone": "castle",
+      "ids": [
+        120
+      ],
+      "min": [
+        18,
+        19.630000114440918,
+        -260
+      ],
+      "max": [
+        58,
+        25,
+        -209
+      ],
+      "triangles": 24
+    },
+    {
+      "name": "Approach",
+      "zone": "castle",
+      "ids": [
+        121
+      ],
+      "min": [
+        27.800000190734863,
+        20,
+        -239
+      ],
+      "max": [
+        32.200000047683716,
+        25.02500000037253,
+        -209
+      ],
+      "triangles": 24
+    },
+    {
+      "name": "Ice",
+      "zone": "castle",
+      "ids": [
+        122
+      ],
+      "min": [
+        37.299999952316284,
+        20,
+        -227.39999961853027
+      ],
+      "max": [
+        53.10000038146973,
+        20.051000118255615,
+        -215
+      ],
+      "triangles": 284
+    },
+    {
+      "name": "",
+      "zone": "castle",
+      "ids": [
+        123
+      ],
+      "min": [
+        -121.04965209960938,
+        8.07027816772461,
+        -316.9710388183594
+      ],
+      "max": [
+        -34.016082763671875,
+        27.99632239341736,
+        -239.08812427520752
+      ],
+      "triangles": 0
+    },
+    {
+      "name": "Alpine firs",
+      "zone": "castle",
+      "ids": [
+        124
+      ],
+      "min": [
+        13.234981536865234,
+        18.4888334274292,
+        -266.08645248413086
+      ],
+      "max": [
+        64.51195907592773,
+        35.57400035858154,
+        -207.64611434936523
+      ],
+      "triangles": 53898
+    },
+    {
+      "name": "",
+      "zone": "castle",
+      "ids": [
+        125
+      ],
+      "min": [
+        -133.6844482421875,
+        -24.078304290771484,
+        -327.6172790527344
+      ],
+      "max": [
+        67.46991348266602,
+        35.876322746276855,
+        -204.53054809570312
+      ],
+      "triangles": 69984
+    },
+    {
+      "name": "",
+      "zone": "castle",
+      "ids": [
+        126
+      ],
+      "min": [
+        15.27674674987793,
+        16.797849655151367,
+        -264.1870975494385
+      ],
+      "max": [
+        63.72511863708496,
+        31.700000286102295,
+        -208.5572853088379
+      ],
+      "triangles": 1988
+    },
+    {
+      "name": "Winter garden",
+      "zone": "estate",
+      "ids": [
+        127
+      ],
+      "min": [
+        22.577433586120605,
+        20.57250213623047,
+        -259.0021333694458
+      ],
+      "max": [
+        56.11650085449219,
+        28.887575387954712,
+        -218.7650146484375
+      ],
+      "triangles": 45508
+    },
+    {
+      "name": "Lantern glow",
+      "zone": "estate",
+      "ids": [
+        128
+      ],
+      "min": [
+        14.721370697021484,
+        20.59999990463257,
+        -264.3199996948242
+      ],
+      "max": [
+        60.31999969482422,
+        41.556800842285156,
+        -173
+      ],
+      "triangles": 0
+    },
+    {
+      "name": "Pond reflection",
+      "zone": "estate",
+      "ids": [
+        129
+      ],
+      "min": [
+        37.32,
+        20.082,
+        -227.38
+      ],
+      "max": [
+        53.080000000000005,
+        20.082,
+        -215.01999999999998
+      ],
+      "triangles": 80
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        130
+      ],
+      "min": [
+        17.450000762939453,
+        12,
+        -264.54999923706055
+      ],
+      "max": [
+        60.54999923706055,
+        43.90500068664551,
+        -172.69499969482422
+      ],
+      "triangles": 19792
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        131
+      ],
+      "min": [
+        19.049999237060547,
+        24.940000001341105,
+        -263.04999923706055
+      ],
+      "max": [
+        59.20000076293945,
+        43.67426872253418,
+        -231.7200002670288
+      ],
+      "triangles": 11244
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        132
+      ],
+      "min": [
+        17.468799591064453,
+        21.045000076293945,
+        -264.53120040893555
+      ],
+      "max": [
+        60.53120040893555,
+        43.69499969482422,
+        -172.68800354003906
+      ],
+      "triangles": 38132
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        133
+      ],
+      "min": [
+        22.563188552856445,
+        25.039999961853027,
+        -259.25
+      ],
+      "max": [
+        53.34600067138672,
+        42.420000076293945,
+        -236.96049976348877
+      ],
+      "triangles": 6980
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        134
+      ],
+      "min": [
+        14.682241439819336,
+        20.20111656188965,
+        -264.4871997833252
+      ],
+      "max": [
+        60.487199783325195,
+        45.30332565307617,
+        -172.75299835205078
+      ],
+      "triangles": 30508
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        135
+      ],
+      "min": [
+        17.619604110717773,
+        20.80491542816162,
+        -264.3803958892822
+      ],
+      "max": [
+        60.38039588928223,
+        50.36800003051758,
+        -172.93364715576172
+      ],
+      "triangles": 36024
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        136
+      ],
+      "min": [
+        23.032583236694336,
+        28.71499991416931,
+        -253.74499988555908
+      ],
+      "max": [
+        42.7250657081604,
+        43.495927810668945,
+        -232.85000038146973
+      ],
+      "triangles": 252
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        137
+      ],
+      "min": [
+        17,
+        19.777679920196533,
+        -265
+      ],
+      "max": [
+        61,
+        43.74216079711914,
+        -172.62999725341797
+      ],
+      "triangles": 46744
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        138
+      ],
+      "min": [
+        23.72644805908203,
+        25.598980367183685,
+        -259.27355194091797
+      ],
+      "max": [
+        46.99355220794678,
+        34.88355255126953,
+        -233.2670259475708
+      ],
+      "triangles": 9300
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        139
+      ],
+      "min": [
+        24.08654499053955,
+        25.95755833387375,
+        -259.3414545059204
+      ],
+      "max": [
+        46.6194543838501,
+        34.783711433410645,
+        -233.21360397338867
+      ],
+      "triangles": 1460
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        140
+      ],
+      "min": [
+        48.61068630218506,
+        25.319999992847443,
+        -244.5349998474121
+      ],
+      "max": [
+        55.635000228881836,
+        25.939999997615814,
+        -236.4650001525879
+      ],
+      "triangles": 672
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        141
+      ],
+      "min": [
+        17,
+        -0.1750011444091797,
+        -265
+      ],
+      "max": [
+        61,
+        24.775000378489494,
+        -231
+      ],
+      "triangles": 36
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        142
+      ],
+      "min": [
+        19.049999237060547,
+        24.99750000052154,
+        -263.04999923706055
+      ],
+      "max": [
+        59.20000076293945,
+        25.026499999687076,
+        -231.7200002670288
+      ],
+      "triangles": 48
+    },
+    {
+      "name": "",
+      "zone": "estate",
+      "ids": [
+        143
+      ],
+      "min": [
+        39.27868890762329,
+        20.103107452392578,
+        -222.7277717590332
+      ],
+      "max": [
+        50.92586612701416,
+        23.080000042915344,
+        -219.66782569885254
+      ],
+      "triangles": 540
+    }
+  ],
+  "browser": "156.0.8078.79"
+}

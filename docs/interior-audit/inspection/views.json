@@ -1,0 +1,544 @@
+{
+  "square": {
+    "v": [
+      5,
+      9.5,
+      21,
+      0,
+      5.7,
+      0,
+      60
+    ],
+    "times": [
+      [
+        14.200000002980232,
+        4101.9000000059605
+      ],
+      [
+        4.600000008940697,
+        4445.5
+      ],
+      [
+        3.8999999910593033,
+        4189.5999999940395
+      ],
+      [
+        2.6000000089406967,
+        4401.20000000298
+      ],
+      [
+        2.7000000029802322,
+        4265.70000000298
+      ]
+    ],
+    "counts": {
+      "frame": 8,
+      "calls": 144,
+      "triangles": 582670,
+      "points": 5746,
+      "lines": 288
+    },
+    "allocated": {
+      "geometries": 141,
+      "textures": 31
+    }
+  },
+  "approach": {
+    "v": [
+      30,
+      21.65,
+      -174,
+      36,
+      31,
+      -245,
+      43
+    ],
+    "times": [
+      [
+        9,
+        4119.5999999940395
+      ],
+      [
+        10.200000002980232,
+        4372
+      ],
+      [
+        15.299999997019768,
+        4533
+      ],
+      [
+        12.299999997019768,
+        4884.29999999702
+      ],
+      [
+        7.399999991059303,
+        4980.399999991059
+      ]
+    ],
+    "counts": {
+      "frame": 20,
+      "calls": 97,
+      "triangles": 911972,
+      "points": 7849,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 159,
+      "textures": 32
+    }
+  },
+  "entrance": {
+    "v": [
+      30,
+      26.65,
+      -233,
+      30,
+      26.95,
+      -239.1,
+      54
+    ],
+    "times": [
+      [
+        7.700000002980232,
+        7405.20000000298
+      ],
+      [
+        6.700000002980232,
+        6044.0999999940395
+      ],
+      [
+        1.5999999940395355,
+        5895.399999991059
+      ],
+      [
+        1.5999999940395355,
+        4534.0999999940395
+      ],
+      [
+        8,
+        4349.4000000059605
+      ]
+    ],
+    "counts": {
+      "frame": 26,
+      "calls": 35,
+      "triangles": 398512,
+      "points": 3909,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 159,
+      "textures": 32
+    }
+  },
+  "close": {
+    "v": [
+      28,
+      32,
+      -213,
+      31,
+      35,
+      -238,
+      58
+    ],
+    "times": [
+      [
+        5.700000002980232,
+        3221.7000000029802
+      ],
+      [
+        9.200000002980232,
+        3373
+      ],
+      [
+        5.5,
+        3314.7000000029802
+      ],
+      [
+        6.4000000059604645,
+        3295.5
+      ],
+      [
+        5,
+        3271.7999999970198
+      ]
+    ],
+    "counts": {
+      "frame": 38,
+      "calls": 78,
+      "triangles": 832194,
+      "points": 7818,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 159,
+      "textures": 32
+    }
+  },
+  "aerial": {
+    "v": [
+      101,
+      88,
+      -175,
+      37,
+      23,
+      -233,
+      46
+    ],
+    "times": [
+      [
+        6.200000002980232,
+        3348
+      ],
+      [
+        7.9000000059604645,
+        3118.2000000029802
+      ],
+      [
+        4.0999999940395355,
+        3314.3999999910593
+      ],
+      [
+        7.299999997019768,
+        3584.6000000089407
+      ],
+      [
+        6.299999997019768,
+        3361.8999999910593
+      ]
+    ],
+    "counts": {
+      "frame": 50,
+      "calls": 102,
+      "triangles": 940028,
+      "points": 6828,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 159,
+      "textures": 32
+    }
+  },
+  "front": {
+    "v": [
+      39,
+      34,
+      -185,
+      39,
+      32,
+      -245,
+      39
+    ],
+    "times": [],
+    "counts": {
+      "frame": 52,
+      "calls": 96,
+      "triangles": 911848,
+      "points": 7849,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 159,
+      "textures": 32
+    }
+  },
+  "rear": {
+    "v": [
+      39,
+      42,
+      -323,
+      39,
+      32,
+      -245,
+      31
+    ],
+    "times": [],
+    "counts": {
+      "frame": 53,
+      "calls": 195,
+      "triangles": 884006,
+      "points": 5531,
+      "lines": 480
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "left": {
+    "v": [
+      -19,
+      38,
+      -245,
+      36,
+      32,
+      -245,
+      43
+    ],
+    "times": [],
+    "counts": {
+      "frame": 55,
+      "calls": 84,
+      "triangles": 802180,
+      "points": 7818,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "right": {
+    "v": [
+      96,
+      37,
+      -244,
+      39,
+      32,
+      -244,
+      43
+    ],
+    "times": [],
+    "counts": {
+      "frame": 57,
+      "calls": 95,
+      "triangles": 884560,
+      "points": 9866,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "main-gable": {
+    "v": [
+      35,
+      36,
+      -217,
+      35,
+      36,
+      -239,
+      51
+    ],
+    "times": [],
+    "counts": {
+      "frame": 58,
+      "calls": 39,
+      "triangles": 400322,
+      "points": 3909,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "left-spire": {
+    "v": [
+      13,
+      39,
+      -223,
+      25.35,
+      40,
+      -240.4,
+      61
+    ],
+    "times": [],
+    "counts": {
+      "frame": 59,
+      "calls": 39,
+      "triangles": 400322,
+      "points": 3909,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "glass-tower": {
+    "v": [
+      56,
+      41,
+      -222,
+      45.3,
+      40,
+      -240.6,
+      50
+    ],
+    "times": [],
+    "counts": {
+      "frame": 60,
+      "calls": 39,
+      "triangles": 399650,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "glass-room": {
+    "v": [
+      52,
+      27.4,
+      -230.5,
+      51.6,
+      28.1,
+      -241,
+      48
+    ],
+    "times": [],
+    "counts": {
+      "frame": 61,
+      "calls": 36,
+      "triangles": 399518,
+      "points": 3909,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "evening": {
+    "v": [
+      72.2,
+      28.6,
+      -167.42,
+      47.85,
+      30.45,
+      -211.05,
+      24.55
+    ],
+    "times": [],
+    "counts": {
+      "frame": 63,
+      "calls": 95,
+      "triangles": 884560,
+      "points": 9866,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "from-square": {
+    "v": [
+      0,
+      1.65,
+      -14,
+      35,
+      37,
+      -245,
+      42
+    ],
+    "times": [],
+    "counts": {
+      "frame": 64,
+      "calls": 137,
+      "triangles": 919532,
+      "points": 5746,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "inside-hall": {
+    "v": [
+      35,
+      26.65,
+      -242,
+      35,
+      27,
+      -251,
+      78
+    ],
+    "times": [],
+    "counts": {
+      "frame": 65,
+      "calls": 68,
+      "triangles": 739402,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "inside-glass": {
+    "v": [
+      51.6,
+      27,
+      -240.5,
+      52,
+      28,
+      -234,
+      80
+    ],
+    "times": [],
+    "counts": {
+      "frame": 67,
+      "calls": 271,
+      "triangles": 1718404,
+      "points": 11062,
+      "lines": 480
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "inside-dome": {
+    "v": [
+      45.3,
+      42,
+      -240.6,
+      44,
+      44,
+      -236,
+      85
+    ],
+    "times": [],
+    "counts": {
+      "frame": 68,
+      "calls": 189,
+      "triangles": 882128,
+      "points": 5531,
+      "lines": 480
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  },
+  "inside-west": {
+    "v": [
+      25.35,
+      31,
+      -240.4,
+      25.35,
+      31,
+      -235,
+      80
+    ],
+    "times": [],
+    "counts": {
+      "frame": 70,
+      "calls": 268,
+      "triangles": 1708990,
+      "points": 11062,
+      "lines": 480
+    },
+    "allocated": {
+      "geometries": 188,
+      "textures": 39
+    }
+  }
+}

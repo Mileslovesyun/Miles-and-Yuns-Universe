@@ -1,0 +1,42 @@
+# Feasibility and architecture choices
+
+**Study only.** None of these spaces has been commissioned or modeled. Dimensions are approximate screening rectangles or allocation examples inside overlapping envelopes, in metres. They compete for the same area. They cannot be summed or treated as a room schedule. See [survey](CASTLE_ARCHITECTURAL_SURVEY.md) for the component datum, [window index](inspection/openings.md) for sill heights and [floor diagrams](architectural-diagrams/) for room-independent boundaries. A potential entrance below implies a new passage. No interior portal exists today.
+
+## Spatial tests
+
+| Candidate | Plausible host and space to test | Windows and access | Navigation, light and main risk |
+|---|---|---|---|
+| Grand entrance hall | West residence, up to 7.8×10.4 lined before overlaps. A 5×7 arrival space fits geometrically | D051 south, W041–044 above and W073–079 west. Link laterally to main gable | Door swing and threshold, daylight substitute behind transom, warm lanterns. A double-height void sacrifices upper space. Main gable axis is 5 m east |
+| Grand staircase | North hall within 15.6×9.9, or west/north crossing. Test ~4×6 return flight for first rise | Enter from D051 hall via internal link, W091–102 at rear | Represent both walks under and over landing, guard edges, light each turn. Example 24 equal risers for 4.15 m ≈173 mm, two runs of 11 × 280 mm plus landings. Check soffit height and both flues. No code compliance implied |
+| Romantic living room | Main south gable, ~5.8×7 slice, or gallery overlooking bay | W033–036 or W045–050, entry from west/core | Furniture turning and sidewall collision, warm sconces and controlled window brightness. Curved bay trim intersects the facade |
+| Fireplace lounge | Gallery or north crossing, test 5×5 near X 3.95 Z .25 | W045–050 via gallery, from north hall | Reserve hearth exclusion, local fire light and shadow. Existing chimney starts +10. Extending a flue through floors would reduce area |
+| Dining room | Gallery, test 5.5×7 within 8.3×9.4 | Bay panel motifs W045–050, connect to 08 and 00 | Allow pull-out chairs and bypass lanes, pendant over table. Floor and slab alignment at bay must remain clear |
+| Kitchen | East crosswing, test 4×6 of 7×11.1 | W080–089, passage through 06 or 10 | Counter collision and service turns, task lights, avoid direct sight through conservatory. East gable largely repeats this footprint |
+| Master bedroom | Main gable at +4.15, test 5.5×6.5 | W035–036, entry from north via 04, no balcony door | Bed circulation and private landing, shaded light. Balcony access would affect window silhouette |
+| Library | North hall or rear gable, ~6×7 | W060–065 and W091–102, internal connection or north bay below | Bookcase collision, shielded reading lights, no stacks in panel zones. Double height competes with central landing and upper route |
+| Christmas rooms | A ~4×5 vignette in a chosen hall or lounge | Borrow host windows and route, no separate entrance needed | Keep tree base and presents clear of exit, use inexpensive emissive strings. Dense foliage and transparency add overdraw |
+| Glass observation tower | Rotunda Ø4.98 lined shaft, ~19 m² standing screen at nominal dome base before access | W021–032 below, 29 above. Lower access from gallery/east wing, vertical link essential | Continuous spiral or compact stair takes much of the disc. Plan safe landing, sun/moon direction, glass sorting. Bands fill shaft and arrival would be visible outside |
+| Conservatory | Ø9.02 nominal, roughly 40 m² envelope after overlap/inset before plants | Glass 34 and skylight 36. Potential junction with 08 near W087 or tower | Threshold +0.32, bypass center planter and low foliage. Lit view from outside, transparent order and lamps. Existing decorative planting obstructs a direct route |
+| Balconies and terraces | Main slabs 3.35×1.1 and 4.64×1.1 gross. Upper terrace 40×29 before extensions and obstacles | W035–038, W002–003, W022, W060–061 or bay. Existing external approach and loop | Edge guards, precise floor lip and return, blend exterior lighting. No exits. Main depth tight. Bay slabs and circular tower edges cannot serve as rectangular rooms |
+| Connecting corridors | North hall through gallery. Test clear 1.4–1.8 width within the larger crossing | Avoid north panel and door bands. Reach 08 through 06 | Continuous sight and return lighting, obstacle clearance, coordinate seams. At +8.8 west neck ~1 m. The 00/08 gap prevents a direct north route |
+| Additional floors | At +12.5 central island ~53 m² and two isolated tower pockets. Spire +15.24 ~6.4 m² before access | W039–040, W064–065, dormers W052–059/W103–104 | Roof collision needs a headroom mask, interior lining and vertical core. Avoid adding exterior dormers without approval |
+
+Large low-level rooms fit the main masses most naturally. Towers, glazed spaces, balcony exits and upper connections depend on localized changes. Treat every choice of double-height space, flue, stair or balcony landing as a subtraction from another candidate.
+
+## Three technical approaches
+
+| Decision | A · Fully continuous | B · Separate interior scene | C · Aligned hybrid |
+|---|---|---|---|
+| Immersion | Highest with open lines of sight and free return | Threshold transition observable. Needs matching views or proxy vistas | Can keep seamless entry and real windows in shared coordinates, with hidden transitions where appropriate |
+| Architectural consistency | Requires complete internal shell reconciliation and correct trim | Can exceed exterior, at cost of window and floor contradictions | Shared datums, matched openings, consistent sightlines. Detail behind portals can be isolated |
+| Complexity | High up front for intersections, reverse surfaces and illumination | Lower first cost for independent rooms, rising as views back outside are demanded | High state-management cost, but fewer simultaneous geometry conflicts |
+| Performance | Highest simultaneous geometry and lighting exposure if kept resident | Lowest simultaneous draw load when exterior unloaded. Reentry can stall | Cull by room and portal, stream neighbors, retain coarse exterior. Overlapping visibility can erase savings |
+| Collision | One connected multi-level world with stair and moving-door tests | Separate floor maps and paired safe spawn points | Shared position with active level and room, adjacent proxies loaded during transition |
+| Lighting | Global sky, fog and snow require isolation. Harder to bound light count | Independent exposure and reflected environment, obvious discontinuity risk | Room lighting or separate passes with controlled portal blend. More render-state discipline |
+| Maintenance | Single coordinate source, difficult cross-room regressions | Decoupled assets but duplicated facade and doorway contracts drift | Shared anchors and tests, explicit resource ownership and dependency graph |
+| Expansion | Cost increases with visible connections and resident content | Independent scenes easy to extend without continuity | Add independent room groups within measured spatial constraints |
+| Main failure | Exterior regressions, blocked shafts, hidden draw cost | Teleport sensation, fake views, mismatch on balconies | Visible loading, stale reflections, incorrect neighbor culling, gaps at doorways |
+
+**Recommendation, pending owner review — C.** Use the existing castle transform as the common coordinate reference. Distinguish a persistent exterior representation from interior room groups and local collision surfaces. Favor continuity at D051, the glass spaces, window vistas and any chosen balcony. Selective visibility should retain whatever can be seen through open doors, reflections and glazing. A single opaque wall or closed door can conceal a load boundary. Never drop the active floor or expose a void during loading. Keep the previous reachable location on error. Isolate indoor snow, fog, lighting and quality controls. No global visibility rule should unpack the entire interior when viewed from the village.
+
+A is attractive if unrestricted sightlines are essential and real hardware testing establishes sufficient budget. B becomes preferable if the owner accepts transitions and wants an intentionally larger or fantastical inside. C best balances the current local-coordinate mesh system, distant rendering, expensive pond pass, blind facades and demand for exploration. No technical option authorizes a visible change or fixes the room program.

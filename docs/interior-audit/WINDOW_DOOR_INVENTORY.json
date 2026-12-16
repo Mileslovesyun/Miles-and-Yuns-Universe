@@ -1,0 +1,4180 @@
+{
+  "method": "Executed estate.ts windowBay calls before batching. Sequential IDs include doors. XYZ metres. Yaw from +Z toward +X. Nominal aperture at local datum. Emissive infill starts 0.04 above, is 0.025 deep. No verified visibility implied. Floor labels estimated by sill. See survey for non-arched glazing.",
+  "windowsAndDoors": [
+    {
+      "id": "W001",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        25.35,
+        26.3,
+        -238.02
+      ],
+      "localBase": [
+        -9.65,
+        1.3,
+        6.98
+      ],
+      "litFrontBase": [
+        25.35,
+        26.34,
+        -237.785
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 1.3,
+      "top": 3.39,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W002",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        25.35,
+        29.76,
+        -238.02
+      ],
+      "localBase": [
+        -9.65,
+        4.76,
+        6.98
+      ],
+      "litFrontBase": [
+        25.35,
+        29.8,
+        -237.785
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 4.76,
+      "top": 6.85,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W003",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        25.35,
+        33.54,
+        -238.02
+      ],
+      "localBase": [
+        -9.65,
+        8.54,
+        6.98
+      ],
+      "litFrontBase": [
+        25.35,
+        33.58,
+        -237.785
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 8.54,
+      "top": 10.63,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W004",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        25.35,
+        38.22,
+        -237.78
+      ],
+      "localBase": [
+        -9.65,
+        13.22,
+        7.22
+      ],
+      "litFrontBase": [
+        25.35,
+        38.26,
+        -237.545
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 0.46,
+      "height": 1.12,
+      "aboveTerrace": 13.22,
+      "top": 14.34,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W005",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        26.74893,
+        29.76,
+        -238.47454
+      ],
+      "localBase": [
+        -8.25107,
+        4.76,
+        6.52546
+      ],
+      "litFrontBase": [
+        26.88706,
+        29.8,
+        -238.28442
+      ],
+      "outward": [
+        0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 36.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 4.76,
+      "top": 6.85,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W006",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        26.74893,
+        33.54,
+        -238.47454
+      ],
+      "localBase": [
+        -8.25107,
+        8.54,
+        6.52546
+      ],
+      "litFrontBase": [
+        26.88706,
+        33.58,
+        -238.28442
+      ],
+      "outward": [
+        0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 36.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 8.54,
+      "top": 10.63,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W007",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        26.89,
+        38.22,
+        -238.28038
+      ],
+      "localBase": [
+        -8.11,
+        13.22,
+        6.71962
+      ],
+      "litFrontBase": [
+        27.02813,
+        38.26,
+        -238.09026
+      ],
+      "outward": [
+        0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 36.0,
+      "width": 0.46,
+      "height": 1.12,
+      "aboveTerrace": 13.22,
+      "top": 14.34,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W008",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.95107,
+        26.3,
+        -242.32546
+      ],
+      "localBase": [
+        -11.04893,
+        1.3,
+        2.67454
+      ],
+      "litFrontBase": [
+        23.81294,
+        26.34,
+        -242.51558
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        -0.80902
+      ],
+      "yawDeg": 216.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 1.3,
+      "top": 3.39,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W009",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.95107,
+        29.76,
+        -242.32546
+      ],
+      "localBase": [
+        -11.04893,
+        4.76,
+        2.67454
+      ],
+      "litFrontBase": [
+        23.81294,
+        29.8,
+        -242.51558
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        -0.80902
+      ],
+      "yawDeg": 216.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 4.76,
+      "top": 6.85,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W010",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.95107,
+        33.54,
+        -242.32546
+      ],
+      "localBase": [
+        -11.04893,
+        8.54,
+        2.67454
+      ],
+      "litFrontBase": [
+        23.81294,
+        33.58,
+        -242.51558
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        -0.80902
+      ],
+      "yawDeg": 216.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 8.54,
+      "top": 10.63,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W011",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.81,
+        38.22,
+        -242.51962
+      ],
+      "localBase": [
+        -11.19,
+        13.22,
+        2.48038
+      ],
+      "litFrontBase": [
+        23.67187,
+        38.26,
+        -242.70974
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        -0.80902
+      ],
+      "yawDeg": 216.0,
+      "width": 0.46,
+      "height": 1.12,
+      "aboveTerrace": 13.22,
+      "top": 14.34,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W012",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        22.85823,
+        38.22,
+        -241.20962
+      ],
+      "localBase": [
+        -12.14177,
+        13.22,
+        3.79038
+      ],
+      "litFrontBase": [
+        22.63473,
+        38.26,
+        -241.28224
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        -0.30902
+      ],
+      "yawDeg": 252.0,
+      "width": 0.46,
+      "height": 1.12,
+      "aboveTerrace": 13.22,
+      "top": 14.34,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W013",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.08649,
+        26.3,
+        -239.66454
+      ],
+      "localBase": [
+        -11.91351,
+        1.3,
+        5.33546
+      ],
+      "litFrontBase": [
+        22.86299,
+        26.34,
+        -239.59192
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 288.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 1.3,
+      "top": 3.39,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W014",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.08649,
+        29.76,
+        -239.66454
+      ],
+      "localBase": [
+        -11.91351,
+        4.76,
+        5.33546
+      ],
+      "litFrontBase": [
+        22.86299,
+        29.8,
+        -239.59192
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 288.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 4.76,
+      "top": 6.85,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W015",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.08649,
+        33.54,
+        -239.66454
+      ],
+      "localBase": [
+        -11.91351,
+        8.54,
+        5.33546
+      ],
+      "litFrontBase": [
+        22.86299,
+        33.58,
+        -239.59192
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 288.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 8.54,
+      "top": 10.63,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W016",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        22.85823,
+        38.22,
+        -239.59038
+      ],
+      "localBase": [
+        -12.14177,
+        13.22,
+        5.40962
+      ],
+      "litFrontBase": [
+        22.63473,
+        38.26,
+        -239.51776
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 288.0,
+      "width": 0.46,
+      "height": 1.12,
+      "aboveTerrace": 13.22,
+      "top": 14.34,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W017",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.95107,
+        26.3,
+        -238.47454
+      ],
+      "localBase": [
+        -11.04893,
+        1.3,
+        6.52546
+      ],
+      "litFrontBase": [
+        23.81294,
+        26.34,
+        -238.28442
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 324.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 1.3,
+      "top": 3.39,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W018",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.95107,
+        29.76,
+        -238.47454
+      ],
+      "localBase": [
+        -11.04893,
+        4.76,
+        6.52546
+      ],
+      "litFrontBase": [
+        23.81294,
+        29.8,
+        -238.28442
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 324.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 4.76,
+      "top": 6.85,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W019",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.95107,
+        33.54,
+        -238.47454
+      ],
+      "localBase": [
+        -11.04893,
+        8.54,
+        6.52546
+      ],
+      "litFrontBase": [
+        23.81294,
+        33.58,
+        -238.28442
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 324.0,
+      "width": 0.8,
+      "height": 2.09,
+      "aboveTerrace": 8.54,
+      "top": 10.63,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W020",
+      "building": "West round tower",
+      "kind": "window",
+      "worldBase": [
+        23.81,
+        38.22,
+        -238.28038
+      ],
+      "localBase": [
+        -11.19,
+        13.22,
+        6.71962
+      ],
+      "litFrontBase": [
+        23.67187,
+        38.26,
+        -238.09026
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 324.0,
+      "width": 0.46,
+      "height": 1.12,
+      "aboveTerrace": 13.22,
+      "top": 14.34,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W021",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        45.3,
+        26.25,
+        -237.81
+      ],
+      "localBase": [
+        10.3,
+        1.25,
+        7.19
+      ],
+      "litFrontBase": [
+        45.3,
+        26.29,
+        -237.575
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 1.25,
+      "top": 3.61,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W022",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        45.3,
+        31.44,
+        -237.81
+      ],
+      "localBase": [
+        10.3,
+        6.44,
+        7.19
+      ],
+      "litFrontBase": [
+        45.3,
+        31.48,
+        -237.575
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 6.44,
+      "top": 8.8,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W023",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        45.3,
+        36.43,
+        -237.81
+      ],
+      "localBase": [
+        10.3,
+        11.43,
+        7.19
+      ],
+      "litFrontBase": [
+        45.3,
+        36.47,
+        -237.575
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 0.83,
+      "height": 2.36,
+      "aboveTerrace": 11.43,
+      "top": 13.79,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W024",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        46.93992,
+        26.25,
+        -238.34284
+      ],
+      "localBase": [
+        11.93992,
+        1.25,
+        6.65716
+      ],
+      "litFrontBase": [
+        47.07805,
+        26.29,
+        -238.15272
+      ],
+      "outward": [
+        0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 36.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 1.25,
+      "top": 3.61,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W025",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        46.93992,
+        31.44,
+        -238.34284
+      ],
+      "localBase": [
+        11.93992,
+        6.44,
+        6.65716
+      ],
+      "litFrontBase": [
+        47.07805,
+        31.48,
+        -238.15272
+      ],
+      "outward": [
+        0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 36.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 6.44,
+      "top": 8.8,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W026",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        46.93992,
+        36.43,
+        -238.34284
+      ],
+      "localBase": [
+        11.93992,
+        11.43,
+        6.65716
+      ],
+      "litFrontBase": [
+        47.07805,
+        36.47,
+        -238.15272
+      ],
+      "outward": [
+        0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 36.0,
+      "width": 0.83,
+      "height": 2.36,
+      "aboveTerrace": 11.43,
+      "top": 13.79,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W027",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        47.95345,
+        36.43,
+        -239.73784
+      ],
+      "localBase": [
+        12.95345,
+        11.43,
+        5.26216
+      ],
+      "litFrontBase": [
+        48.17695,
+        36.47,
+        -239.66522
+      ],
+      "outward": [
+        0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 72.0,
+      "width": 0.83,
+      "height": 2.36,
+      "aboveTerrace": 11.43,
+      "top": 13.79,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W028",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        42.64655,
+        26.25,
+        -239.73784
+      ],
+      "localBase": [
+        7.64655,
+        1.25,
+        5.26216
+      ],
+      "litFrontBase": [
+        42.42305,
+        26.29,
+        -239.66522
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 288.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 1.25,
+      "top": 3.61,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": "buried in garden bay",
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W029",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        42.64655,
+        31.44,
+        -239.73784
+      ],
+      "localBase": [
+        7.64655,
+        6.44,
+        5.26216
+      ],
+      "litFrontBase": [
+        42.42305,
+        31.48,
+        -239.66522
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 288.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 6.44,
+      "top": 8.8,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": "buried in garden bay",
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W030",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        42.64655,
+        36.43,
+        -239.73784
+      ],
+      "localBase": [
+        7.64655,
+        11.43,
+        5.26216
+      ],
+      "litFrontBase": [
+        42.42305,
+        36.47,
+        -239.66522
+      ],
+      "outward": [
+        -0.95106,
+        0.0,
+        0.30902
+      ],
+      "yawDeg": 288.0,
+      "width": 0.83,
+      "height": 2.36,
+      "aboveTerrace": 11.43,
+      "top": 13.79,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W031",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        43.66008,
+        26.25,
+        -238.34284
+      ],
+      "localBase": [
+        8.66008,
+        1.25,
+        6.65716
+      ],
+      "litFrontBase": [
+        43.52195,
+        26.29,
+        -238.15272
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 324.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 1.25,
+      "top": 3.61,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W032",
+      "building": "Rotunda",
+      "kind": "window",
+      "worldBase": [
+        43.66008,
+        31.44,
+        -238.34284
+      ],
+      "localBase": [
+        8.66008,
+        6.44,
+        6.65716
+      ],
+      "litFrontBase": [
+        43.52195,
+        31.48,
+        -238.15272
+      ],
+      "outward": [
+        -0.58779,
+        0.0,
+        0.80902
+      ],
+      "yawDeg": 324.0,
+      "width": 1.06,
+      "height": 2.36,
+      "aboveTerrace": 6.44,
+      "top": 8.8,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W033",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        34.36,
+        25.78,
+        -237.59
+      ],
+      "localBase": [
+        -0.64,
+        0.78,
+        7.41
+      ],
+      "litFrontBase": [
+        34.36,
+        25.82,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.52,
+      "aboveTerrace": 0.78,
+      "top": 3.3,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W034",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        35.64,
+        25.78,
+        -237.59
+      ],
+      "localBase": [
+        0.64,
+        0.78,
+        7.41
+      ],
+      "litFrontBase": [
+        35.64,
+        25.82,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.52,
+      "aboveTerrace": 0.78,
+      "top": 3.3,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W035",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        34.36,
+        29.47,
+        -237.59
+      ],
+      "localBase": [
+        -0.64,
+        4.47,
+        7.41
+      ],
+      "litFrontBase": [
+        34.36,
+        29.51,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.52,
+      "aboveTerrace": 4.47,
+      "top": 6.99,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W036",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        35.64,
+        29.47,
+        -237.59
+      ],
+      "localBase": [
+        0.64,
+        4.47,
+        7.41
+      ],
+      "litFrontBase": [
+        35.64,
+        29.51,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.52,
+      "aboveTerrace": 4.47,
+      "top": 6.99,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W037",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        34.36,
+        34.02,
+        -237.59
+      ],
+      "localBase": [
+        -0.64,
+        9.02,
+        7.41
+      ],
+      "litFrontBase": [
+        34.36,
+        34.06,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.52,
+      "aboveTerrace": 9.02,
+      "top": 11.54,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W038",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        35.64,
+        34.02,
+        -237.59
+      ],
+      "localBase": [
+        0.64,
+        9.02,
+        7.41
+      ],
+      "litFrontBase": [
+        35.64,
+        34.06,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.52,
+      "aboveTerrace": 9.02,
+      "top": 11.54,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W039",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        34.36,
+        37.84,
+        -237.59
+      ],
+      "localBase": [
+        -0.64,
+        12.84,
+        7.41
+      ],
+      "litFrontBase": [
+        34.36,
+        37.88,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.17,
+      "aboveTerrace": 12.84,
+      "top": 15.01,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W040",
+      "building": "Main gable",
+      "kind": "window",
+      "worldBase": [
+        35.64,
+        37.84,
+        -237.59
+      ],
+      "localBase": [
+        0.64,
+        12.84,
+        7.41
+      ],
+      "litFrontBase": [
+        35.64,
+        37.88,
+        -237.355
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 1,
+      "height": 2.17,
+      "aboveTerrace": 12.84,
+      "top": 15.01,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W041",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        28.9,
+        30.96,
+        -239.19
+      ],
+      "localBase": [
+        -6.1,
+        5.96,
+        5.81
+      ],
+      "litFrontBase": [
+        28.9,
+        31.0,
+        -238.955
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 0.87,
+      "height": 1.62,
+      "aboveTerrace": 5.96,
+      "top": 7.58,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W042",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        28.9,
+        33.14,
+        -239.19
+      ],
+      "localBase": [
+        -6.1,
+        8.14,
+        5.81
+      ],
+      "litFrontBase": [
+        28.9,
+        33.18,
+        -238.955
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 0.87,
+      "height": 1.62,
+      "aboveTerrace": 8.14,
+      "top": 9.76,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W043",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        30.76,
+        30.96,
+        -239.19
+      ],
+      "localBase": [
+        -4.24,
+        5.96,
+        5.81
+      ],
+      "litFrontBase": [
+        30.76,
+        31.0,
+        -238.955
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 0.87,
+      "height": 1.62,
+      "aboveTerrace": 5.96,
+      "top": 7.58,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W044",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        30.76,
+        33.14,
+        -239.19
+      ],
+      "localBase": [
+        -4.24,
+        8.14,
+        5.81
+      ],
+      "litFrontBase": [
+        30.76,
+        33.18,
+        -238.955
+      ],
+      "outward": [
+        0,
+        0,
+        1
+      ],
+      "yawDeg": 0.0,
+      "width": 0.87,
+      "height": 1.62,
+      "aboveTerrace": 8.14,
+      "top": 9.76,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W045",
+      "building": "Garden bay",
+      "kind": "window",
+      "worldBase": [
+        38.50263,
+        25.4,
+        -237.9662
+      ],
+      "localBase": [
+        3.50263,
+        0.4,
+        7.0338
+      ],
+      "litFrontBase": [
+        38.33646,
+        25.44,
+        -237.80003
+      ],
+      "outward": [
+        -0.70711,
+        0.0,
+        0.70711
+      ],
+      "yawDeg": 315.0,
+      "width": 1.14,
+      "height": 2.78,
+      "aboveTerrace": 0.4,
+      "top": 3.18,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": "partial main gable overlap",
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W046",
+      "building": "Garden bay",
+      "kind": "window",
+      "worldBase": [
+        38.50263,
+        29.57,
+        -237.9662
+      ],
+      "localBase": [
+        3.50263,
+        4.57,
+        7.0338
+      ],
+      "litFrontBase": [
+        38.33646,
+        29.61,
+        -237.80003
+      ],
+      "outward": [
+        -0.70711,
+        0.0,
+        0.70711
+      ],
+      "yawDeg": 315.0,
+      "width": 1.23,
+      "height": 3.13,
+      "aboveTerrace": 4.57,
+      "top": 7.7,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": "partial main gable overlap",
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W047",
+      "building": "Garden bay",
+      "kind": "window",
+      "worldBase": [
+        40.38,
+        25.4,
+        -237.1765
+      ],
+      "localBase": [
+        5.38,
+        0.4,
+        7.8235
+      ],
+      "litFrontBase": [
+        40.38,
+        25.44,
+        -236.9415
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.14,
+      "height": 2.78,
+      "aboveTerrace": 0.4,
+      "top": 3.18,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W048",
+      "building": "Garden bay",
+      "kind": "window",
+      "worldBase": [
+        40.38,
+        29.57,
+        -237.1765
+      ],
+      "localBase": [
+        5.38,
+        4.57,
+        7.8235
+      ],
+      "litFrontBase": [
+        40.38,
+        29.61,
+        -236.9415
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.23,
+      "height": 3.13,
+      "aboveTerrace": 4.57,
+      "top": 7.7,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W049",
+      "building": "Garden bay",
+      "kind": "window",
+      "worldBase": [
+        42.25737,
+        25.4,
+        -237.9662
+      ],
+      "localBase": [
+        7.25737,
+        0.4,
+        7.0338
+      ],
+      "litFrontBase": [
+        42.42354,
+        25.44,
+        -237.80003
+      ],
+      "outward": [
+        0.70711,
+        0.0,
+        0.70711
+      ],
+      "yawDeg": 45.0,
+      "width": 1.14,
+      "height": 2.78,
+      "aboveTerrace": 0.4,
+      "top": 3.18,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W050",
+      "building": "Garden bay",
+      "kind": "window",
+      "worldBase": [
+        42.25737,
+        29.57,
+        -237.9662
+      ],
+      "localBase": [
+        7.25737,
+        4.57,
+        7.0338
+      ],
+      "litFrontBase": [
+        42.42354,
+        29.61,
+        -237.80003
+      ],
+      "outward": [
+        0.70711,
+        0.0,
+        0.70711
+      ],
+      "yawDeg": 45.0,
+      "width": 1.23,
+      "height": 3.13,
+      "aboveTerrace": 4.57,
+      "top": 7.7,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "D051",
+      "building": "Door allowance",
+      "kind": "double door motif",
+      "worldBase": [
+        30.0,
+        25.04,
+        -239.06
+      ],
+      "localBase": [
+        -5.0,
+        0.04,
+        5.94
+      ],
+      "litFrontBase": [
+        30.0,
+        25.08,
+        -238.825
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 2.42,
+      "height": 3.4,
+      "aboveTerrace": 0.04,
+      "top": 3.44,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [],
+      "functional": false,
+      "pivot": false,
+      "separateMovableLeaves": false,
+      "passable": false,
+      "collision": "terraceClear region exclusion, no door collider",
+      "woodLeafSize": [
+        1.12772,
+        2.02762,
+        0.09
+      ]
+    },
+    {
+      "id": "W052",
+      "building": "Spire",
+      "kind": "dormer",
+      "worldBase": [
+        23.76418,
+        40.73,
+        -238.59191
+      ],
+      "localBase": [
+        -11.23582,
+        15.73,
+        6.40809
+      ],
+      "litFrontBase": [
+        23.60922,
+        40.77,
+        -238.41523
+      ],
+      "outward": [
+        -0.65938,
+        0.0,
+        0.75181
+      ],
+      "yawDeg": 318.747,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 15.73,
+      "top": 17.32,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W053",
+      "building": "Spire",
+      "kind": "dormer",
+      "worldBase": [
+        26.82455,
+        40.73,
+        -238.50007
+      ],
+      "localBase": [
+        -8.17545,
+        15.73,
+        6.49993
+      ],
+      "litFrontBase": [
+        26.96863,
+        40.77,
+        -238.31442
+      ],
+      "outward": [
+        0.61312,
+        0.0,
+        0.78999
+      ],
+      "yawDeg": 37.8152,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 15.73,
+      "top": 17.32,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W054",
+      "building": "Spire",
+      "kind": "dormer",
+      "worldBase": [
+        27.14342,
+        40.73,
+        -242.00239
+      ],
+      "localBase": [
+        -7.85658,
+        15.73,
+        2.99761
+      ],
+      "litFrontBase": [
+        27.31866,
+        40.77,
+        -242.15897
+      ],
+      "outward": [
+        0.74571,
+        0.0,
+        -0.66628
+      ],
+      "yawDeg": 131.7803,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 15.73,
+      "top": 17.32,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W055",
+      "building": "Spire",
+      "kind": "dormer",
+      "worldBase": [
+        23.87848,
+        40.73,
+        -242.30228
+      ],
+      "localBase": [
+        -11.12152,
+        15.73,
+        2.69772
+      ],
+      "litFrontBase": [
+        23.7347,
+        40.77,
+        -242.48815
+      ],
+      "outward": [
+        -0.61186,
+        0.0,
+        -0.79097
+      ],
+      "yawDeg": 217.724,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 15.73,
+      "top": 17.32,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W056",
+      "building": "West residence",
+      "kind": "dormer",
+      "worldBase": [
+        29.24,
+        35.56,
+        -239.525
+      ],
+      "localBase": [
+        -5.76,
+        10.56,
+        5.475
+      ],
+      "litFrontBase": [
+        29.24,
+        35.6,
+        -239.29
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 10.56,
+      "top": 12.15,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W057",
+      "building": "Garden gallery",
+      "kind": "dormer",
+      "worldBase": [
+        40.68,
+        36.01,
+        -240.285
+      ],
+      "localBase": [
+        5.68,
+        11.01,
+        4.715
+      ],
+      "litFrontBase": [
+        40.68,
+        36.05,
+        -240.05
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 11.01,
+      "top": 12.6,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W058",
+      "building": "Main gable",
+      "kind": "dormer",
+      "worldBase": [
+        38.125,
+        37.98,
+        -241.22
+      ],
+      "localBase": [
+        3.125,
+        12.98,
+        3.78
+      ],
+      "litFrontBase": [
+        38.36,
+        38.02,
+        -241.22
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 12.98,
+      "top": 14.57,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W059",
+      "building": "Main gable",
+      "kind": "dormer",
+      "worldBase": [
+        31.855,
+        37.95,
+        -241.41
+      ],
+      "localBase": [
+        -3.145,
+        12.95,
+        3.59
+      ],
+      "litFrontBase": [
+        31.62,
+        37.99,
+        -241.41
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 12.95,
+      "top": 14.54,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W060",
+      "building": "Rear gable",
+      "kind": "window",
+      "worldBase": [
+        37.34,
+        29.6,
+        -257.08
+      ],
+      "localBase": [
+        2.34,
+        4.6,
+        -12.08
+      ],
+      "litFrontBase": [
+        37.34,
+        29.64,
+        -257.315
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.28,
+      "height": 2.35,
+      "aboveTerrace": 4.6,
+      "top": 6.95,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W061",
+      "building": "Rear gable",
+      "kind": "window",
+      "worldBase": [
+        35.06,
+        29.6,
+        -257.08
+      ],
+      "localBase": [
+        0.06,
+        4.6,
+        -12.08
+      ],
+      "litFrontBase": [
+        35.06,
+        29.64,
+        -257.315
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.28,
+      "height": 2.35,
+      "aboveTerrace": 4.6,
+      "top": 6.95,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W062",
+      "building": "Rear gable",
+      "kind": "window",
+      "worldBase": [
+        37.34,
+        33.15,
+        -257.08
+      ],
+      "localBase": [
+        2.34,
+        8.15,
+        -12.08
+      ],
+      "litFrontBase": [
+        37.34,
+        33.19,
+        -257.315
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.28,
+      "height": 2.35,
+      "aboveTerrace": 8.15,
+      "top": 10.5,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W063",
+      "building": "Rear gable",
+      "kind": "window",
+      "worldBase": [
+        35.06,
+        33.15,
+        -257.08
+      ],
+      "localBase": [
+        0.06,
+        8.15,
+        -12.08
+      ],
+      "litFrontBase": [
+        35.06,
+        33.19,
+        -257.315
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.28,
+      "height": 2.35,
+      "aboveTerrace": 8.15,
+      "top": 10.5,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W064",
+      "building": "Rear gable",
+      "kind": "window",
+      "worldBase": [
+        37.34,
+        37.22,
+        -257.08
+      ],
+      "localBase": [
+        2.34,
+        12.22,
+        -12.08
+      ],
+      "litFrontBase": [
+        37.34,
+        37.26,
+        -257.315
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.28,
+      "height": 2.35,
+      "aboveTerrace": 12.22,
+      "top": 14.57,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W065",
+      "building": "Rear gable",
+      "kind": "window",
+      "worldBase": [
+        35.06,
+        37.22,
+        -257.08
+      ],
+      "localBase": [
+        0.06,
+        12.22,
+        -12.08
+      ],
+      "litFrontBase": [
+        35.06,
+        37.26,
+        -257.315
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.28,
+      "height": 2.35,
+      "aboveTerrace": 12.22,
+      "top": 14.57,
+      "floorEstimate": "high",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W066",
+      "building": "East gable",
+      "kind": "window",
+      "worldBase": [
+        53.13,
+        25.84,
+        -245.11
+      ],
+      "localBase": [
+        18.13,
+        0.84,
+        -0.11
+      ],
+      "litFrontBase": [
+        53.365,
+        25.88,
+        -245.11
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 0.84,
+      "top": 2.96,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W067",
+      "building": "East gable",
+      "kind": "window",
+      "worldBase": [
+        53.13,
+        25.84,
+        -247.99
+      ],
+      "localBase": [
+        18.13,
+        0.84,
+        -2.99
+      ],
+      "litFrontBase": [
+        53.365,
+        25.88,
+        -247.99
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 0.84,
+      "top": 2.96,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W068",
+      "building": "East gable",
+      "kind": "window",
+      "worldBase": [
+        53.13,
+        29.39,
+        -245.11
+      ],
+      "localBase": [
+        18.13,
+        4.39,
+        -0.11
+      ],
+      "litFrontBase": [
+        53.365,
+        29.43,
+        -245.11
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 4.39,
+      "top": 6.51,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W069",
+      "building": "East gable",
+      "kind": "window",
+      "worldBase": [
+        53.13,
+        29.39,
+        -247.99
+      ],
+      "localBase": [
+        18.13,
+        4.39,
+        -2.99
+      ],
+      "litFrontBase": [
+        53.365,
+        29.43,
+        -247.99
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 4.39,
+      "top": 6.51,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W070",
+      "building": "East gable",
+      "kind": "window",
+      "worldBase": [
+        53.13,
+        32.62,
+        -245.11
+      ],
+      "localBase": [
+        18.13,
+        7.62,
+        -0.11
+      ],
+      "litFrontBase": [
+        53.365,
+        32.66,
+        -245.11
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 7.62,
+      "top": 9.74,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W071",
+      "building": "East gable",
+      "kind": "window",
+      "worldBase": [
+        53.13,
+        32.62,
+        -247.99
+      ],
+      "localBase": [
+        18.13,
+        7.62,
+        -2.99
+      ],
+      "litFrontBase": [
+        53.365,
+        32.66,
+        -247.99
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 7.62,
+      "top": 9.74,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W072",
+      "building": "East gable",
+      "kind": "window",
+      "worldBase": [
+        53.13,
+        35.73,
+        -246.55
+      ],
+      "localBase": [
+        18.13,
+        10.73,
+        -1.55
+      ],
+      "litFrontBase": [
+        53.365,
+        35.77,
+        -246.55
+      ],
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 90.0,
+      "width": 1.2,
+      "height": 2.05,
+      "aboveTerrace": 10.73,
+      "top": 12.78,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W073",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        25.49,
+        25.84,
+        -247.22
+      ],
+      "localBase": [
+        -9.51,
+        0.84,
+        -2.22
+      ],
+      "litFrontBase": [
+        25.255,
+        25.88,
+        -247.22
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 0.84,
+      "top": 2.96,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W074",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        25.49,
+        25.84,
+        -243.78
+      ],
+      "localBase": [
+        -9.51,
+        0.84,
+        1.22
+      ],
+      "litFrontBase": [
+        25.255,
+        25.88,
+        -243.78
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 0.84,
+      "top": 2.96,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W075",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        25.49,
+        29.39,
+        -247.22
+      ],
+      "localBase": [
+        -9.51,
+        4.39,
+        -2.22
+      ],
+      "litFrontBase": [
+        25.255,
+        29.43,
+        -247.22
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 4.39,
+      "top": 6.51,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W076",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        25.49,
+        29.39,
+        -243.78
+      ],
+      "localBase": [
+        -9.51,
+        4.39,
+        1.22
+      ],
+      "litFrontBase": [
+        25.255,
+        29.43,
+        -243.78
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 4.39,
+      "top": 6.51,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W077",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        25.49,
+        32.62,
+        -247.22
+      ],
+      "localBase": [
+        -9.51,
+        7.62,
+        -2.22
+      ],
+      "litFrontBase": [
+        25.255,
+        32.66,
+        -247.22
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 7.62,
+      "top": 9.74,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W078",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        25.49,
+        32.62,
+        -243.78
+      ],
+      "localBase": [
+        -9.51,
+        7.62,
+        1.22
+      ],
+      "litFrontBase": [
+        25.255,
+        32.66,
+        -243.78
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 7.62,
+      "top": 9.74,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W079",
+      "building": "West residence",
+      "kind": "window",
+      "worldBase": [
+        25.49,
+        35.73,
+        -245.5
+      ],
+      "localBase": [
+        -9.51,
+        10.73,
+        -0.5
+      ],
+      "litFrontBase": [
+        25.255,
+        35.77,
+        -245.5
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 270.0,
+      "width": 1.2,
+      "height": 2.05,
+      "aboveTerrace": 10.73,
+      "top": 12.78,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W080",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        49.92,
+        25.84,
+        -253.71
+      ],
+      "localBase": [
+        14.92,
+        0.84,
+        -8.71
+      ],
+      "litFrontBase": [
+        49.92,
+        25.88,
+        -253.945
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 0.84,
+      "top": 2.96,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W081",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        46.48,
+        25.84,
+        -253.71
+      ],
+      "localBase": [
+        11.48,
+        0.84,
+        -8.71
+      ],
+      "litFrontBase": [
+        46.48,
+        25.88,
+        -253.945
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 0.84,
+      "top": 2.96,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W082",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        49.92,
+        29.39,
+        -253.71
+      ],
+      "localBase": [
+        14.92,
+        4.39,
+        -8.71
+      ],
+      "litFrontBase": [
+        49.92,
+        29.43,
+        -253.945
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 4.39,
+      "top": 6.51,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W083",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        46.48,
+        29.39,
+        -253.71
+      ],
+      "localBase": [
+        11.48,
+        4.39,
+        -8.71
+      ],
+      "litFrontBase": [
+        46.48,
+        29.43,
+        -253.945
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 4.39,
+      "top": 6.51,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W084",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        49.92,
+        32.62,
+        -253.71
+      ],
+      "localBase": [
+        14.92,
+        7.62,
+        -8.71
+      ],
+      "litFrontBase": [
+        49.92,
+        32.66,
+        -253.945
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 7.62,
+      "top": 9.74,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W085",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        46.48,
+        32.62,
+        -253.71
+      ],
+      "localBase": [
+        11.48,
+        7.62,
+        -8.71
+      ],
+      "litFrontBase": [
+        46.48,
+        32.66,
+        -253.945
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 7.62,
+      "top": 9.74,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W086",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        48.2,
+        35.73,
+        -253.71
+      ],
+      "localBase": [
+        13.2,
+        10.73,
+        -8.71
+      ],
+      "litFrontBase": [
+        48.2,
+        35.77,
+        -253.945
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.2,
+      "height": 2.05,
+      "aboveTerrace": 10.73,
+      "top": 12.78,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W087",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        49.76,
+        25.84,
+        -241.99
+      ],
+      "localBase": [
+        14.76,
+        0.84,
+        3.01
+      ],
+      "litFrontBase": [
+        49.76,
+        25.88,
+        -241.755
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 0.84,
+      "top": 2.96,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W088",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        49.76,
+        29.39,
+        -241.99
+      ],
+      "localBase": [
+        14.76,
+        4.39,
+        3.01
+      ],
+      "litFrontBase": [
+        49.76,
+        29.43,
+        -241.755
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 4.39,
+      "top": 6.51,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W089",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        49.76,
+        32.62,
+        -241.99
+      ],
+      "localBase": [
+        14.76,
+        7.62,
+        3.01
+      ],
+      "litFrontBase": [
+        49.76,
+        32.66,
+        -241.755
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.18,
+      "height": 2.12,
+      "aboveTerrace": 7.62,
+      "top": 9.74,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W090",
+      "building": "East crosswing",
+      "kind": "window",
+      "worldBase": [
+        48.2,
+        35.73,
+        -241.99
+      ],
+      "localBase": [
+        13.2,
+        10.73,
+        3.01
+      ],
+      "litFrontBase": [
+        48.2,
+        35.77,
+        -241.755
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yawDeg": 0.0,
+      "width": 1.2,
+      "height": 2.05,
+      "aboveTerrace": 10.73,
+      "top": 12.78,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": "partial rotunda overlap",
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W091",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        43.4,
+        25.9,
+        -253.92
+      ],
+      "localBase": [
+        8.4,
+        0.9,
+        -8.92
+      ],
+      "litFrontBase": [
+        43.4,
+        25.94,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 0.9,
+      "top": 3.1,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W092",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        43.4,
+        29.35,
+        -253.92
+      ],
+      "localBase": [
+        8.4,
+        4.35,
+        -8.92
+      ],
+      "litFrontBase": [
+        43.4,
+        29.39,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 4.35,
+      "top": 6.55,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W093",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        43.4,
+        32.72,
+        -253.92
+      ],
+      "localBase": [
+        8.4,
+        7.72,
+        -8.92
+      ],
+      "litFrontBase": [
+        43.4,
+        32.76,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 7.72,
+      "top": 9.92,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W094",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        41.05,
+        25.9,
+        -253.92
+      ],
+      "localBase": [
+        6.05,
+        0.9,
+        -8.92
+      ],
+      "litFrontBase": [
+        41.05,
+        25.94,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 0.9,
+      "top": 3.1,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W095",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        41.05,
+        29.35,
+        -253.92
+      ],
+      "localBase": [
+        6.05,
+        4.35,
+        -8.92
+      ],
+      "litFrontBase": [
+        41.05,
+        29.39,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 4.35,
+      "top": 6.55,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W096",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        41.05,
+        32.72,
+        -253.92
+      ],
+      "localBase": [
+        6.05,
+        7.72,
+        -8.92
+      ],
+      "litFrontBase": [
+        41.05,
+        32.76,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 7.72,
+      "top": 9.92,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W097",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        31.35,
+        25.9,
+        -253.92
+      ],
+      "localBase": [
+        -3.65,
+        0.9,
+        -8.92
+      ],
+      "litFrontBase": [
+        31.35,
+        25.94,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 0.9,
+      "top": 3.1,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W098",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        31.35,
+        29.35,
+        -253.92
+      ],
+      "localBase": [
+        -3.65,
+        4.35,
+        -8.92
+      ],
+      "litFrontBase": [
+        31.35,
+        29.39,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 4.35,
+      "top": 6.55,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W099",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        31.35,
+        32.72,
+        -253.92
+      ],
+      "localBase": [
+        -3.65,
+        7.72,
+        -8.92
+      ],
+      "litFrontBase": [
+        31.35,
+        32.76,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 7.72,
+      "top": 9.92,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W100",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        28.83,
+        25.9,
+        -253.92
+      ],
+      "localBase": [
+        -6.17,
+        0.9,
+        -8.92
+      ],
+      "litFrontBase": [
+        28.83,
+        25.94,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 0.9,
+      "top": 3.1,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W101",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        28.83,
+        29.35,
+        -253.92
+      ],
+      "localBase": [
+        -6.17,
+        4.35,
+        -8.92
+      ],
+      "litFrontBase": [
+        28.83,
+        29.39,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 4.35,
+      "top": 6.55,
+      "floorEstimate": "lower upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": []
+    },
+    {
+      "id": "W102",
+      "building": "North hall",
+      "kind": "window",
+      "worldBase": [
+        28.83,
+        32.72,
+        -253.92
+      ],
+      "localBase": [
+        -6.17,
+        7.72,
+        -8.92
+      ],
+      "litFrontBase": [
+        28.83,
+        32.76,
+        -254.155
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.06,
+      "height": 2.2,
+      "aboveTerrace": 7.72,
+      "top": 9.92,
+      "floorEstimate": "upper",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        8.8
+      ]
+    },
+    {
+      "id": "W103",
+      "building": "North hall",
+      "kind": "dormer",
+      "worldBase": [
+        31.4,
+        36.33,
+        -253.575
+      ],
+      "localBase": [
+        -3.6,
+        11.33,
+        -8.575
+      ],
+      "litFrontBase": [
+        31.4,
+        36.37,
+        -253.81
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 11.33,
+      "top": 12.92,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "W104",
+      "building": "North hall",
+      "kind": "dormer",
+      "worldBase": [
+        41.76,
+        36.33,
+        -253.575
+      ],
+      "localBase": [
+        6.76,
+        11.33,
+        -8.575
+      ],
+      "litFrontBase": [
+        41.76,
+        36.37,
+        -253.81
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 0.71,
+      "height": 1.59,
+      "aboveTerrace": 11.33,
+      "top": 12.92,
+      "floorEstimate": "roof",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [
+        12.5
+      ]
+    },
+    {
+      "id": "D105",
+      "building": "North bay",
+      "kind": "double door motif",
+      "worldBase": [
+        37.86005,
+        25.28,
+        -258.42649
+      ],
+      "localBase": [
+        2.86005,
+        0.28,
+        -13.42649
+      ],
+      "litFrontBase": [
+        37.99274,
+        25.32,
+        -258.62044
+      ],
+      "outward": [
+        0.56464,
+        0.0,
+        -0.82534
+      ],
+      "yawDeg": 145.6225,
+      "width": 1.07,
+      "height": 2.8,
+      "aboveTerrace": 0.28,
+      "top": 3.08,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [],
+      "functional": false,
+      "pivot": false,
+      "separateMovableLeaves": false,
+      "passable": false,
+      "collision": "terraceClear region exclusion, no door collider",
+      "woodLeafSize": [
+        0.49862,
+        2.16727,
+        0.09
+      ]
+    },
+    {
+      "id": "D106",
+      "building": "North bay",
+      "kind": "double door motif",
+      "worldBase": [
+        36.2,
+        25.28,
+        -258.94
+      ],
+      "localBase": [
+        1.2,
+        0.28,
+        -13.94
+      ],
+      "litFrontBase": [
+        36.2,
+        25.32,
+        -259.175
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yawDeg": 180.0,
+      "width": 1.07,
+      "height": 2.8,
+      "aboveTerrace": 0.28,
+      "top": 3.08,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [],
+      "functional": false,
+      "pivot": false,
+      "separateMovableLeaves": false,
+      "passable": false,
+      "collision": "terraceClear region exclusion, no door collider",
+      "woodLeafSize": [
+        0.49862,
+        2.16727,
+        0.09
+      ]
+    },
+    {
+      "id": "D107",
+      "building": "North bay",
+      "kind": "double door motif",
+      "worldBase": [
+        34.53995,
+        25.28,
+        -258.42649
+      ],
+      "localBase": [
+        -0.46005,
+        0.28,
+        -13.42649
+      ],
+      "litFrontBase": [
+        34.40726,
+        25.32,
+        -258.62044
+      ],
+      "outward": [
+        -0.56464,
+        0.0,
+        -0.82534
+      ],
+      "yawDeg": 214.3775,
+      "width": 1.07,
+      "height": 2.8,
+      "aboveTerrace": 0.28,
+      "top": 3.08,
+      "floorEstimate": "ground",
+      "material": "M134 + wood M133, trim M130/131/132/135",
+      "transparent": false,
+      "emissivePanel": true,
+      "wallOpening": false,
+      "overlapNote": null,
+      "screeningFloorsCut": [],
+      "functional": false,
+      "pivot": false,
+      "separateMovableLeaves": false,
+      "passable": false,
+      "collision": "terraceClear region exclusion, no door collider",
+      "woodLeafSize": [
+        0.49862,
+        2.16727,
+        0.09
+      ]
+    }
+  ],
+  "otherGlazing": [
+    {
+      "id": 29,
+      "name": "Dome glass",
+      "worldMin": [
+        42.26,
+        40.32,
+        -243.64
+      ],
+      "worldMax": [
+        48.34,
+        46.09756,
+        -237.56
+      ],
+      "worldCenter": [
+        45.3,
+        43.20878,
+        -240.6
+      ],
+      "widthHeightDepth": [
+        6.08,
+        5.77757,
+        6.08
+      ],
+      "rotationXYZdeg": [
+        0,
+        0,
+        0
+      ],
+      "type": "open glazing skin",
+      "material": "Glazing",
+      "triangles": 768,
+      "allEdgesPaired5dp": false,
+      "accessStudy": "vertical access from rotunda",
+      "constraint": "glazed, no portal",
+      "estimatedAreaBeforeOverlap": null
+    },
+    {
+      "id": 34,
+      "name": "Conservatory glass",
+      "worldMin": [
+        47.17666,
+        25.32,
+        -245.01
+      ],
+      "worldMax": [
+        56.11,
+        31.1,
+        -235.99
+      ],
+      "worldCenter": [
+        51.64333,
+        28.21,
+        -240.5
+      ],
+      "widthHeightDepth": [
+        8.93334,
+        5.78,
+        9.02
+      ],
+      "rotationXYZdeg": [
+        0,
+        0,
+        0
+      ],
+      "type": "open glazing skin",
+      "material": "Glazing",
+      "triangles": 246,
+      "allEdgesPaired5dp": false,
+      "accessStudy": "east wing or rotunda",
+      "constraint": "glazed, no portal",
+      "estimatedAreaBeforeOverlap": null
+    },
+    {
+      "id": 36,
+      "name": "Skylight",
+      "worldMin": [
+        49.95,
+        31.1,
+        -242.15
+      ],
+      "worldMax": [
+        53.25,
+        31.16,
+        -238.85
+      ],
+      "worldCenter": [
+        51.6,
+        31.13,
+        -240.5
+      ],
+      "widthHeightDepth": [
+        3.3,
+        0.06,
+        3.3
+      ],
+      "rotationXYZdeg": [
+        0,
+        0,
+        0
+      ],
+      "type": "lathed or faceted mass",
+      "material": "Glazing",
+      "triangles": 124,
+      "allEdgesPaired5dp": true,
+      "accessStudy": null,
+      "constraint": "no independent room assumed",
+      "estimatedAreaBeforeOverlap": null
+    }
+  ]
+}

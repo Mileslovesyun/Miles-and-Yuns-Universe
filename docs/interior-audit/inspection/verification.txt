@@ -1,0 +1,6 @@
+Moonpine-Gate-F-Approved.zip 81e11a29cd21620757db015acc9bcc2eef9194d175fc5cbb3d6bbf9615eb05d4 334 original files identical, CRC check passed
+Additional source files outside audit vs approved archive []
+Public and served build assets identical
+architectural-diagrams 17 valid PNGs
+screenshots 22 valid PNGs
+JSON and local Markdown link checks passed

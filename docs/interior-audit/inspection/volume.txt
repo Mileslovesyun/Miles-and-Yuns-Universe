@@ -1,0 +1,6 @@
+Gross integrated union m3 5908.759125000019
+0 floor envelope m2 404.2725000000001 intrusions []
+4.15 floor envelope m2 397.5175000000001 intrusions []
+8.8 floor envelope m2 342.2800000000001 intrusions [(21, np.float64(1.56)), (22, np.float64(0.9))]
+12.5 floor envelope m2 86.62500000000001 intrusions [(21, np.float64(0.0)), (22, np.float64(0.0))]
+Height envelopes exclude chimneys, architecture trim, annex and caps.

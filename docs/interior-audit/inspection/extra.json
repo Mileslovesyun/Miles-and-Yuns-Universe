@@ -1,0 +1,71 @@
+{
+  "inside-pavilion": {
+    "v": [
+      53.55,
+      27.1,
+      -239.7,
+      50.2,
+      27.7,
+      -242,
+      85
+    ],
+    "times": [],
+    "counts": {
+      "frame": 3,
+      "calls": 73,
+      "triangles": 740480,
+      "points": 4933,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 158,
+      "textures": 31
+    }
+  },
+  "spire-detail": {
+    "v": [
+      18,
+      43,
+      -229,
+      25.35,
+      44,
+      -240.4,
+      56
+    ],
+    "times": [],
+    "counts": {
+      "frame": 4,
+      "calls": 36,
+      "triangles": 399614,
+      "points": 3909,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 158,
+      "textures": 31
+    }
+  },
+  "square-telephoto": {
+    "v": [
+      0,
+      1.65,
+      -14,
+      36,
+      36,
+      -245,
+      9
+    ],
+    "times": [],
+    "counts": {
+      "frame": 5,
+      "calls": 133,
+      "triangles": 919492,
+      "points": 4722,
+      "lines": 0
+    },
+    "allocated": {
+      "geometries": 158,
+      "textures": 31
+    }
+  }
+}
