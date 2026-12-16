@@ -1,0 +1,7 @@
+Chromium, emulated phone layout {
+  images: 12,
+  missing: 0,
+  contentWidth: 390,
+  viewport: 390,
+  open: true
+}

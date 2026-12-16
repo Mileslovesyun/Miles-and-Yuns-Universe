@@ -196,6 +196,7 @@ export async function createScene() {
     }),
   )
   scene.add(snow)
+  let rooms: T.Object3D | undefined
   let architecture: T.Object3D | undefined,
     firs: T.Object3D | undefined,
     reflection: T.Object3D | undefined,
@@ -207,6 +208,7 @@ export async function createScene() {
     firs = residence.getObjectByName('Alpine firs')
     reflection = residence.getObjectByName('Pond reflection')
     glow = residence.getObjectByName('Lantern glow')
+    rooms = residence.getObjectByName('Interior • spatial study')
     scene.add(residence)
     shadowZone = -1
   }
@@ -263,6 +265,24 @@ export async function createScene() {
       const pos = flake.attributes.position
       for (let i = 0; i < pos.count; i++)
         pos.setY(i, (xyz[i * 3 + 1] + 21 - (time % 21)) % 21)
+      if (rooms?.visible) {
+        // Reject flakes within the connected building while doors are open.
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i) + snow.position.x - 35,
+            z = pos.getZ(i) + snow.position.z + 245
+          const y = pos.getY(i) + snow.position.y - 25
+          if (y < 0) continue
+          if (
+            (x > -9.5 && x < 18.13 && z > -8.9 && z < 5.8 && y < 14.5) ||
+            (x > -3.2 && x < 4.85 && z > -14 && z < 7.41 && y < 17.9) ||
+            (Math.hypot(x + 9.65, z - 4.6) < 2.6 && y < 21) ||
+            (Math.hypot(x - 10.3, z - 4.4) < 3.05 && y < 21.1) ||
+            (Math.hypot(x - 16.6, z - 4.5) < 4.51 && y < 6.16) ||
+            (Math.hypot(x - 5.38, z - 4.91) < 2.94 && y < 8.85)
+          )
+            pos.setY(i, -1000)
+        }
+      }
       pos.needsUpdate = true
       snow.position.x += 0.45 * Math.sin(time * 0.34)
     },

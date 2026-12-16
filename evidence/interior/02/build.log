@@ -1,0 +1,18 @@
+
+> moonpine-christmas@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 37 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    4.05 kB │ gzip:   1.59 kB
+dist/assets/index-i4RAU0kf.css     5.19 kB │ gzip:   1.82 kB
+dist/assets/greybox-CX50sRhC.js    2.63 kB │ gzip:   1.47 kB
+dist/assets/portals-DJezA3Pc.js    5.65 kB │ gzip:   2.72 kB
+dist/assets/castle-C1v2CYts.js    32.10 kB │ gzip:  13.60 kB
+dist/assets/walk-BncBYADe.js      35.25 kB │ gzip:   9.86 kB
+dist/assets/index-BYSKTAKQ.js    725.47 kB │ gzip: 191.91 kB
+
+✓ built in 446ms

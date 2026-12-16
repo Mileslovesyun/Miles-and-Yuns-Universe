@@ -4,7 +4,7 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 
 |Stage|Status|Remaining submission|
 |---|---|---|
-|02|NOT STARTED|Greybox, two-way traversal|
+|02|PASSED|Four independent approvals. Reviewed checkpoint interior-stage-02-pass.|
 |03|NOT STARTED|Camera and controls|
 |04|NOT STARTED|Time and weather|
 |05|NOT STARTED|Architectural finishing|
@@ -14,3 +14,33 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |09|NOT STARTED|Optimization and hardware|
 |10|NOT STARTED|Presentation|
 |11|NOT STARTED|Integration and delivery|
+
+## 02 · Blockout and spatial architecture — PASSED
+
+### Reviewed scope
+
+The opt-in `/?interior&castle&walk=garden` route uses the same camera, scene and metre coordinates as the original square, approach and castle. Face the porch, walk to the timber doors and use E or the door button. The approved default route remains available. This stage uses plain study surfaces. Furniture, decorative lighting and the clock belong to later stages.
+
+The 42 walking stops include the porch, north exits, guest and private spaces, both sides of the palm, tower landings and the accessible balconies. The graph has 41 two-way links. The upper Memory Room adjoins the gallery. The ground bay is a sitting alcove. B17 stays view-only. The central archive and each tower have separate stairs. Two 306 mm-wide roof tips do not provide standing width. The telescope and tea seating stay reserved for the adjoining enclosed rooms.
+
+The immutable source remains on `gate-f-exterior-approved`. The interval since `interior-stage-01-pass` adds src/interior, the opt-in hooks in src/main.ts, src/core/scene.ts and src/world/castle.ts, the door control in index.html and src/style.css, two test suites, offline tools and the records listed in docs/ASSET_REGISTER.md. No remote or destructive operations. No changes to art, public assets, Gate F evidence, the audit or Stage 1 survey.
+
+### Evidence
+
+Approved submission `index-Bf2YV4M4` on interior/development. [Test log](../../evidence/interior/02/recheck/test.log) records 87 passes across six files. All four GLB validations had zero errors or warnings. [Build](../../evidence/interior/02/recheck/build.log) passed type checking and production bundling. The main chunk is 727.13 kB before gzip. Vite's size advisory is assigned to Stage 9.
+
+[Clearance](../../evidence/interior/02/recheck/clearance.log) includes 5,072 floor and headroom samples. The script uses the GLB, live estate construction, open leaves, stair sectors, deck and inner shell. It also casts along route segments at 0.36, 1.10 and 1.65 m to detect vertical obstacles. These are finite samples. The route suite independently opens, walks and reseals each connection using the production movement functions.
+
+The [walk sheet](../../evidence/interior/02/Moonpine-walk.html) is an offline selection of actual screenshots. The [entrance test](../../evidence/interior/02/recheck/browser.log) uses the controls after setting the initial look direction. Fixed cameras in [facade.mjs](../../tools/interior/facade.mjs) inspect the upper storeys and glass after exercising the leaves. [Pixel checks](../../evidence/interior/02/recheck/difference.log) require all 20 outside or glazed controls. The former solid hall and west tower are deliberately excluded from comparison with their former closed masses.
+
+To repeat, run `npm run build`, `npm test`, and `node tools/interior/clearance.mjs` under Node 24. Serve dist via `node_modules/.bin/vite preview --port 4317 --strictPort`. Run `node tools/interior/inspect.mjs`, `node tools/interior/facade.mjs`, then `python tools/interior/difference.py`. Set MOONPINE_EVIDENCE to a fresh directory for a separate run. The captures use Chromium SwiftShader. Real desktop and phone performance remain NOT VERIFIED until Stage 9.
+
+See [reviews](REVIEWS.md) for reinspection results, limitations and owners. The stage commit is tagged `interior-stage-02-pass` on top of b19430f. All four independent reviews passed. The software worker check reported a maximum 80.4 ms heartbeat gap during cutting. Resource counts held after warm-up. Cold finalization and first-open costs require Stage 9 profiling. Fine seams remain assigned to Stage 5.
+
+The script-free walk sheet embeds twelve captures. It passed a Chromium layout check at 390 pixels wide, with all twelve images loaded and the disclosure controls working. It is a still-image review, separate from the live walking route.
+
+### Earlier stops and recovery
+
+The first stop followed two residual closed-view mismatches. [Earlier counts](../../evidence/interior/02/comparisons.md) and the failed reviews remain archived. The owner authorized further corrections. The earlier ten-view `resumed` set and the first twenty-view `validation` set predate the final inward hinge and pane fixes. Use `recheck` for the final candidate.
+
+The original branch baseline and Stage 1 recovery bundle are untouched. Historical overlays in /workspace/recovery are Moonpine-02-resume.tgz, Moonpine-02-blocked.zip, Moonpine-02-preflight.tgz and Moonpine-02-validated-candidate.tgz. These overlays all predate the reviewed build.

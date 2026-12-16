@@ -1,0 +1,9 @@
+ready 30,26.65,-232.4
+threshold 30,26.65,-237.89333333333403 Terrace ground true
+opened 30,26.65,-237.89333333333403 Terrace ground true
+entry 30,26.65,-240.93333333333396 01 ground true
+closedInside 30,26.65,-240.93333333333396 01 ground true
+living 30,26.65,-240.93333333333396 01 ground true
+stair 30,26.65,-245.25333333333387 01 ground false
+outsideAgain 30,26.65,-237.89333333333403 Terrace ground true
+Continuous entry and return passed

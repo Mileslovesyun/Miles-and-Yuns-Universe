@@ -425,6 +425,10 @@ export async function castle(loader: GLTFLoader) {
         o.material.map = map
     })
   }
+  if (new URLSearchParams(location.search).has('interior')) {
+    const { assemble } = await import('../interior/assembly')
+    await assemble(model, details)
+  }
   model.position.set(35, 25, -245)
   return model
 }

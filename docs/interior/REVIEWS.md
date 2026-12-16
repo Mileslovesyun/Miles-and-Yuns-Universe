@@ -8,3 +8,41 @@
 |tech_e · performance/device|PASS for software baseline. Minor cold shadow-zone measurement caveat. Physical hardware NOT VERIFIED.|Separated 73-call cold pose and warmed 39-call tower, 36-call glass room. Hardware remains a later required test.|
 
 All four verdicts cover survey feasibility only. Operable portals, walking, guard collision, actual production facade comparisons and device performance remain open for later stages.
+
+# 02 · Recovered greybox review
+
+|Scope|Verdict and evidence|Next verification|
+|---|---|---|
+|visual_02|FAIL major. Residual seams after two corrections against matching controls. 20 changed pixels in entrance view, 22 in glass tower view, 130 in conservatory view. No identifiable new furnishings or silhouette changes.|Check original triangle interpolation, clipping, threshold and draw ordering. Repeat all ten pairs and refresh open-door views.|
+|technical_02|FAIL critical. The closed B15 wall can be crossed at world (35.24,30.80,−256) with displacement (0,−2). D051 inner prompt requires less than 1.70 m while the interlock requires at least 1.78 m.|Restrict crossings to the open portal width minus visitor radius. Match prompt and action range to the swept leaf. Add closed-wall and inside operation regression tests.|
+|geometry_02|FAIL critical. Independently crossed B15 to local Z −12.83 at X 2.45. D051 and helical centre lines passed preliminary headroom samples.|Reinspect the full clearance around actual cut openings and all landings including guards and balcony access.|
+|cost_02|FAIL major. Chromium measured 6.03 seconds of synchronous cutting, 6.20 seconds including greybox. Independent Node test agreed. Approximately 28.4 MB additional geometry and 166 leaf meshes activated together.|Precompute the derivative or move construction off the main thread. Limit activation to moving components and remeasure cold load and transitions. Physical devices NOT VERIFIED.|
+
+The findings above refer to the earlier blocked submission. The owner authorized the continuation below.
+
+## 02 · Reinspection after recovery
+
+Previous controls and review findings are retained. The intermediate set is `evidence/interior/02/validation`. The final candidate is `index-Bf2YV4M4` in [recheck](../../evidence/interior/02/recheck/). Reviewers remained read-only.
+
+|Review|Finding|Correction and reinspection|
+|---|---|---|
+|visual_02|FAIL major on upper walls and attic. Exposed slate backs, inward dormer projections and missing return guards. The earlier 10 closed controls had passed.|Intersected the same pitched profiles for the cut shell and inner lining, enclosed the attic perimeter, trimmed the spire and guarded the stairs. visual_check passed the 20 controls and upper views on the intermediate build. Reframed the downward west return per the reviewer's request.|
+|geometry_02|FAIL major. Missing physical slab tops at W087, the three rear exits and six balconies despite analytic support. Dormer backs intruded at the west summit.|Added permanent bridging thresholds. Cleared the tapered west crown inside the slate profile. The revised landing bridge and guard allow a full 89-rise east round trip.|
+|technical_02|FAIL major. Closing north exits disabled the path to the promenade. B20 allowed closure too near the visitor.|Separated permanent exterior paths from the moving leaves and verified support in the proposed closed state before operation. New outside closure and shallow-deck tests pass. The original B15 bypass and inside D051 prompt were also rechecked.|
+|geometry_check|FAIL major on the intermediate build. A hidden section of conservatory glass crossed the kitchen route at Z 1.197. Minor west turn shortfall of 8.6 mm.|PASS on final candidate. The worker trims the concealed overlap in the opaque wing. Twelve additional rays clear the pane. The 1.67 m turn follows the diagonal before resolving wall slides. Independent walk covered 42 stops, 41 links, 13,866 samples, maximum rise 0.1796 m, all 12 closures on return. 6,630 threshold rays, zero failures. West overhead 1.93 m. B15, D051 and the guarded hatch passed.|
+|technical_check|FAIL major on the intermediate build. The entrance opened outward through a visitor, and the recessed slides could strike the operator.|Turned the entrance inward. Reserved the swept areas, shortened the slide recess to 80 mm, rounded open panel collision corners and constrained action positions. Added swept-motion regression cases.|
+|performance_check|Original 6.03 s synchronous carve was a major failure.|Moved work to a module worker. On the intermediate build 136 heartbeats ran during 2.72 s of worker activity with zero long tasks in that interval. Ten rendered entrance cycles and three all-door cycles held at 183 geometries, 31 textures and 38 programs after warm-up. Endpoints took 0.2–0.6 ms of CPU work. Forced GPU readback took seconds on SwiftShader. These are software diagnostics only.|
+
+Minor items assigned to the architectural lead for Stage 5 include hairline seams at the ridge and attic roof joints. The efficiency lead owns cold finalization, shadow refresh, upload cost and retained geometry measurements on physical devices for Stage 9. The control and camera pass owns simultaneous input, focus, prompt placement and smoothing.
+
+### Final build reinspection
+
+**Technical · PASS.** technical_check verified index-Bf2YV4M4 and walk-BY_zJVK9. The original D051 standing position cleared moving triangles by 0.751 m, improved from 0.00013 m. With the leaves open, a 0.63 m lateral offset passed with 0.371 m clearance. Offsets of 0.70, 0.79 and 0.815 m were blocked. B25 had at least 0.516 m clearance at the operating point. The reviewer independently traversed all stops and walked all three north approaches with the neighbouring doors also open. The original B15 side failures stayed blocked.
+
+**Performance · PASS for the Stage 2 regression.** performance_check used Chromium 156.0.8078.79 SwiftShader, 1100 × 720, balanced, during concurrent captures. The worker processed 28 requests including the buried glass, yielding 22 replacement batches. During 7.888 s of carving there were 311 heartbeat intervals, maximum 80.4 ms. Main-thread finalization took 488 ms. First-open submission took 586 ms, warm submission 2–27 ms. Derivative geometry used 29,350,608 bytes, 3,889,632 more than the active original batches. Both sets remain resident.
+
+Three rendered entrance cycles and one simultaneous stress cycle held at 183 geometries, 31 textures and 38 programs after first opening. Closed / open counts were 68 / 72 draws, 730,658 / 840,852 triangles. Across 840 simulated entrance ticks the mean, p95 and p99 were 1.00, 2.50 and 30.2 ms. With all twelve openings moving simultaneously they were 9.77, 42.6 and 48.3 ms. Forced readback took 8.68–10.89 s in both states. No sustained hardware frame rate follows from those observations. Stage 9 must profile the cold costs and retained buffers on isolated devices.
+
+**Visual · PASS.** visual_check inspected all 40 captures of the final build. All 20 sealed controls matched the originals byte for byte with zero changed pixels. The entrance now opens inward, and the closed porch before and after walking matches exactly. The revised west-return angle shows the end guard and descending treads. No roof or dormer backs were exposed. Minor finish seams remain assigned to Stage 5.
+
+**Decision · Stage 2 PASSED.** All four reviewers passed this build in their assigned scopes. The browser test returned to the identical porch position. No blocking Stage 2 finding remains. This decision covers the greybox only. The Stage 3 camera and input checks and later physical hardware tests remain open.

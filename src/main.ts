@@ -19,6 +19,8 @@ const views: [string, number, number, number, number, number, number][] = [
 const el = (s: string) => document.querySelector<HTMLElement>(s)!
 const status = el('#status')
 async function init() {
+  const action = el('#door')
+  let house: typeof import('./interior/walk').house | undefined
   const canvas = document.querySelector('canvas')!
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
   renderer.info.autoReset = false
@@ -133,6 +135,7 @@ async function init() {
   function select(i: number, mode = 'view') {
     keys.clear()
     held.clear()
+    house?.reset()
     garden = mode === 'garden'
     plan = mode === 'plan'
     walking = mode === 'walk' || garden
@@ -271,12 +274,17 @@ async function init() {
       : select(!atCastle && (plan || index === 0) ? 1 : index, 'walk')
   el('#switcher button').onclick = () => select(index - 1)
   el('#switcher button:last-child').onclick = () => select(index + 1)
+  action.onclick = () => {
+    if (walking && !guided && !dialog.open) house?.trigger(camera.position)
+  }
   window.onkeydown = (e) => {
     if (
       dialog.open ||
       (e.target === progress && /^(Arrow|Home|End|Page)/.test(e.code))
     )
       return
+    if (e.code === 'KeyE' && !e.repeat && !dialog.open && walking && !guided)
+      house?.trigger(camera.position)
     if (guided && /^(Key[WASD]|Arrow)/.test(e.code)) showGuide(false)
     if (walking && e.code.startsWith('Arrow')) e.preventDefault()
     if (walking && !e.repeat && !keys.has(e.code)) {
@@ -337,8 +345,11 @@ async function init() {
     v.normalize()
       .applyAxisAngle(T.Object3D.DEFAULT_UP, camera.rotation.y)
       .multiplyScalar(distance)
-    move(camera.position, v.x, v.z)
-    camera.position.y = groundLevel(camera.position.x, camera.position.z) + 1.65
+    if (!house?.travel(camera.position, v.x, v.z)) {
+      move(camera.position, v.x, v.z)
+      camera.position.y =
+        groundLevel(camera.position.x, camera.position.z) + 1.65
+    }
     dirty = true
   }
   let lastX = 0,
@@ -371,6 +382,7 @@ async function init() {
     el(selector).setAttribute('disabled', '')
   async function finishLoading() {
     await loadCastle()
+    if (params.has('interior')) house = (await import('./interior/walk')).house
     ready = true
     for (const selector of ['#location', '#journey', '#walk'])
       el(selector).removeAttribute('disabled')
@@ -400,6 +412,21 @@ async function init() {
         '',
         dt * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 4.8 : 2.83),
       )
+    }
+    if (house?.tick(dt)) {
+      renderer.shadowMap.needsUpdate = true
+      dirty = true
+    }
+    if (house) {
+      const d = walking && !guided && house.near(camera.position)
+      action.hidden = !d
+      if (d)
+        action.textContent =
+          (d.target ? 'Close ' : 'Open ') +
+          (d.id === 'Dome' ? 'hatch' : 'door') +
+          ' · E'
+      canvas.dataset.room = house.room
+      canvas.dataset.floor = house.floor
     }
     if (dirty || (!plan && !still)) {
       update(

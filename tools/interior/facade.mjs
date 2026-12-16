@@ -1,0 +1,111 @@
+// Production bundle instrumentation is local to the test browser. Fixed
+// diagnostic cameras are separate from inspect.mjs's continuous player walk.
+import { chromium } from 'playwright'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { strict as assert } from 'node:assert'
+const out =
+  (process.env.MOONPINE_EVIDENCE || 'evidence/interior/02/recheck') + '/'
+mkdirSync(out, { recursive: true })
+const views = {}
+for (const file of ['views', 'extra'])
+  Object.assign(
+    views,
+    JSON.parse(
+      readFileSync('docs/interior-audit/inspection/' + file + '.json'),
+    ),
+  )
+// The old audit's enclosed inside-hall and inside-west poses are inside
+// previously solid walls. Only compare exterior and glazed views at rest.
+const controls = Object.keys(views).filter(
+  (k) => !['inside-hall', 'inside-west'].includes(k),
+)
+assert.equal(controls.length, 20)
+const poses = {
+  upper: [-3, 10.45, -3.1, 1.2, 10.45, -9.4],
+  ridge: [0, 10.45, 6, 0, 12.7, 0.4],
+  attic: [0.8, 14.15, -0.95, 0.8, 14.15, -9],
+  'attic-return': [0.8, 14.15, -9, 0.8, 14.15, -0.95],
+  'west-top': [-9.65, 17.02, 3.82, -9.65, 16.7, 5.38],
+  'west-return': [-9.8, 17.02, 3.835, -9.47, 15.37, 4.6],
+  'upper-landing': [-3, 5.8, -3.1, 1, 6, -1],
+  'winter-in': [14.76, 1.65, 1.95, 14.76, 2.05, 6, 'W087'],
+  'winter-out': [14.76, 1.97, 4.4, 14.76, 1.7, 1, 'W087'],
+  'dome-open': [8.55, 17.1775, 3.94, 10.3, 15.55, 4.4, 'Dome'],
+  'dome-stair': [10.3, 16, 3.62, 8.5, 17, 4, 'Dome'],
+  'balcony-north': [1.2, 5.8, -11, 1.2, 5.6, -14, 'B15'],
+  'balcony-south': [0, 10.45, 6, 0, 10.15, 8, 'B20'],
+}
+const b = await chromium.launch({
+  executablePath: '/usr/bin/chromium',
+  args: ['--enable-unsafe-swiftshader'],
+})
+try {
+  const p = await b.newPage({ viewport: { width: 1100, height: 720 } })
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  await p.route('**/assets/index-*.js', async (route) => {
+    const response = await route.fetch()
+    const source = await response.text()
+    const names = source.match(
+      /(\w+)=new \w+\(\{canvas:\w+,antialias:!0\}\).*?\{scene:(\w+),update:(\w+),loadCastle:/s,
+    )
+    const house = source.match(/\.dataset.room=(\w+)\.room/)
+    if (!names || !house) throw Error('Unable to identify scene bindings')
+    const body = source.replace(
+      /(\w+)\.rotation.order=`YXZ`/,
+      'window.audit={scene:' +
+        names[2] +
+        ',update:' +
+        names[3] +
+        ',renderer:' +
+        names[1] +
+        ',house:()=>' +
+        house[1] +
+        ',camera:$1},$&',
+    )
+    await route.fulfill({ response, body })
+  })
+  await p.goto(
+    (process.env.MOONPINE_URL || 'http://localhost:4317') + '/?interior&still',
+  )
+  await p.waitForSelector('canvas[data-ready=true]', { timeout: 180000 })
+  const shoot = async (key, v) => {
+    const data = await p.evaluate((v) => {
+      const { scene: s, camera: c, renderer: r, update } = window.audit
+      c.position.set(...v.slice(0, 3))
+      c.lookAt(...v.slice(3, 6))
+      c.fov = v[6]
+      c.updateProjectionMatrix()
+      update(0, false, c, r, 'balanced', true)
+      r.info.reset()
+      r.render(s, c)
+      return r.domElement.toDataURL()
+    }, v)
+    writeFileSync(out + key + '.png', Buffer.from(data.split(',')[1], 'base64'))
+    console.log(key)
+  }
+  // Exercise the complete derivative before the comparison. Every leaf must
+  // return to rest and the original closed view must survive the round trip.
+  for (const [key, [x, y, z, u, w, q, id = 'D051']] of Object.entries(poses)) {
+    await p.evaluate((id) => {
+      const h = window.audit.house()
+      for (const d of h.doors) d.target = d.id === id ? 1 : 0
+      h.tick(1)
+      window.audit.renderer.shadowMap.needsUpdate = true
+    }, id)
+    await shoot(key, [35 + x, 25 + y, z - 245, 35 + u, 25 + w, q - 245, 75])
+  }
+  await p.evaluate(() => {
+    const h = window.audit.house()
+    for (const d of h.doors) d.target = 1
+    h.tick(1)
+    for (const d of h.doors) d.target = 0
+    h.tick(1)
+    window.audit.renderer.shadowMap.needsUpdate = true
+  })
+  if (!process.env.POSES_ONLY)
+    for (const key of controls) await shoot(key, views[key].v)
+  assert.deepEqual(errors, [])
+} finally {
+  await b.close()
+}

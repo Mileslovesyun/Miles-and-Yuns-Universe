@@ -453,3 +453,4 @@ dialog button {
   height: 38px;
   touch-action: none;
 }
+#door {position:fixed; left:50%; transform:translateX(-50%); bottom:26%; z-index:5; color:#ffedcd; background:#152037ef; padding:.9rem 1.25rem; border:1px solid #c3a26a; border-radius:2rem}
