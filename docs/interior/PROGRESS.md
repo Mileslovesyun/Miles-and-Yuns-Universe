@@ -7,7 +7,7 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |02|PASSED|Four independent approvals. Reviewed checkpoint interior-stage-02-pass.|
 |03|PASSED|Four approvals at interior-stage-03-pass.|
 |04|PASSED|Four approvals at interior-stage-04-pass.|
-|05|NOT STARTED|Architectural finishing|
+|05|PASSED|Four scoped approvals at interior-stage-05-pass.|
 |06|NOT STARTED|Materials|
 |07|NOT STARTED|Final lighting|
 |08|NOT STARTED|Furnishing and interaction|
@@ -58,3 +58,41 @@ The [build](../../evidence/interior/03/build.log) passed at index-cXsbRLNC with 
 The [repeat comparison](../../evidence/interior/04/final/difference.log) found zero differing pixels in 20 sealed exterior and through-glass controls after time changes and operating the doors. These captures predate the final adjustment of the non-reference moon glow, the interior threshold snow guard and the touch help copy. None of those paths affects the sealed 18:00 controls. The [phone recheck](../../evidence/interior/04/phone.log) exercised the final production bundle across 17:59, 18:00, 18:01 and 23:30 without moving the camera. It also verified [the standalone still comparison](../../evidence/interior/04/Moonpine-light.html) in Chromium at 390 × 844. Physical devices remain unverified.
 
 The next submission is Stage 5 architectural geometry. The rooms still use study surfaces. Furnishings and detailed light fixtures remain outstanding.
+
+## 05 · Architectural geometry — IN PROGRESS
+
+First interior study over the Stage 4 recovery point. Eleven passages and one library niche receive stepped pointed heads, shafts, plinths and capitals. The niche faces the split-level retaining wall. Six shelves occupy this dead end. The library route stays on the north side. The open-ended dressing-room partition has no opposing jamb and remains unarched.
+
+An independent lateral inspection found the shafts projected beyond the old wall clearance. The correction protects the full plinth corners. That exposed a pinch point on the private landing. Relocating the Memory Gallery partition 80 mm north to −5.08 retained both original walking lines. See tests/arches.test.ts and the interim findings in REVIEWS.md.
+
+Review images and logs live in evidence/interior/05. The browser command uses ARCH_CHECK=1 and POSES_ONLY=1 with the evidence directory set explicitly. Full Stage 5 facade comparisons, final room and roof geometry, stair, fireplace and architectural detail work, and all stage-level reviews remain open. No Stage 5 approval or tag.
+
+### Entrance hall and stair increment
+
+The interior study now includes a twelve-rib ceiling rose, paired floor compass, five west-wall lancets, panelled dado, turned balusters, newels and stepped handrails. See src/interior/royal.ts. The rail clearance radius now includes the 57 mm collars. A separate west wall collision box protects the arcade.
+
+The first nosing study overhung the risers at 11 route samples. Insetting the strips by 24 mm removed those conflicts. The final strip top is 1.5 mm above the step. The deeper straight treads overlap vertically to close the earlier fine gaps. The newel test was moved to the opposite rail because its original clear point was within the collision margin of a nearby partition.
+
+Use evidence/interior/05/refined for build, navigation, final headroom and renders. The stair log covers the final strip adjustment. The hall directory holds earlier frames and the sealed reference comparison before the west arcade and final tread changes. The study meshes are hidden when the original closed geometry is active. Repeat the full exterior suite at submission. No stage approval yet.
+
+### Royal rooms, attic and spiral stairs · in progress
+
+The drawing room and north lounge have recessed decorative hearth assemblies. They have no flues or combustion. The bedroom screen and two Memory Room panels leave the original balcony paths in place. No personal content has been added. Six coffer fields follow the local ceilings. Rafters line the two unobstructed ridge runs and both original tower spindles have fitted fluting and collars. Structural work remains on room transitions, upper wall joins, reveals and stair finishing. Later passes own surface finishes, electric flame effects, lighting and furnishings.
+
+Source in src/interior/suites.ts, greybox.ts and walk.ts. See tests/suites.test.ts. The [offline study](../../evidence/interior/05/Moonpine-rooms.html) embeds eight stills and passed a 390-pixel Chromium width and image-load check. Generate with node tools/interior/hall-sheet.mjs --suites. For the view suite set ARCH_CHECK=1 and SUITES_ONLY=1 with a fresh MOONPINE_EVIDENCE directory and run tools/interior/facade.mjs. Use tools/interior/difference.py against that same directory.
+
+The suites folder records 97 tests, four GLB validations and 5,072 geometry samples. The render and ray surveys preceded the final movement-only spindle safeguard. That correction leaves the mesh and camera poses unchanged. Device profiling remains open. The Stage 4 Git checkpoint and the subsequent Stage 5 overlays are separate. No Stage 5 approval yet.
+
+The [sealed comparison](../../evidence/interior/05/suites/difference.log) matched all 20 approved views pixel for pixel. The cumulative working overlay is /workspace/recovery/Moonpine-05-suites.tgz on interior-stage-04-pass.
+
+### Window cases and upper transitions · interim submission
+
+W066–069, W075–076 and W080–083 now have shallow recessed cases in the surveyed inner linings. Their sills and lateral axes follow the opening inventory. All ten have opaque backs and the original exterior glazing is untouched. The private Memory Room panels slide behind the north wall with B15. The rear library wall now spans to the attic underside. Both spiral stairs have contrasting leading edges on the rising sectors. The remaining window inventory is unchanged. This is a partial architectural submission.
+
+The [offline study](../../evidence/interior/05/Moonpine-windows.html) uses the same camera for the closed and open B15 pair. Reproduce via tools/interior/facade.mjs with ARCH_CHECK=1 and JOIN_CHECK=1. The additional SHELF_ONLY=1 and POSES_ONLY=1 flags repeat the shelf close-up. Generate the sheet via node tools/interior/hall-sheet.mjs --joins. See evidence/interior/05/joins for the tests, render counters and reference comparisons. The camera controls were captured before a movement-only window clearance correction and the final interior shelf inset.
+
+All 100 tests, four GLB validations and 5,072 clearance samples passed. The sealed comparison found zero changed pixels across all 20 references. The last shelf pass shortened the boards to the arch spring line. A faint joint is still visible at high magnification. The seven images loaded without overflow at 390 × 844 in Chromium. Physical phones remain unverified. Preserve /workspace/recovery/Moonpine-05-windows.tgz over interior-stage-04-pass. Stage 5 remains open for the whole-building review and finishing.
+
+## 05 · Final architecture review — PASSED
+
+The [phone overview](../../evidence/interior/05/Moonpine-architecture.html) contains sixteen stills. A 390 × 844 browser check loaded all sixteen without horizontal overflow. The continuous library wall supersedes earlier shelf overlays. The [final comparison](../../evidence/interior/05/review/difference.log) confirms exact matches for all 20 exterior and glazed controls after the doors cycled. The production build passed with a 735.66 kB main chunk and Vite size advisory. All 101 tests, four GLB validations and 5,072 clearance checks passed. See REVIEWS.md for the four findings, minor finishing items and performance risk. The acceptance is for architecture only. Physical devices and sustained performance are unverified.

@@ -66,3 +66,37 @@ NOT VERIFIED on physical devices or in rendered motion for every aspect ratio an
 - Performance PASS on incremental scope. After the first garden view, the software renderer reported 215 geometries and 39 textures through all remaining presets. The hall recorded 72 calls, the dome 228 and the garden 77. Front calls ranged from 96 to 130. The Stage 9 lead owns the cost of ten light gradients per fragment, shadow refresh during slider use and the Vite size advisory. Sustained GPU timing, memory recovery and real phones remain NOT VERIFIED.
 
 See evidence/interior/04/final/browser.log for renderer counters. A final touch-only wording change in the settings dialog was included in the phone recheck.
+
+## Stage 05 · Interim pointed head study only
+
+Visual inspection passed the first pointed profiles with a minor finding about pale trim. The lead darkened the outer moulding. The library reveal faced a raised floor, so the lead fitted a recessed bookcase. Check the wall above that shelf during the upper ceiling pass.
+
+Architectural inspection initially failed for insufficient clearance beside the shafts. A 0.35 m disc now clears the projecting bases and shelf bounds. The lead moved the internal gallery partition 80 mm to accommodate the trim. Independent reinspection passed 1,248 lateral and corner probes and both affected gallery links in both directions. The new tests also cover overhead clearance. These are partial checks only.
+
+### Hall and staircase increment
+
+Architecture PASS on 10,288 radial rail probes and 494 arcade probes. The lead corrected an invalid clear-point assertion using the opposite newel verified by the reviewer. Technical PASS on the 5,072-sample route survey after the tread inset. Visual PASS for the ceiling, inlay, arcade and circulation. The lead increased straight tread depth after seeing fine gaps. Closely paired caps at the near turn remain a minor Stage 5 finishing item. Performance PASS for static batching. Measure expanded vertex memory before further replication. No physical device verification. This review covers the increment only.
+
+### Royal rooms and roof study · scoped reviews
+
+- Architecture FAIL → PASS. The back of the bedroom screen projected 8 mm beyond its collision boundary. The lead reserved 10 mm behind each fixture. Reinspection covered 1,120 fitting probes and 2,208 attic probes with 2.537 m minimum sampled clearance under rafters. At 20 degrees on both first spiral treads a visitor could reach a radius of 490 mm. The direct 530 mm limit below the shaft tops stopped the same move at 532.9 mm. All 720 probes at 529 mm were rejected. The closed observatory deck crossing remains accessible.
+- Technical PASS for the new assemblies and their integration. No major findings outstanding.
+- Visual PASS on eight studies. Minor items assigned to the finishing pass include stray amber glow on the bedroom screen, masonry lines at the Memory Room threshold and low contrast between spiral treads. The archive image shows a ceiling and wall only. Navigation is tested separately.
+- Performance PASS for static batches. One extra iron colour batch. The last five room frames held at 207 geometries and 39 textures. Prioritize the salon and ridge stair in Stage 9 device checks.
+
+### Windows and upper transitions · interim reviews
+
+Architecture FAIL → PASS. W066 originally allowed the visitor 311 mm from a jamb. A rounded margin covers the entire physical case, including the 40 mm projection. All 7,200 face and corner probes now pass. The original position is blocked and a point at 351 mm is walkable. Another 10,303 valid positions showed no B15 panel incursion. The reviewer confirmed traversal in both directions.
+
+Technical PASS for window backs, sliding panels and stair edges. Performance PASS for shared batches and two moving meshes. Profile repeated cycling, cold assembly and hardware in Stage 9. Visual PASS for the matched balcony pair and window studies. The reviewer flagged a minor broken seam above the library arch. The lead inset the shelf sides by 5 mm to separate them from the arch face.
+
+## Stage 05 · Whole-building review
+
+The final submission supersedes the library arch in earlier studies. The shelf surround and the two wall returns now form one extrusion. The measured partition endpoints are shared with the collision model.
+
+- Architecture PASS. Independent traversal reached 42 stops over 82 crossings and resealed every door. The new library wall passed 7,128 independent rays. All 5,072 route clearance samples passed again.
+- Technical PASS on the cumulative implementation. Independent sweep found zero holes in 19,800 library rays. All 101 automated tests and four GLB validations passed.
+- Visual PASS. The seam above the shelf is resolved. Distinct minor findings remain on a roof slope behind the stair and at adjacent newel caps. The Stage 6 lead will check the slope seam with the UV grid and the cap spacing with the walnut finish.
+- Performance PASS for Stage 5, moderate loading risk. The independent comparison measured 183,676 room triangles and 13.23 MB of geometry buffers versus 23,182 and 1.67 MB in Stage 4. The hall accounts for 126,340 triangles. One Node construction sample rose from 401 to 1,509 ms. This is not a browser load benchmark. Stage 9 owns repeated baluster instancing, spatial batching and physical-device profiling. Avoid replicating more dense ornament until measured.
+
+Review captures, automated results and the final comparison are in evidence/interior/05/review. The standalone overview combines sixteen selected stills from the submitted increments.

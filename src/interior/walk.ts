@@ -1,3 +1,5 @@
+import { nearWindow } from './reveals'
+import { obstructed } from './suites'
 import type { Vector3 } from 'three'
 import plates from './plates.json'
 import { identify, contains as inside, roomGraph } from './graph'
@@ -98,6 +100,10 @@ for (const { x, z, levels } of towers) {
 }
 // Segmented partitions end at measured thresholds. The same segments block movement.
 export const walls: Wall[] = []
+export type Passage = {
+  x: number, z: number, y: number, top: number, width: number, alongX: boolean
+}
+export const passages: Passage[] = []
 function split(
   y: number,
   top: number,
@@ -108,6 +114,10 @@ function split(
   alongX: boolean,
   w = 1.54,
 ) {
+  // Only paired jambs can support a pointed head. Leave the open end
+  // of the dressing-room partition untouched.
+  if (gap - w / 2 - (alongX ? x : z) >= 0.22 && end - gap - w / 2 >= 0.22)
+    passages.push({ x: alongX ? gap : x, z: alongX ? z : gap, y, top, width: w, alongX })
   for (const [a, b] of [
     [alongX ? x : z, gap - w / 2],
     [gap + w / 2, end],
@@ -124,9 +134,11 @@ split(4.15, 7.08, -2.75, 0.3, 5.45, 2.25, false)
 split(4.15, 8.58, -2.75, 0.3, 2.75, -1.44, true)
 split(4.15, 7.08, -9.16, 0.34, -5.5, -5.99, true)
 split(4.15, 7.08, -2.1, -8.3, 4.45, 1.2, true)
-split(4.15, 7.08, -2.1, -5, 4.48, 1.2, true)
+split(4.15, 7.08, -2.1, -5.08, 4.48, 1.2, true)
 split(4.15, 7.08, 11.5, -5.9, 1.38, -2, false)
-split(7.3, 10, -2.14, -4.8, 4.46, 1, true)
+// This recess faces the 1.5 m split, not a level crossing.
+export const libraryNiche = { x: 1, z: -4.8, y: 7.3, width: 1.54, top: 10, left: -2.14, right: 4.46 }
+split(libraryNiche.y, libraryNiche.top, libraryNiche.left, libraryNiche.z, libraryNiche.right, libraryNiche.x, true, libraryNiche.width)
 split(7.3, 10, 11, -7.81, -0.9, -3, false)
 split(7.3, 9.76, -4.3, -4.7, 1.4, -2, false)
 // West-facing opening at the final three sectors of the rotunda stair.
@@ -366,6 +378,13 @@ export class Residence {
   }
   valid(x: number, z: number, y: number, closing?: Portal) {
     const h = this.support(x, z, y, false, closing)
+    if (obstructed(x,z,h) || nearWindow(x,z,h)) return
+    // Point samples around the foot can straddle the narrow spindle.
+    if (h < 15.34) {
+      for (const t of towers) {
+        if (Math.hypot(x - t.x, z - t.z) < 0.53) return
+      }
+    }
     if (!Number.isFinite(h) || Math.abs(h - y) > 0.185) return
     for (const door of this.doors) {
       if (door.id === 'Dome' || Math.abs(h - door.y) > 0.55) continue
@@ -401,8 +420,21 @@ export class Residence {
       if (
         h < y0 + 1.04 &&
         h + 1.8 > y0 &&
-        Math.hypot(x - a - t * dx, z - b - t * dz) < 0.38
+        Math.hypot(x - a - t * dx, z - b - t * dz) < 0.407
       )
+        return
+    }
+    if (h < 3.92 && Math.hypot(Math.max(0, Math.abs(x + 9.106) - .06),
+      Math.max(0, Math.abs(z + 1.18) - 3.6)) < .35) return
+    // Sweep the player disc against the projecting plinths, including corners.
+    for (const p of passages) {
+      if (h >= p.top || h + 1.8 <= p.y) continue
+      const u = Math.abs(p.alongX ? x - p.x : z - p.z)
+      const v = Math.abs(p.alongX ? z - p.z : x - p.x)
+      const du = Math.max(0, Math.abs(u - p.width / 2 - 0.092) - 0.09)
+      if (Math.hypot(du, Math.max(0, v - 0.128)) < 0.35) return
+      if (p.x === libraryNiche.x && p.z === libraryNiche.z &&
+          Math.hypot(Math.max(0, u - p.width / 2), Math.max(0, v - 0.28)) < 0.35)
         return
     }
     for (const [a, b, c, d, low, top] of walls) {

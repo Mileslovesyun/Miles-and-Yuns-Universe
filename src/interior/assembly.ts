@@ -1,3 +1,4 @@
+import { memoryPanels } from './reveals'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { house } from './walk'
@@ -76,6 +77,9 @@ export async function assemble(model: T.Group, details: T.Group) {
   }
   const safety = greybox(model)
   const rooms = model.getObjectByName('Interior • spatial study')!
+  const balcony = house.doors.find(d=>d.id==='B15')!
+  const lining = memoryPanels(rooms, mergeGeometries)
+  movements.push(()=>{ for (const slide of lining) slide(balcony.t) })
   let active = false
   rooms.visible = false
   const glow = model.getObjectByName('Lantern glow') as T.Points | undefined

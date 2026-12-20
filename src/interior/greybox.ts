@@ -1,12 +1,16 @@
+import { reveals, windowCases } from './reveals'
+import { suites, rafters } from './suites'
+import { royalHall } from './royal'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { cut, prism } from './cut'
+import { pointedHeads } from './tracery'
 import { linings } from './linings'
 import {
   house,
   steps,
   walls,
-  rails,
+  libraryNiche,
   spirals,
   towers,
   guardSegments,
@@ -97,11 +101,16 @@ export function greybox(root: T.Group) {
           .translate((x + u) / 2, f.level + h / 2, (z + v) / 2)
           .toNonIndexed()
         let rest = f.level ? cut(g, eastLanding).rest : g
+        for (const opening of reveals) {
+          if (opening.y >= f.level && opening.y < f.level + h)
+            rest = cut(rest, opening.cut).rest
+        }
         for (const door of house.doors)
           for (const volume of door.cutters) rest = cut(rest, volume).rest
         solid(rest, masonry)
       }
   }
+  windowCases(solid)
   linings(solid, masonry)
   // Span the split between the wing ceilings and raised central floor.
   for (const [x, z, u, v] of [
@@ -121,9 +130,27 @@ export function greybox(root: T.Group) {
     upperDrum = cut(upperDrum, cutter).rest
   solid(upperDrum, masonry)
   for (const [a, b, c, d, y, h] of walls) {
-    panel(a, b, c, d, y, h, 0.14, masonry)
+    // The bookcase surround and adjoining wall share one continuous face.
+    if (b !== libraryNiche.z || d !== b || y !== libraryNiche.y)
+      panel(a, b, c, d, y, h, 0.14, masonry)
     panel(a, b, c, d, y, y + 0.17, 0.18, rail)
   }
+  // Close the library spandrel below the rear attic, away from the stairs.
+  block(1.16,11.16,-4.8,6.6,2.32,.14,masonry)
+  for(const h of [10.06,12.20]){
+    block(1.16,h,-4.8,6.61,.12,.23,0x613826)
+    block(1.16,h+.078,-4.8,6.61,.036,.245,0xbe8647)
+  }
+  for(let i=-2;i<=2;i++){
+    const x=1+i*1.25
+    block(x,11.15,-4.884,1.10,1.81,.045,0xbe8647)
+    block(x,11.15,-4.914,1.016,1.725,.028,0x324361)
+    solid(new T.TorusGeometry(.35,.028,6,32).translate(x,11.15,-4.936),0xbe8647)
+    for (let j=0;j<6;j++)
+      solid(new T.OctahedronGeometry(.145).scale(.48,1,.24)
+        .translate(0,.17,0).rotateZ(j*Math.PI/3).translate(x,11.15,-4.94),0xead8b6)
+  }
+  pointedHeads(solid, masonry, ash, rail)
   block(
     landing.x,
     landing.y - 0.064,
@@ -134,9 +161,10 @@ export function greybox(root: T.Group) {
     ash,
   )
   for (const [x, z, y, w, d] of steps) {
-    block(x, y - 0.079, z, w + 0.005, 0.17, d + 0.005, ash)
+    const thickness = w < 0.35 ? 0.19 : 0.17
+    block(x, y + 0.006 - thickness / 2, z, w + 0.005, thickness, d + 0.005, ash)
   }
-  for (const { x, z, a, y: top } of spirals) {
+  for (const { x, z, a, y: top, base } of spirals) {
     const y = top === 15.5275 ? top - 0.014 : top
     const g = new T.RingGeometry(
       0.18,
@@ -147,6 +175,10 @@ export function greybox(root: T.Group) {
       Math.PI / 8 + 0.006,
     )
     solid(g.rotateX(-Math.PI / 2).translate(x, y, z), ash)
+    if (top !== base) {
+      const edge = new T.RingGeometry(.205,1.28,2,1,a-Math.PI/2+.004,.036)
+      solid(edge.rotateX(-Math.PI/2).translate(x,y+.002,z),0xbe8647)
+    }
     const q = a + Math.PI / 8
     const dx = Math.sin(q),
       dz = Math.cos(q)
@@ -162,8 +194,17 @@ export function greybox(root: T.Group) {
     )
   }
   for (const t of towers) {
+    // Fluting and collars stay inside the original 180 mm spindle radius.
+    for (let i=0;i<12;i++){
+      const a=i*Math.PI/6
+      solid(new T.CylinderGeometry(.014,.014,15.34,6)
+        .translate(t.x+.165*Math.sin(a),7.67,t.z+.165*Math.cos(a)),ash)
+    }
+    for (const y of t.levels.slice(0,-1))
+      for(const offset of [.14,.25])
+        solid(new T.CylinderGeometry(.18,.18,.056,24).translate(t.x,y+offset,t.z),0xbe8647)
     solid(
-      new T.CylinderGeometry(0.18, 0.18, 15.34, 16).translate(t.x, 7.67, t.z),
+      new T.CylinderGeometry(0.168, 0.168, 15.34, 24).translate(t.x, 7.67, t.z),
       rail,
     )
     solid(
@@ -171,34 +212,9 @@ export function greybox(root: T.Group) {
       paving,
     )
   }
-  for (const [x, y, z, u, v, w] of rails) {
-    const count = Math.ceil(Math.hypot(u - x, w - z) / 0.26)
-    for (let i = 0; i <= count; i++) {
-      const t = i / count
-      block(
-        x + t * (u - x),
-        y + t * (v - y) + 0.455,
-        z + t * (w - z),
-        0.04,
-        1.065,
-        0.04,
-        rail,
-      )
-    }
-    const a = new T.Vector3(x, y + 0.98, z),
-      b = new T.Vector3(u, v + 0.98, w)
-    solid(
-      new T.CylinderGeometry(0.04, 0.04, a.distanceTo(b), 8)
-        .applyQuaternion(
-          new T.Quaternion().setFromUnitVectors(
-            new T.Vector3(0, 1, 0),
-            b.clone().sub(a).normalize(),
-          ),
-        )
-        .translate(...a.lerp(b, 0.5).toArray()),
-      rail,
-    )
-  }
+  royalHall(solid)
+  suites(solid)
+  rafters(solid)
   // Actual side jambs and threshold. Leave original transom and exterior arch in place.
   for (const s of [-1, 1])
     block(-5 + s * 1.205, 1.05, 5.74, 0.095, 2.1, 0.49, masonry)

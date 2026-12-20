@@ -86,7 +86,7 @@ export class Portal {
   // Outward axis v is positive. Bounds include the retained stone backing.
   // During animation reserve the whole sweep for both leaves.
   get insideLimit() {
-    return this.id.startsWith('D1') ? 0.97 : 0.69
+    return this.id.startsWith('D1') ? 0.97 : this.id === 'B15' ? 0.71 : 0.69
   }
   blocks(u: number, v: number) {
     const x = Math.abs(u)
@@ -98,7 +98,7 @@ export class Portal {
     }
     if (moving)
       return x < this.width + 0.35 && v > -this.insideLimit && v < 0.89
-    const inner = this.id.startsWith('D1') ? 0.53 : 0.25
+    const inner = this.id.startsWith('D1') ? 0.53 : this.id==='B15' ? 0.35 : 0.25
     if (this.t === 0)
       return x < this.width / 2 + 0.35 && v > -inner - 0.35 && v < 0.88
     // Rounded corners prevent an adjacent open north panel from catching

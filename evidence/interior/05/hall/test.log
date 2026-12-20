@@ -1,0 +1,25 @@
+
+> moonpine-christmas@1.0.0 test
+> vitest run && node tools/validate.mjs && node tools/validate.mjs art/blender/square.glb && node tools/validate.mjs public/assets/village/central.glb && node tools/validate.mjs public/assets/castle/moonpine-D.glb
+
+
+ RUN  v5.1.2 /workspace/moonpine-interior
+
+
+ Test Files  9 passed (9)
+      Tests  93 passed (93)
+   Start at  12:28:28
+   Duration  23.35s (tests 85%, import 13%, transform 2%, worker 1%)
+
+    Isolate  9 workers spawned · ~390ms startup each (spawn + environment, per file)
+             at least ~3.12s faster with isolate: false — reuses workers across files instead of one per file
+
+kit 0 errors 0 warnings 0 info
+art/blender/square.glb 0 errors 0 warnings 38 info
+public/assets/village/central.glb 0 errors 0 warnings 40 info
+public/assets/castle/moonpine-D.glb 0 errors 0 warnings 0 info
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

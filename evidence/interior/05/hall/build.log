@@ -1,0 +1,28 @@
+
+> moonpine-christmas@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 46 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          4.57 kB │ gzip:   1.72 kB
+dist/assets/relief.worker-7R3QLLDt.js  176.94 kB
+dist/assets/index-CvtylwB1.css           5.21 kB │ gzip:   1.83 kB
+dist/assets/assembly-Dq80z-Wr.js         9.78 kB │ gzip:   4.54 kB
+dist/assets/castle-CYxatKpD.js          31.44 kB │ gzip:  13.39 kB
+dist/assets/walk-CgOGuYrD.js            48.94 kB │ gzip:  15.52 kB
+dist/assets/index-BS6T49co.js          735.66 kB │ gzip: 195.36 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 569ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

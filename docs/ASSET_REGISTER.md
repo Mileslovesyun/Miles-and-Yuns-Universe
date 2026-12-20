@@ -143,3 +143,28 @@ All work below is original code in the interior branch. The GLB, art sources and
 |Interior indirect light|lightRooms in src/core/daylight.ts|final/*-hall.png|
 |Glazed reflection response|src/world/castle.ts|final/*-dome.png and final/*-garden.png|
 |Offline comparison|tools/interior/light-sheet.mjs and phone04.mjs|Moonpine-light.html|
+
+### Interior Stage 05 · Work in progress
+
+|Component|Source|Evidence in evidence/interior/05|
+|---|---|---|
+|Pointed profiles, shafts, stepped trim|src/interior/tracery.ts and greybox.ts|hall-east.png, dining.png and memory.png|
+|Library recess and shelf boards|src/interior/tracery.ts|library.png|
+|Projected base collision and gallery alignment|src/interior/walk.ts and tests/arches.test.ts|test.log and clearance.log|
+|Ceiling rose and compass inlay|src/interior/royal.ts|refined/arrival.png and refined/vault.png|
+|Five west wall lancets and panelled dado|royal.ts and walk.ts|refined/arcade.png|
+|Turned balusters, newels and stair edges|royal.ts and greybox.ts|refined/grand.png and refined/return.png|
+|Offline phone study|tools/interior/hall-sheet.mjs|Moonpine-hall.html|
+|South and north decorative hearths|src/interior/suites.ts|suites/salon.png and hearth.png|
+|Bedroom and memory panels|suites.ts and tests/suites.test.ts|suites/bedroom.png and keepsakes.png|
+|Six coffer fields|suites.ts|suites/supper.png|
+|Rear and central rafters|suites.ts|suites/archive.png and ridge-study.png|
+|Fluted spiral spindles and clearance|greybox.ts and walk.ts|suites/tower-study.png and test.log|
+|Offline room sheet|tools/interior/hall-sheet.mjs --suites|Moonpine-rooms.html|
+|Ten blind window cases|src/interior/reveals.ts, greybox.ts, walk.ts and tests/reveals.test.ts|joins/*-windows.png|
+|Memory balcony inner lining|reveals.ts, assembly.ts and portals.ts|joins/threshold.png and balcony-view.png|
+|Library wall and shelf join|greybox.ts and tracery.ts|joins/upper-join.png|
+|Contrasting spiral edges|greybox.ts|joins/spiral.png|
+|Window review|tools/interior/hall-sheet.mjs --joins|Moonpine-windows.html|
+|Continuous library surround|tracery.ts, walk.ts and greybox.ts|review/library.png, upper-join.png and library-reverse.png|
+|Stage 5 overview|tools/interior/hall-sheet.mjs --review|Moonpine-architecture.html and review/phone.log|

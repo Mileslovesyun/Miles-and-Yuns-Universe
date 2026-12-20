@@ -88,7 +88,53 @@ try {
     writeFileSync(out + key + '.png', Buffer.from(data[0].split(',')[1], 'base64'))
     console.log(key, 'calls, geometries, textures', ...data.slice(1))
   }
-  if (process.env.CLOCK_CHECK) {
+  if (process.env.ARCH_CHECK) {
+    await p.evaluate(() => {
+      const h = window.audit.house()
+      h.doors[0].target = 1
+      h.tick(1)
+      window.audit.renderer.shadowMap.needsUpdate = true
+    })
+    for (const [key, v] of Object.entries({
+      'upper-join': [1.1,8.95,-7.45,1,10.3,-4.8],
+      'library-reverse': [-2.9,10.45,-3.1,1,10.35,-4.8],
+      'archive': [1.15,14.15,-8.68,1.2,14.6,-11.7],
+      'ridge-study': [.82,14.15,.1,0,14.8,6.4],
+      'tower-study': [-9.8,17.02,3.84,-9.65,15.6,4.7],
+      'east-windows': [14.42,1.65,-1.61,17.825,1.84,-1.55],
+      'private-windows': [13.2,5.8,-5.1,13.2,5.6,-8.4],
+      'west-windows': [-5.9,5.8,-2.31,-9.2,5.55,-2.22],
+      'spiral': [-9.8,17.02,3.835,-9.47,15.37,4.6],
+      'balcony-view': [1.2,5.8,-9.6,1.2,5.6,-12.7],
+      'threshold': [1.2,5.8,-9.6,1.2,5.6,-12.7],
+      'salon': [-1.15,1.65,1.96,0,1.9,7],
+      'hearth': [5.22,1.65,-4.15,6.63,1.85,-8.56],
+      'bedroom': [-1.94,5.8,3.12,2.86,6.05,4.42],
+      'keepsakes': [1.2,5.8,-8.56,1.2,5.68,-11.7],
+      'supper': [5.52,1.65,-2.4,5.5,2.46,3.55],
+      'arcade': [-3.8,1.65,2.7,-9.2,1.95,-.7],
+      'arrival': [-5,1.65,5.15,-5.15,1.98,.2],
+      'vault': [-5,1.65,4.88,-5.19,3.68,2.22],
+      'grand': [-5.2,1.65,-1.4,.7,2.24,-1.95],
+      'return': [-3.7,5.8,-3.12,1.8,6.1,-1.5],
+      'hall-east': [-6.2, 1.65, 3.3, -2.85, 1.81, 2.4],
+      'memory': [1.2, 5.8, -5.46, 1.2, 5.8, -9.4],
+      'library': [1.1, 8.95, -7.45, 1, 8.95, -4.8],
+      'dining': [5.7, 1.65, 0.5, 5.7, 1.65, -3.2],
+    })) {
+      if (process.env.SHELF_ONLY && !["upper-join","library-reverse","library"].includes(key)) continue
+      if (process.env.JOIN_CHECK && !['east-windows','private-windows','west-windows','spiral','balcony-view','threshold','upper-join'].includes(key)) continue
+      if (process.env.SUITES_ONLY && !['archive','ridge-study','tower-study','salon','hearth','bedroom','keepsakes','supper'].includes(key)) continue
+      if (process.env.STAIR_ONLY && !['grand','return'].includes(key)) continue
+      if(key==='balcony-view'||key==='threshold') await p.evaluate(open=>{
+        const h=window.audit.house()
+        h.doors.find(d=>d.id==='B15').target=open?1:0
+        h.tick(1)
+      },key==='balcony-view')
+      const [x,y,z,u,w,q] = v
+      await shoot(key,[35+x,25+y,z-245,35+u,25+w,q-245,75])
+    }
+  } else if (process.env.CLOCK_CHECK) {
     const preset = async h => p.selectOption('#preset', String(h), {force:true})
     const door = async id => p.evaluate(id => {
       const h = window.audit.house()

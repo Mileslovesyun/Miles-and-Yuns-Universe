@@ -1,0 +1,71 @@
+Open entrance bounds [
+  [
+    [ -6.643999980926514, 0.029999999329447746, 5.035899864196776 ],
+    [ -6.000999855041504, 2.0820000171661377, 6.205099807739257 ]
+  ],
+  [
+    [ -3.999000144958496, 0.029999999329447746, 5.036100135803221 ],
+    [ -3.356000019073486, 2.0820000171661377, 6.2051000461578365 ]
+  ]
+]
+Samples by opening and stair group {
+  D051: 63,
+  W087: 63,
+  D107: 63,
+  D106: 63,
+  D105: 63,
+  B15: 63,
+  B18: 63,
+  B20: 63,
+  B19: 63,
+  B25: 63,
+  B27: 63,
+  straight: 85,
+  west: 270,
+  east: 276,
+  deck: 25,
+  'route porch-01': 56,
+  'route 01-02': 62,
+  'route 01-03': 56,
+  'route 03-05': 67,
+  'route 05-04': 97,
+  'route 04-Bay': 105,
+  'route Bay-northEast': 56,
+  'route Bay-north': 45,
+  'route Bay-northWest': 56,
+  'route 05-06': 140,
+  'route 06-07': 90,
+  'route 07-gardenEast': 88,
+  'route 02-first': 127,
+  'route first-09b': 47,
+  'route 09b-09a': 48,
+  'route 09a-08': 67,
+  'route 08-B18': 63,
+  'route first-11': 86,
+  'route 11-12': 39,
+  'route 12-B15': 34,
+  'route 11-10': 183,
+  'route first-second': 150,
+  'route second-15': 160,
+  'route 15-13': 125,
+  'route 13-14': 179,
+  'route second-18S': 137,
+  'route 18S-18': 178,
+  'route 18S-B20': 20,
+  'route 18S-B19': 50,
+  'route 01-16G': 85,
+  'route 16G-16U': 116,
+  'route 16U-16B': 112,
+  'route 16B-B25': 26,
+  'route 16B-19W': 116,
+  'route 19W-20': 83,
+  'route 05-17G': 71,
+  'route 17G-17U': 120,
+  'route 17U-17B': 72,
+  'route 17B-B27': 43,
+  'route 17B-19E': 168,
+  'route 19E-17': 100
+}
+Total 5072 failed 0
+(node:11492) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
