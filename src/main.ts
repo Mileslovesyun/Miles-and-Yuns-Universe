@@ -1,3 +1,4 @@
+import { circuits } from './core/daylight'
 import { journeyView, routeLength, placeName } from './navigation/journey'
 import './style.css'
 import * as T from 'three'
@@ -305,23 +306,47 @@ async function init() {
       : select(!atCastle && (plan || index === 0) ? 1 : index, 'walk')
   el('#switcher button').onclick = () => select(index - 1)
   el('#switcher button:last-child').onclick = () => select(index + 1)
+  const memory=document.querySelector<HTMLDialogElement>('#memory')!
+  memory.onclose=focusWalk
+  function interact(){
+    if(!house || memory.open) return
+    const p=visitor.contact(camera.position)
+    if(house.near(p)) return house.trigger(p)
+    const option=house.action(p)
+    if(!option)return
+    if(option.circuit!==undefined){
+      const k=option.circuit
+      circuits.value.setComponent(k,1-circuits.value.getComponent(k))
+      dirty=true
+    }else{
+      keys.clear()
+      held.clear()
+      const letters=option.item==='letters'
+      el('#memory-title').textContent=letters?'Letters · Memory Room':(option.item==='west'?'West':'East')+' frames · Memory Gallery'
+      el('#memory-description').textContent=letters?'These sealed envelopes are reserved for your letters.':'These frames are reserved for your personal photographs.'
+      el('#memory-art').textContent=letters?'✉':'❖'
+      memory.showModal()
+    }
+  }
   action.onclick = () => {
     focusWalk()
     if (walking && !guided && !dialog.open)
-      house?.trigger(visitor.contact(camera.position))
+      interact()
   }
   document.addEventListener('focusin', () => {
     if (document.activeElement !== canvas) keys.clear()
   })
   window.onkeydown = (e) => {
-    if (dialog.open) return
+    if (dialog.open || memory.open) return
     if (
       e.target instanceof HTMLElement &&
       e.target.closest('button, input, textarea, select, [contenteditable=true]')
     )
       return
-    if (e.code === 'KeyE' && !e.repeat && !dialog.open && walking && !guided)
-      house?.trigger(visitor.contact(camera.position))
+    if (e.code === 'KeyE' && walking && !guided) {
+      if (!e.repeat) interact()
+      return
+    }
     if (guided && /^(Key[WASD]|Arrow)/.test(e.code)) showGuide(false)
     if (walking && e.code.startsWith('Arrow')) e.preventDefault()
     if (walking && !e.repeat && !keys.has(e.code)) {
@@ -475,7 +500,14 @@ async function init() {
     if (house) {
       const d =
         walking && !guided && house.near(visitor.contact(camera.position))
-      action.hidden = !d
+      const option=!d && walking && !guided && !memory.open && house?.action(visitor.contact(camera.position))
+      action.hidden = !d && !option
+      if(option){
+        const label=option.circuit===undefined?option.label:
+          option.label+' lights '+(circuits.value.getComponent(option.circuit)?'off':'on')
+        const text=label+(touch?'':' · E')
+        if(action.textContent!==text) action.textContent=text
+      }
       if (d)
         action.textContent =
           (d.target ? 'Close ' : 'Open ') +

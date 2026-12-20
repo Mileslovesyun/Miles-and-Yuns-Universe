@@ -205,3 +205,22 @@ Each pair in public/assets/interior uses a 512 px sRGB albedo and linear +Y norm
 |Two simulated electric fireplace inserts|src/core/daylight.ts, filtered to back plane behind both grates|07/12-salon.png and 07/23-salon.png|
 |Reading pools and observatory moonlight|src/core/daylight.ts|07/*-reading.png and 07/*-dome.png|
 |Buried garden garland suppression|src/interior/assembly.ts and src/world/winterLight.ts|07/pendants/bedroom.png|
+
+### Stage 08 · Residence
+
+All meshes below are original procedural pieces. The [placement list](../src/interior/layout.ts) records each item's dimensions and rotation. [Geometry](../src/interior/furniture.ts) uses the Stage 06 texture library. No imported personal content.
+
+|Family|Pieces and finishes|Capture in evidence/interior/08|
+|---|---|---|
+|Royal suite|Canopy bed, drapery, linen, nightstands, lamps, wardrobe and rug|bedroom.png|
+|Salon|Sofas, armchairs, coffee table, winter landscape, presents, tree and rug|salon.png|
+|Dining|Long table, leather seats, settings and cabinet|dinner.png|
+|Service wing|Island, cabinet fronts, oven and copper pots|kitchen.png|
+|Tea setting|Table, porcelain cups and chairs inside east wing|tea.png|
+|Private sitting area|Upholstery, table and bookcase|lounge.png|
+|Dressing and bath|Vanities, brass bath, opaque mirror panels|bath.png|
+|Memories|Gilt blank frames with stands, letter table and sealed envelopes|gallery.png, letters.png|
+|Library and study|Reading desk, books, bindings, seating and map|library.png, study.png|
+|Seasonal collection|Decorated fir, presents, bench and chest|christmas.png|
+|Towers and storage|Archive chest, perimeter shelving, instrument tripod, sky chart and stools|archive.png, instruments.png|
+|Hall and sitting alcoves|Console, flower arrangement and benches|layout.ts, residence.test.ts|

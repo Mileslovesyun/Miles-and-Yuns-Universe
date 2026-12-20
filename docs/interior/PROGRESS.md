@@ -132,3 +132,11 @@ All four independent reviews passed after jamb and trim corrections. The product
 ## 07 · Lighting review — PASSED
 
 [Lighting stills](../../evidence/interior/07/Moonpine-07.html) combine fixture studies and glass views. The manual clock and four presets ran before chandelier installation. All 20 closed exterior and glass controls matched exactly after cycling the doors. Final fixture positions were checked separately, with 5,072 clearance probes, 109 passing tests, four clean GLB validations and a successful build with the existing chunk advisory. See evidence/interior/07 and REVIEWS.md for scope. The sheet loaded nine images in a 390 px simulated phone. Physical hardware remains unverified.
+
+## 08 · Residence review — PASSED
+
+[Fourteen furnished views](../../evidence/interior/08/Moonpine-08.html) loaded at 390 CSS pixels in Chromium emulation. The 67 placements use the full 15-finish library. The telescope, stools and chart occupy the enclosed instrument room, and the tea set stays in the east wing. Personal frames and envelopes are placeholders. Bathroom mirrors use opaque panels.
+
+Production build passed with the existing chunk size advisory. All 113 tests passed, four GLBs validated and all 5,072 clearance measurements passed with furniture included. The twenty exterior and glazed controls matched after resealing. The later interior-only relief depth and E key corrections were exercised separately. Browser diagnostics tested keyboard off, touch on and three inspection dialogs. The first run timed out after the E key also entered the held movement keys. The handler now consumes E before movement processing. See actions.log, on.png, off.png, tests.log, difference.log and clearance.log.
+
+For the fixed cameras use ARCH_CHECK=1 RESIDENCE=1 QUICK_LOOK=1 POSES_ONLY=1 with tools/interior/facade.mjs and MOONPINE_EVIDENCE=evidence/interior/08. Add ACTIONS=1 for keyboard and simulated taps. Use CONTROLS_ONLY=1 without quick mode for the reference views, then run difference.py. Generate the phone review with node tools/interior/tour-sheet.mjs 08. Physical devices and sustained performance remain for Stage 09.

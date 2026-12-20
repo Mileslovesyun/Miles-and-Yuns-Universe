@@ -1,3 +1,4 @@
+import { furnish } from './furniture'
 import { chandeliers, wick } from './fixtures'
 import { splitSlab, finishByBatch, projectFinish, type Finish, type FloorFinish } from './finishes'
 import { reveals, windowCases } from './reveals'
@@ -24,6 +25,7 @@ export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMateria
   const surfaces:Record<FloorFinish,T.BufferGeometry[]>={polishedStone:[],parquet:[]}
   const rooms = new T.Group()
   rooms.name = 'Interior • spatial study'
+  if(floors?.has('linen')) furnish(rooms,floors)
   const paint = new Map<number, T.BufferGeometry[]>()
   function solid(g: T.BufferGeometry, col: number) {
     g = g.index ? g.toNonIndexed() : g

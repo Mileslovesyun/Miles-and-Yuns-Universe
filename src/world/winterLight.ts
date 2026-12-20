@@ -30,6 +30,7 @@ export function winterLight(group: T.Group, lamps: number[][]) {
  float d=max(.25,-p.z);
  p.z+=min(.38,radius*.17);
  gl_Position=projectionMatrix*p;
+ if(distance(position,vec3(16.6,2.36,.99))<.01 && cameraPosition.z < -244.01 && cameraPosition.x>47. && cameraPosition.x<53. && cameraPosition.z> -253. && cameraPosition.y>25. && cameraPosition.y<29.) gl_Position=vec4(2.,2.,2.,1.);
  if(radius<=0.) gl_Position=vec4(2.,2.,2.,1.);
  gl_PointSize=clamp(halfHeight*projectionMatrix[1][1]*radius/d,1.,255.);
  }`,

@@ -1,3 +1,5 @@
+import { nearbyAction } from './actions'
+import { blockedByFurniture } from './layout'
 import { nearWindow } from './reveals'
 import { obstructed } from './suites'
 import type { Vector3 } from 'three'
@@ -209,6 +211,7 @@ const balconies = [
   [9.21, 6.59, 11.39, 8.02, 6.275],
 ]
 export class Residence {
+  readonly action = nearbyAction
   doors = makePortals()
   ready = false
   setAssembly?: (open: boolean) => void
@@ -378,7 +381,7 @@ export class Residence {
   }
   valid(x: number, z: number, y: number, closing?: Portal) {
     const h = this.support(x, z, y, false, closing)
-    if (obstructed(x,z,h) || nearWindow(x,z,h)) return
+    if (blockedByFurniture(x,z,h) || obstructed(x,z,h) || nearWindow(x,z,h)) return
     // Point samples around the foot can straddle the narrow spindle.
     if (h < 15.34) {
       for (const t of towers) {

@@ -38,6 +38,8 @@ export function daylight(hour: number) {
   }
 }
 
+export const circuits = {value:new T.Vector3(1,1,1)}
+
 // Applied only to enclosed study meshes. Local irradiance is independent
 // of outdoor light and fog, including when looking in through an open door.
 export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
@@ -64,10 +66,11 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
             if (radius < 1.63) normal = unperturbed;`)
       }
       shader.uniforms.winter = weights
+      shader.uniforms.circuits = circuits
       shader.vertexShader = 'varying vec3 localPoint;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', '#include <begin_vertex>\nlocalPoint = position;')
       shader.fragmentShader = `varying vec3 localPoint;
-      uniform vec3 winter;
+      uniform vec3 winter, circuits;
       float pool(vec3 offset, vec3 scale) {
         vec3 r=offset/scale;
         return max(0.,1.-dot(r,r));
@@ -76,7 +79,8 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
         vec3 p=localPoint;
         vec3 n=inverseTransformDirection(normal,viewMatrix);
         float daylightFill=.32+.49*winter.x-.15*winter.z;
-        float lamps=.8-.50*winter.x+.22*winter.z;
+        float enabled=p.y<4.1?circuits.x:(p.y<7.27?circuits.y:circuits.z);
+        float lamps=(.8-.50*winter.x+.22*winter.z)*enabled;
         float warmth=.16;
         // Hall chandelier, living hearth, gallery and kitchen
         warmth+=.74*pool(p-vec3(-5.,2.2,2.4),vec3(4.,3.4,4.8));
@@ -123,7 +127,7 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
           float body=flame*(1.-smoothstep(.46,.79,abs(f)));
           outgoingLight+=vec3(2.8,.37,.026)*body+vec3(1.8,1.2,.17)*body*body;
         }
-        ${candle ? 'outgoingLight = vec3(4.,2.1,.6)*lamps;' : ''}
+        ${candle ? 'outgoingLight = vec3(4.,2.1,.6)*lamps+vec3(.042,.021,.008);' : ''}
         #include <opaque_fragment>`)
     }
   })

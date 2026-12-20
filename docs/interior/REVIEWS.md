@@ -122,3 +122,10 @@ Technical PASS on initial maps and shader, including independent projection chec
 - Technical PASS on local shading and reversible suppression of the four bedroom sprites. Restored radii in sealed mode.
 - Visual PASS across four time presets, both sides of glass, bedroom and pendant stills. Minor dining glow traced to the exterior point at (7.409, 2.477, 5.339). Lead extended the same suppression to this point. The clock study precedes the pendant pass.
 - Performance PASS for incremental cost. One wick batch, 30,288 new triangles, no extra texture, shadow pass or dynamic light. Profile the additional per-fragment lighting on hardware at Stage 9.
+
+## Stage 08 · Residence
+
+- Architecture PASS after correction. The cabinet and wardrobe were moved clear of circulation, the entry console cleared the arcade, and shelves and instruments were moved within the surveyed floors. Reinspection found no static architecture intersections. All 42 stops and 82 crossings passed. The furnished ray survey recorded 5,072 probes and no failures.
+- Technical PASS on geometry, contact and interaction positions. The initial tree ribbon overrun was corrected. Added distinct west and east memory identities, an explicit return from the E handler, and automated reach tests for all nine lighting controls and three inspection sites.
+- Visual initially FAIL on bath feet and unsupported objects. Lead corrected frame supports, the instrument tripod, tub feet, cabinet attachments and tabletop contacts. Suppressed a halo seen from the tea alcove through opaque stone. Reinspection PASS including the restored salon relief. Minor dotted seams at the study ceiling remain for the lead in the presentation pass.
+- Incremental performance PASS. Reviewer measured 28 furniture batches and approximately 16.46 MiB vertex storage for 67 pieces. Stage 09 should profile startup, shader cost and repeated geometry. No physical-device claim.

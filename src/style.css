@@ -455,3 +455,4 @@ dialog button {
 }
 #door {position:fixed; left:50%; transform:translateX(-50%); bottom:26%; z-index:5; color:#ffedcd; background:#152037ef; padding:.9rem 1.25rem; border:1px solid #c3a26a; border-radius:2rem}
 dialog #hour { width: 55%; }
+#memory-art {border:4px double #cda65d; text-align:center; font:72px/1.8 Georgia; color:#edd199;background:#263956}

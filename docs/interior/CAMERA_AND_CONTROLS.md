@@ -28,3 +28,9 @@ Use WASD, the arrow keys, drag and E on desktop. On touch, hold the pad with one
 The route test in tests/visitor.test.ts uses a single camera from the square, through all graph destinations and back. It measures movement under 60 Hz simulation. The test is independent of GPU frame rate. Browser captures exercise the entrance path separately. Dynamic interior geometry is opt-in via `?interior`. Stage 2 remains recoverable at `574c7a4`.
 
 Physical devices, future furnishing clearance and final lighting are outside this initial input check. See PROGRESS.md for review state.
+
+## Stage 8 · Furniture and room controls
+
+Open `/?interior&castle&walk=garden` to walk from the terrace. Approach the main doors and use E or the labelled on-screen action. The same control operates lights beneath the nine pendants and inspects the west and east frame stands and the sealed letters in the Memory Room. Door controls have priority. Each light control operates one of three floor circuits. Fireplace inserts remain independent. Memory objects hold no personal content yet. Close the inspection with the return button or Escape.
+
+Furniture collisions use the rotated footprint plus a 35 cm rounded clearance. Rugs allow passage. The automated route suite includes the furniture. Rendering stills use separate diagnostic cameras and do not certify device performance.

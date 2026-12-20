@@ -1,5 +1,5 @@
 import { bedroomDoors } from './bedroom'
-import { architecturalMaterials } from './finishes'
+import { finishes as palette, loadFinishes, type Finish } from './finishes'
 import { memoryPanels } from './reveals'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -77,7 +77,7 @@ export async function assemble(model: T.Group, details: T.Group) {
   } finally {
     worker.terminate()
   }
-  const finishes = await architecturalMaterials()
+  const finishes = await loadFinishes(Object.keys(palette) as Finish[])
   const safety = greybox(model,finishes)
   const rooms = model.getObjectByName('Interior • spatial study')!
   movements.push(bedroomDoors(rooms, house.doors.find(d=>d.id==='B18')!, finishes))

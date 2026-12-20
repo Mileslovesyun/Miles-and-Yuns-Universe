@@ -40,7 +40,7 @@ const b = await chromium.launch({
   args: ['--enable-unsafe-swiftshader'],
 })
 try {
-  const p = await b.newPage({ viewport: { width: 1100, height: 720 } })
+  const p = await b.newPage({ hasTouch:!!process.env.ACTIONS, viewport: { width: 1100, height: 720 } })
   const errors = []
   p.on('console', m => { if (m.type() === 'error') {
     errors.push(m.text())
@@ -70,7 +70,7 @@ try {
     await route.fulfill({ response, body })
   })
   await p.goto(
-    (process.env.MOONPINE_URL || 'http://localhost:4317') + '/?interior&still',
+    (process.env.MOONPINE_URL || 'http://localhost:4317') + '/?interior&still'+(process.env.ACTIONS?'&castle&walk=garden':''),
   )
   await p.waitForSelector('canvas[data-ready=true]', { timeout: 180000 })
   if(process.env.QUICK_LOOK){
@@ -92,13 +92,50 @@ try {
     writeFileSync(out + key + '.png', Buffer.from(data[0].split(',')[1], 'base64'))
     console.log(key, 'calls, geometries, textures', ...data.slice(1))
   }
-  if (process.env.ARCH_CHECK) {
+  if (process.env.CONTROLS_ONLY) {
+    await p.evaluate(()=>window.audit.house().reset())
+  } else if (process.env.ARCH_CHECK) {
     await p.evaluate(() => {
       const h = window.audit.house()
       h.doors[0].target = 1
       h.tick(1)
       window.audit.renderer.shadowMap.needsUpdate = true
     })
+    if(process.env.RESIDENCE){
+      const tour=JSON.parse(readFileSync("tools/interior/residence.json","utf8"))
+      for(const [key,[,x,y,z,u,w,q]] of Object.entries(tour)){
+        if(process.env.ACTIONS && !['salon','study'].includes(key))continue
+        await shoot(key,[35+x,25+y,z-245,35+u,25+w,q-245,72])
+      }
+      if(process.env.ACTIONS){
+        const pose=async(x,y,z)=>p.evaluate(([x,y,z])=>{
+          const {camera,house}=window.audit
+          if(house().valid(x,z,y)===undefined)throw Error('Invalid interaction pose '+[x,y,z])
+          camera.position.set(35+x,26.65+y,z-245)
+          camera.lookAt(35+x,27+y,3+z-245)
+        },[x,y,z])
+        const action=p.locator('#door')
+        await pose(-5,0,2.4)
+        await p.waitForFunction(()=>document.querySelector('#door').textContent.includes('lights off'))
+        await p.keyboard.press('e')
+        await p.waitForFunction(()=>document.querySelector('#door').textContent.includes('lights on'))
+        await shoot('off',[30,26.65,-242.6,30,27,-239.6,65])
+        await action.tap()
+        await p.waitForFunction(()=>document.querySelector('#door').textContent.includes('lights off'))
+        await shoot('on',[30,26.65,-242.6,30,27,-239.6,65])
+        assert(!readFileSync(out+'on.png').equals(readFileSync(out+'off.png')))
+        for(const [x,z,expected] of [[-.55,-6.67,'West'],[2.89,-6.67,'East'],[-.15,-10.23,'Letters']]){
+          await pose(x,4.15,z)
+          console.log(expected,await p.evaluate(()=>window.audit.house().action(window.audit.camera.position)))
+          await p.waitForFunction(()=>!document.querySelector('#door').hidden && document.querySelector('#door').textContent.includes('Inspect'))
+          await action.tap()
+          await p.locator('#memory').waitFor()
+          assert((await p.textContent('#memory-title')).startsWith(expected))
+          await p.locator('#memory button').tap()
+          console.log(expected,'inspection opened and dismissed')
+        }
+      }
+    } else
     for (const [key, v] of Object.entries({
       'upper-join': [1.1,8.95,-7.45,1,10.3,-4.8],
       'library-reverse': [-2.9,10.45,-3.1,1,10.35,-4.8],

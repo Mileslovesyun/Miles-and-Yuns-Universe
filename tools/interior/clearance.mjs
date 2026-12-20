@@ -69,7 +69,9 @@ for (const d of house.doors) {
   d.update(1)
   root.add(...d.leaves)
 }
-greybox(root)
+const { finishes, interiorFinish } = await import("../../src/interior/finishes.ts")
+const materials = new Map(Object.keys(finishes).map(name=>[name,interiorFinish(name)]))
+greybox(root,materials)
 root.updateMatrixWorld()
 const entrance = house.doors[0]
 console.log(
