@@ -8,7 +8,7 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |03|PASSED|Four approvals at interior-stage-03-pass.|
 |04|PASSED|Four approvals at interior-stage-04-pass.|
 |05|PASSED|Four scoped approvals at interior-stage-05-pass.|
-|06|NOT STARTED|Materials|
+|06|IN PROGRESS|Interior finish library and verified source maps. Surface application pending.|
 |07|NOT STARTED|Final lighting|
 |08|NOT STARTED|Furnishing and interaction|
 |09|NOT STARTED|Optimization and hardware|
@@ -96,3 +96,35 @@ All 100 tests, four GLB validations and 5,072 clearance samples passed. The seal
 ## 05 · Final architecture review — PASSED
 
 The [phone overview](../../evidence/interior/05/Moonpine-architecture.html) contains sixteen stills. A 390 × 844 browser check loaded all sixteen without horizontal overflow. The continuous library wall supersedes earlier shelf overlays. The [final comparison](../../evidence/interior/05/review/difference.log) confirms exact matches for all 20 exterior and glazed controls after the doors cycled. The production build passed with a 735.66 kB main chunk and Vite size advisory. All 101 tests, four GLB validations and 5,072 clearance checks passed. See REVIEWS.md for the four findings, minor finishing items and performance risk. The acceptance is for architecture only. Physical devices and sustained performance are unverified.
+
+## 06 · Material preparation
+
+Verified the Stage 5 recovery bundle at /workspace/recovery/Moonpine-stage-05.bundle. The project Material Maker validator reproduced all six web textures from the archived exports with exact binary matches. See evidence/interior/06 for hashes and logs. No external texture was overwritten.
+
+The fifteen provisional finish definitions set tint, roughness, metalness and metre repeats. tests/finishes.test.ts checks private sampler state and disposal. These definitions began as a palette. The first live floor application follows below. The room shader currently replaces outgoing light. Preserve the isolated room illumination while introducing a metal and roughness response. Stage 6 remains open.
+
+### Stage 6 · First floor studies
+
+The owner approved Stage 5. The ground slab now uses polished stone with inset diamonds and a plain field under the compass. Upper slab faces use basket-weave parquet. The 2.4 m repeat is continuous through openings. The underside and vertical edge triangles stay in the original batch. These are provisional assignments. Refine the bathroom and tower palettes separately.
+
+The new deterministic floor generator produces four interior-only 512 px maps. Albedo uses sRGB. The normalized detail maps use positive Y with linear sampling. Archived exterior maps remain untouched. The lighting shader isolates the roundel in its own shader program. Full specular response, metalwork, woodwork, room-by-room surfaces, device checks and the formal Stage 6 gate remain outstanding.
+
+Use tools/interior/floors.py to regenerate the samples. Capture the four camera views via tools/interior/facade.mjs with ARCH_CHECK=1, FLOOR_ONLY=1 and POSES_ONLY=1, then tools/interior/hall-sheet.mjs --floors. See evidence/interior/06 for tests, hashes and captures.
+
+### Stage 06 · Architectural finishes in progress
+
+Applied six additional finishes to interior batches. The indoor shader uses view direction, normal detail, roughness and metalness for highlights. Wood grain follows the longer projected dimension of each axis-aligned piece. Curved and diagonal trim still use planar mapping. No changes to the approved exterior assets.
+
+Reproduce the six finish captures with ARCH_CHECK=1 FINISH_ONLY=1 POSES_ONLY=1 and MOONPINE_EVIDENCE=evidence/interior/06/detail using tools/interior/facade.mjs. Run node tools/interior/hall-sheet.mjs --detail for the offline sheet. Remaining work includes fabrics, leather, ceramic, paper, book cloth and stage-wide verification including closed exterior views.
+
+### Stage 06 · Royal bedroom balcony B18
+
+The bedroom camera exposed the reverse of Main gable Light stone through the B18 lining cut. Added paired walnut panels with pointed gold inlay and a fixed surround on the room side. The leaves track the existing portal laterally within the wall pocket. The sealed exterior still uses the original meshes. No collision or facade asset changes.
+
+Capture with ARCH_CHECK=1 B18_CHECK=1 POSES_ONLY=1 and MOONPINE_EVIDENCE=evidence/interior/06/B18. The regression test traces the center, both panels and both edges through close, open and reclose.
+
+## 06 · Materials review — PASSED
+
+[Review eight stills and seven swatches](../../evidence/interior/06/final/Moonpine-materials.html). All 15 images loaded at 390 × 844 CSS pixels without overflow. The 15 finish pairs use metre repeats, isolated samplers, sRGB color and linear normals. Velvet applies only to the bed surround. The six furnishing reserves load on request. Rebuild with floors.py, woodwork.py and textiles.py, then compare final/assets.sha256. The procedural interior maps use Python. The six protected exterior Material Maker maps remain verified separately.
+
+All four independent reviews passed after jamb and trim corrections. The production build passed with its bundle size advisory, 108 tests and four GLB checks passed. The sealed comparison after a door cycle matched all 20 controls exactly, including glazing. The final collision and inlay normal edits touch only the visitor and the hidden interior. The bedroom and open/closed B18 views were recaptured after those edits. See final/retest.log, rebuild.log, doors.log, difference.log and phone.log. Hardware performance remains unverified. Next review the bedroom glow, reading and fireplace lighting, moonlight and glass in Stage 07.

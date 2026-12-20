@@ -1,3 +1,4 @@
+import { splitSlab, finishByBatch, projectFinish, type Finish, type FloorFinish } from './finishes'
 import { reveals, windowCases } from './reveals'
 import { suites, rafters } from './suites'
 import { royalHall } from './royal'
@@ -18,7 +19,8 @@ import {
 } from './walk'
 import plates from './plates.json'
 
-export function greybox(root: T.Group) {
+export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMaterial>) {
+  const surfaces:Record<FloorFinish,T.BufferGeometry[]>={polishedStone:[],parquet:[]}
   const rooms = new T.Group()
   rooms.name = 'Interior • spatial study'
   const paint = new Map<number, T.BufferGeometry[]>()
@@ -78,8 +80,20 @@ export function greybox(root: T.Group) {
         depth: 0.19,
         bevelEnabled: false,
       })
-      solid(slab.rotateX(-Math.PI / 2).translate(0, f.level - 0.18, 0), paving)
+      slab.rotateX(-Math.PI / 2).translate(0, f.level - 0.18, 0)
+      if (!floors) solid(slab,paving)
+      else {
+        const {top,rest}=splitSlab(slab)
+        surfaces[f.level===0?'polishedStone':'parquet'].push(top)
+        solid(rest,paving)
+      }
     }
+  if(floors) for(const name of ['polishedStone','parquet'] as const){
+    const material=floors.get(name)!
+    const mesh=new T.Mesh(mergeGeometries(surfaces[name]),material)
+    mesh.name='Floor • '+name
+    rooms.add(mesh)
+  }
   // Lined perimeter follows the measured footprint. Recess the openings in every storey.
   const liner = new T.MeshStandardMaterial({
     color: masonry,
@@ -139,13 +153,13 @@ export function greybox(root: T.Group) {
   block(1.16,11.16,-4.8,6.6,2.32,.14,masonry)
   for(const h of [10.06,12.20]){
     block(1.16,h,-4.8,6.61,.12,.23,0x613826)
-    block(1.16,h+.078,-4.8,6.61,.036,.245,0xbe8647)
+    block(1.16,h+.078,-4.8,6.61,.036,.245,0xd5aa60)
   }
   for(let i=-2;i<=2;i++){
     const x=1+i*1.25
-    block(x,11.15,-4.884,1.10,1.81,.045,0xbe8647)
+    block(x,11.15,-4.884,1.10,1.81,.045,0xd5aa60)
     block(x,11.15,-4.914,1.016,1.725,.028,0x324361)
-    solid(new T.TorusGeometry(.35,.028,6,32).translate(x,11.15,-4.936),0xbe8647)
+    solid(new T.TorusGeometry(.35,.028,6,32).translate(x,11.15,-4.936),0xd5aa60)
     for (let j=0;j<6;j++)
       solid(new T.OctahedronGeometry(.145).scale(.48,1,.24)
         .translate(0,.17,0).rotateZ(j*Math.PI/3).translate(x,11.15,-4.94),0xead8b6)
@@ -177,7 +191,7 @@ export function greybox(root: T.Group) {
     solid(g.rotateX(-Math.PI / 2).translate(x, y, z), ash)
     if (top !== base) {
       const edge = new T.RingGeometry(.205,1.28,2,1,a-Math.PI/2+.004,.036)
-      solid(edge.rotateX(-Math.PI/2).translate(x,y+.002,z),0xbe8647)
+      solid(edge.rotateX(-Math.PI/2).translate(x,y+.002,z),0xd5aa60)
     }
     const q = a + Math.PI / 8
     const dx = Math.sin(q),
@@ -202,7 +216,7 @@ export function greybox(root: T.Group) {
     }
     for (const y of t.levels.slice(0,-1))
       for(const offset of [.14,.25])
-        solid(new T.CylinderGeometry(.18,.18,.056,24).translate(t.x,y+offset,t.z),0xbe8647)
+        solid(new T.CylinderGeometry(.18,.18,.056,24).translate(t.x,y+offset,t.z),0xd5aa60)
     solid(
       new T.CylinderGeometry(0.168, 0.168, 15.34, 24).translate(t.x, 7.67, t.z),
       rail,
@@ -239,6 +253,13 @@ export function greybox(root: T.Group) {
     )
   }
   for (const [col, batch] of paint) {
+    const name = finishByBatch.get(col)
+    if (name && floors?.has(name)) {
+      for (const piece of batch) projectFinish(piece, name === 'walnut' || name === 'oak')
+      const geometry = mergeGeometries(batch)
+      rooms.add(new T.Mesh(geometry, floors.get(name)!))
+      continue
+    }
     const mat = liner.clone()
     mat.color.set(col)
     mat.emissive.set(col).multiplyScalar(0.15)

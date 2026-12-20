@@ -45,7 +45,23 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
     if (!(mesh instanceof T.Mesh)) return
     const mat = mesh.material as T.MeshStandardMaterial
     mat.fog = false
+    const roundel = mat.name === 'Interior • polishedStone'
+    mat.customProgramCacheKey = () => roundel ? 'hall-roundel' : 'room-fill'
     mat.onBeforeCompile = shader => {
+      // A solid stone roundel interrupts the tile grid under the hall inlay.
+      if (roundel) {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+          #include <map_fragment>
+          float radius = distance(localPoint.xz, vec2(-5.19, 2.22));
+          if (radius < 1.63) {
+            float vein = sin(14.0 * localPoint.x + 6.0 * localPoint.z
+              + 1.6 * sin(5.0 * localPoint.z));
+            diffuseColor.rgb = vec3(.72,.63,.495) * (1.0 - .035 * vein);
+          }`).replace('#include <normal_fragment_maps>', `
+            vec3 unperturbed = normal;
+            #include <normal_fragment_maps>
+            if (radius < 1.63) normal = unperturbed;`)
+      }
       shader.uniforms.winter = weights
       shader.vertexShader = 'varying vec3 localPoint;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', '#include <begin_vertex>\nlocalPoint = position;')
@@ -76,7 +92,18 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
         float relief=.82+dot(n,vec3(.11,.20,-.09));
         vec3 indirect=vec3(.79,.87,1.)*daylightFill;
         vec3 artificial=vec3(1.,.63,.34)*warmth*lamps;
-        outgoingLight=diffuseColor.rgb*(indirect+artificial)*relief;
+        vec3 viewDir=normalize(vViewPosition);
+        vec3 reflected=inverseTransformDirection(reflect(-viewDir,normal),viewMatrix);
+        float gloss=1.-roughnessFactor;
+        float highlight=pow(max(dot(reflected,normalize(vec3(.42,.77,.48))),0.),
+          mix(4.,90.,gloss*gloss));
+        float rim=pow(1.-clamp(dot(normal,viewDir),0.,1.),4.);
+        vec3 pigment=diffuseColor.rgb;
+        vec3 f0=mix(vec3(.04),pigment,metalnessFactor);
+        vec3 roomLight=(indirect+artificial)*relief;
+        vec3 sheen=f0*(.12+highlight*3.2+rim*.65)*gloss;
+        outgoingLight=pigment*roomLight*(1.-.34*metalnessFactor)
+          +sheen*(indirect+artificial+vec3(.56,.43,.28)*lamps);
         #include <opaque_fragment>`)
     }
   })

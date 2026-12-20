@@ -100,3 +100,18 @@ The final submission supersedes the library arch in earlier studies. The shelf s
 - Performance PASS for Stage 5, moderate loading risk. The independent comparison measured 183,676 room triangles and 13.23 MB of geometry buffers versus 23,182 and 1.67 MB in Stage 4. The hall accounts for 126,340 triangles. One Node construction sample rose from 401 to 1,509 ms. This is not a browser load benchmark. Stage 9 owns repeated baluster instancing, spatial batching and physical-device profiling. Avoid replicating more dense ornament until measured.
 
 Review captures, automated results and the final comparison are in evidence/interior/05/review. The standalone overview combines sixteen selected stills from the submitted increments.
+
+## Stage 06 · Interim floor maps
+
+Technical and visual reviewers passed the first projection and material samples. The visual reviewer flagged diamond inserts over the hall compass. The lead masked the tile pattern inside the perimeter ring and checked the corrected walking-height view. All four captures were byte-identical after isolating the shader cache key. All 103 tests passed, including area coverage by triangle count and continuous metre coordinates. This is an initial floor study only. Metal and roughness response remains open.
+
+## Stage 06 · Architectural finishes study
+
+Technical PASS on initial maps and shader, including independent projection checks across 163,012 nondegenerate triangles. Visual PASS on six stills with minor cross-grain on beams and stair risers. Lead changed projection before merging, added a three-axis regression test, and checked the recaptured staircase and galleries. 105 tests passed and four GLB checks returned zero errors. Minor amber glow in bedroom remains assigned to lead for lighting review. Phone sheet loaded six images at 390 CSS pixels in Chromium emulation. Physical devices and full stage acceptance remain unverified.
+
+## Stage 06 · Full materials review
+
+- Architecture initially FAIL, major. Fixed B18 jambs allowed the visitor to overlap the woodwork. Lead added rounded footprint checks in suites.ts. Independent reinspection PASS across 2,880 probes and a balcony round trip. All 4,128 slab triangles preserved.
+- Technical initially FAIL on the same clearance and minor UV compression on 256 curved trim triangles. Lead selected the projection from the triangle normal. Reinspection PASS on all 1,136 B18 triangles and 30 texture hashes. Regression tests cover both sides and the center path.
+- Visual PASS on finishes, grain, compass, bedroom and balcony. Lead to investigate residual amber highlights beside bedroom panels during Stage 07. Furniture applications are scheduled for 08.
+- Performance PASS for the materials increment. Nine architectural pairs loaded, about 2.85 MB compressed and 24 MiB RGBA8 with mipmaps. Six furnishing pairs deferred. Upper gallery 244 calls versus 234 before materials. Measure cold entry latency in 09, particularly texture loading after geometry preparation. Physical hardware NOT VERIFIED.

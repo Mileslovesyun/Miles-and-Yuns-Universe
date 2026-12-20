@@ -28,8 +28,8 @@ export function royalHall(add: Add) {
       add(new T.LatheGeometry(profile.map(([r,h])=>new T.Vector2(r,h)),8)
         .translate(a,b,c),walnut)
       if (post) {
-        add(new T.CylinderGeometry(.057,.057,.032,8).translate(a,b+.85,c),honey)
-        add(new T.SphereGeometry(.054,10,6).translate(a,b+1.074,c),honey)
+        add(new T.CylinderGeometry(.057,.057,.032,8).translate(a,b+.85,c),0xd5aa60)
+        add(new T.SphereGeometry(.054,10,6).translate(a,b+1.074,c),0xd5aa60)
       }
     }
     for (const [h,r,col] of [[.145,.034,walnut],[.92,.024,honey],[.98,.046,walnut]])

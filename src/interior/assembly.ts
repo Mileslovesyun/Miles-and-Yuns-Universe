@@ -1,3 +1,5 @@
+import { bedroomDoors } from './bedroom'
+import { architecturalMaterials } from './finishes'
 import { memoryPanels } from './reveals'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -75,8 +77,10 @@ export async function assemble(model: T.Group, details: T.Group) {
   } finally {
     worker.terminate()
   }
-  const safety = greybox(model)
+  const finishes = await architecturalMaterials()
+  const safety = greybox(model,finishes)
   const rooms = model.getObjectByName('Interior • spatial study')!
+  movements.push(bedroomDoors(rooms, house.doors.find(d=>d.id==='B18')!, finishes))
   const balcony = house.doors.find(d=>d.id==='B15')!
   const lining = memoryPanels(rooms, mergeGeometries)
   movements.push(()=>{ for (const slide of lining) slide(balcony.t) })

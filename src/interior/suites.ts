@@ -9,6 +9,12 @@ export const fittings = [
 ]
 
 export function obstructed(x:number,z:number,h:number) {
+  // Fixed B18 jambs stay in place while the two leaves retract.
+  if(h+1.8>4.175 && h<6.475){
+    const dx=Math.max(0,Math.abs(Math.abs(x)-1.245)-.075)
+    const dz=Math.max(0,Math.abs(z-7.06)-.07)
+    if(dx*dx+dz*dz<.35*.35) return true
+  }
   for(const f of fittings){
     if(h+1.8<=f.y || h>=f.y+(f.kind==='memory'?2.94:3.94)) continue
     const dx=x-f.x,dz=z-f.z
@@ -45,7 +51,7 @@ export function suites(add:(g:T.BufferGeometry,col:number)=>void){
       s.lineTo(r,base)
       s.closePath()
       place(new T.ExtrudeGeometry(s,{depth:.025,bevelEnabled:false})
-        .translate(x,0,d),blue)
+        .translate(x,0,d),f.kind==='bed'?0x20365d:blue)
       for(const side of [-1,1]){
         const a=x+side*r
         box(a,(peak-r+base)/2,d+.03,.043,peak-r-base,.05,gold)

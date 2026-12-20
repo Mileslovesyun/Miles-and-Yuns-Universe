@@ -98,6 +98,8 @@ try {
     for (const [key, v] of Object.entries({
       'upper-join': [1.1,8.95,-7.45,1,10.3,-4.8],
       'library-reverse': [-2.9,10.45,-3.1,1,10.35,-4.8],
+      'stone': [-4.96,1.65,5.02,-5.2,.5,2.25],
+      'parquet': [-2.1,5.8,1.82,2.36,5.34,4.62],
       'archive': [1.15,14.15,-8.68,1.2,14.6,-11.7],
       'ridge-study': [.82,14.15,.1,0,14.8,6.4],
       'tower-study': [-9.8,17.02,3.84,-9.65,15.6,4.7],
@@ -110,6 +112,7 @@ try {
       'salon': [-1.15,1.65,1.96,0,1.9,7],
       'hearth': [5.22,1.65,-4.15,6.63,1.85,-8.56],
       'bedroom': [-1.94,5.8,3.12,2.86,6.05,4.42],
+      ...(process.env.B18_CHECK ? {'doors':[0,5.8,4.42,0,5.32,7.2],'open':[0,5.8,4.42,0,5.32,7.2]} : {}),
       'keepsakes': [1.2,5.8,-8.56,1.2,5.68,-11.7],
       'supper': [5.52,1.65,-2.4,5.5,2.46,3.55],
       'arcade': [-3.8,1.65,2.7,-9.2,1.95,-.7],
@@ -122,6 +125,10 @@ try {
       'library': [1.1, 8.95, -7.45, 1, 8.95, -4.8],
       'dining': [5.7, 1.65, 0.5, 5.7, 1.65, -3.2],
     })) {
+      if(process.env.B18_CHECK && !['bedroom','doors','open'].includes(key)) continue
+      if(key==='open') await p.evaluate(()=>{ const h=window.audit.house(); h.doors.find(d=>d.id==='B18').target=1; h.tick(1) })
+      if (process.env.FINISH_ONLY && !['grand','vault','salon','bedroom','memory','upper-join'].includes(key)) continue
+      if (process.env.FLOOR_ONLY && !['stone','parquet','salon','memory'].includes(key)) continue
       if (process.env.SHELF_ONLY && !["upper-join","library-reverse","library"].includes(key)) continue
       if (process.env.JOIN_CHECK && !['east-windows','private-windows','west-windows','spiral','balcony-view','threshold','upper-join'].includes(key)) continue
       if (process.env.SUITES_ONLY && !['archive','ridge-study','tower-study','salon','hearth','bedroom','keepsakes','supper'].includes(key)) continue

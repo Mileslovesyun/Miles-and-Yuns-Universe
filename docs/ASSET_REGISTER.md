@@ -168,3 +168,31 @@ All work below is original code in the interior branch. The GLB, art sources and
 |Window review|tools/interior/hall-sheet.mjs --joins|Moonpine-windows.html|
 |Continuous library surround|tracery.ts, walk.ts and greybox.ts|review/library.png, upper-join.png and library-reverse.png|
 |Stage 5 overview|tools/interior/hall-sheet.mjs --review|Moonpine-architecture.html and review/phone.log|
+|Interior finish library preparation|src/interior/finishes.ts and tests/finishes.test.ts|../06/material-maker.log and exterior.sha256|
+
+### Stage 06 · Interior-only floor samples
+
+|Surface|Implementation|Evidence in evidence/interior/06|
+|---|---|---|
+|Polished stone with inset diamonds|floors.py, finishes.ts, greybox.ts, daylight.ts|stone.png and salon.png|
+|Basket-weave parquet|floors.py, finishes.ts, greybox.ts|parquet.png and memory.png|
+|Floor review|hall-sheet.mjs --floors|Moonpine-floors.html|
+
+### Interior architectural finishes · Stage 06 study
+
+Twelve original procedural PNGs in public/assets/interior pair sRGB albedo and linear tangent normals for oak, walnut, marble, plaster, aged gold and brass. Regenerate with tools/interior/woodwork.py. See evidence/interior/06/detail/maps.log and Moonpine-finishes.html.
+
+### Stage 06 · Remaining surfaces and B18
+
+Each pair in public/assets/interior uses a 512 px sRGB albedo and linear +Y normal. Original procedural sources are tools/interior/textiles.py and surface.py. Hashes for all 30 maps are in evidence/interior/06/final/assets.sha256.
+
+|Asset|Repeat|Purpose|
+|---|---|---|
+|velvet|32 cm|Royal bedroom inset panels|
+|linen|28 cm|Bedding reserve|
+|upholstery|48 cm|Burgundy woven seating reserve|
+|leather|45 cm|Seating and bindings reserve|
+|bookCloth|32 cm|Cloth bindings reserve|
+|paper|30 cm|Stationery reserve|
+|ceramic|80 cm|Glazed 20 cm tile grid reserve|
+|B18|2.34 m opening|bedroom.ts, suites.ts. Paired walnut panels, gold inlay and guarded jambs|

@@ -1,0 +1,4 @@
+ashlar (2048, 2048) to 512, +Y, mean color [216.1 202.6 183.9]
+slate (2048, 2048) to 512, +Y, mean color [ 49.2  74.5 109.2]
+granite (2048, 2048) to 512, +Y, mean color [147.6 141.3 135.5]
+All six deployed textures match the processed Material Maker exports.

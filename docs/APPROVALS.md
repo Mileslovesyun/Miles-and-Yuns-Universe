@@ -7,3 +7,7 @@
 | D | Approved | User approved the castle composition, proportions and walkable approach |
 | E | Approved | Moonpine Castle exterior and walk, stages 4–11 |
 | F | Visually approved | Miles reviewed and approved the integrated world and guided walks. See [verification limits](PROGRESS.md#gate-f--visual-approval). |
+
+## Castle interior
+
+The owner approved Stage 5 architectural geometry and authorized Stage 6 materials and shading.
