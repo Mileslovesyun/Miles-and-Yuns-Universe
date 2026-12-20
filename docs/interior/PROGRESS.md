@@ -5,7 +5,7 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |Stage|Status|Remaining submission|
 |---|---|---|
 |02|PASSED|Four independent approvals. Reviewed checkpoint interior-stage-02-pass.|
-|03|NOT STARTED|Camera and controls|
+|03|PASSED|Four approvals at interior-stage-03-pass.|
 |04|NOT STARTED|Time and weather|
 |05|NOT STARTED|Architectural finishing|
 |06|NOT STARTED|Materials|
@@ -44,3 +44,9 @@ The script-free walk sheet embeds twelve captures. It passed a Chromium layout c
 The first stop followed two residual closed-view mismatches. [Earlier counts](../../evidence/interior/02/comparisons.md) and the failed reviews remain archived. The owner authorized further corrections. The earlier ten-view `resumed` set and the first twenty-view `validation` set predate the final inward hinge and pane fixes. Use `recheck` for the final candidate.
 
 The original branch baseline and Stage 1 recovery bundle are untouched. Historical overlays in /workspace/recovery are Moonpine-02-resume.tgz, Moonpine-02-blocked.zip, Moonpine-02-preflight.tgz and Moonpine-02-validated-candidate.tgz. These overlays all predate the reviewed build.
+
+## 03 · Camera and controls — PASSED
+
+[Camera and controls](CAMERA_AND_CONTROLS.md) covers the square, towers and return. The visitor controller and main input handlers preserve a single camera, damp stair movement and support simultaneous touch gestures. Desktop focus and phone prompts were corrected and independently rechecked.
+
+The [build](../../evidence/interior/03/build.log) passed at index-cXsbRLNC with the existing size advisory. [Tests](../../evidence/interior/03/test.log) passed all 88 checks and four GLB validations. The [simulated round trip](../../evidence/interior/03/route.log) covered 42 stops over 27,358 moving frames. [Desktop](../../evidence/interior/03/browser.log) returned to the same porch position. [Touch emulation](../../evidence/interior/03/phone.log) reached the hall at 390 × 844. See REVIEWS.md for scope. Physical devices remain unverified until Stage 9. The next step is the lighting foundation.

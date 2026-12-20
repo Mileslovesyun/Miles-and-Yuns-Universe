@@ -1,0 +1,17 @@
+
+ RUN  v5.1.2 /workspace/moonpine-interior
+
+stdout | tests/visitor.test.ts > walks from the square to all castle stops and back with one camera
+{
+  frames: 27358,
+  peak: 0.13215398898248765,
+  stops: 42,
+  returned: [ -1.3552527156068805e-20, 1.65, 18 ]
+}
+
+ ✓ tests/visitor.test.ts > walks from the square to all castle stops and back with one camera 1739ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:50:15
+   Duration  2.03s (tests 92%, import 6%, transform 1%)

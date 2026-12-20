@@ -3,7 +3,8 @@ import './style.css'
 import * as T from 'three'
 import { createScene } from './core/scene'
 import { castleViews } from './castleViews'
-import { move, groundLevel } from './navigation/walk'
+import { groundLevel } from './navigation/walk'
+import { Visitor } from './navigation/visitor'
 const views: [string, number, number, number, number, number, number][] = [
   ['Central Square', 5, 9.5, 21, 0, 5.7, 0],
   ['Arrival street', 0, 1.65, 34, 0, 5, 0],
@@ -19,9 +20,16 @@ const views: [string, number, number, number, number, number, number][] = [
 const el = (s: string) => document.querySelector<HTMLElement>(s)!
 const status = el('#status')
 async function init() {
+  const visitor = new Visitor()
   const action = el('#door')
+  const touch = matchMedia('(pointer: coarse)').matches
+  const walkHint = touch
+    ? 'Hold the pad to walk · Drag to look'
+    : 'WASD or pad to move · Drag or ← → to turn'
   let house: typeof import('./interior/walk').house | undefined
   const canvas = document.querySelector('canvas')!
+  canvas.tabIndex = -1
+  const focusWalk = () => canvas.focus({ preventScroll: true })
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
   renderer.info.autoReset = false
   renderer.shadowMap.enabled = true
@@ -64,7 +72,7 @@ async function init() {
     el('#steps').hidden = on || !walking
     if (!on && walking) {
       el('h1').textContent = 'Explore on foot'
-      el('#hint').textContent = 'WASD or pad to move · Drag or ← → to turn'
+      el('#hint').textContent = walkHint
     }
   }
   function tourFrame() {
@@ -109,7 +117,11 @@ async function init() {
     travelled = (routeLength * progress.valueAsNumber) / 1000
     tourFrame()
   }
-  el('#free').onclick = () => showGuide(false)
+  el('#free').onclick = () => {
+    showGuide(false)
+    focusWalk()
+  }
+  dialog.onclose = focusWalk
   el('#journey').onclick = startJourney
   el('#options').onclick = () => {
     if (guided) pause(true)
@@ -135,9 +147,11 @@ async function init() {
   function select(i: number, mode = 'view') {
     keys.clear()
     held.clear()
+    visitor.reset()
     house?.reset()
     garden = mode === 'garden'
     plan = mode === 'plan'
+    focusWalk()
     walking = mode === 'walk' || garden
     showGuide(false)
     el('#journey').textContent = atCastle ? 'Walk to village' : 'Walk to castle'
@@ -201,7 +215,7 @@ async function init() {
     document.body.classList.toggle('walking', walking)
     if (walking) {
       el('h1').textContent = garden ? 'Garden walk' : 'Explore on foot'
-      el('#hint').textContent = 'WASD or pad to move · Drag or ← → to turn'
+      el('#hint').textContent = walkHint
     }
     el('#count').textContent =
       String(index + 1).padStart(2, '0') + ' / ' + total
@@ -275,16 +289,22 @@ async function init() {
   el('#switcher button').onclick = () => select(index - 1)
   el('#switcher button:last-child').onclick = () => select(index + 1)
   action.onclick = () => {
-    if (walking && !guided && !dialog.open) house?.trigger(camera.position)
+    focusWalk()
+    if (walking && !guided && !dialog.open)
+      house?.trigger(visitor.contact(camera.position))
   }
+  document.addEventListener('focusin', () => {
+    if (document.activeElement !== canvas) keys.clear()
+  })
   window.onkeydown = (e) => {
+    if (dialog.open) return
     if (
-      dialog.open ||
-      (e.target === progress && /^(Arrow|Home|End|Page)/.test(e.code))
+      e.target instanceof HTMLElement &&
+      e.target.closest('button, input, textarea, select, [contenteditable=true]')
     )
       return
     if (e.code === 'KeyE' && !e.repeat && !dialog.open && walking && !guided)
-      house?.trigger(camera.position)
+      house?.trigger(visitor.contact(camera.position))
     if (guided && /^(Key[WASD]|Arrow)/.test(e.code)) showGuide(false)
     if (walking && e.code.startsWith('Arrow')) e.preventDefault()
     if (walking && !e.repeat && !keys.has(e.code)) {
@@ -307,6 +327,7 @@ async function init() {
   }
   window.onkeyup = (e) => keys.delete(e.code)
   window.onblur = () => {
+    lookPointer = undefined
     keys.clear()
     held.clear()
     if (guided) pause(true)
@@ -327,6 +348,7 @@ async function init() {
           held.delete(e.pointerId)
         }
     button.onclick = (e) => {
+      focusWalk()
       if (!e.detail) step(button.dataset.key!, 0.55)
     }
   }
@@ -345,23 +367,33 @@ async function init() {
     v.normalize()
       .applyAxisAngle(T.Object3D.DEFAULT_UP, camera.rotation.y)
       .multiplyScalar(distance)
-    if (!house?.travel(camera.position, v.x, v.z)) {
-      move(camera.position, v.x, v.z)
-      camera.position.y =
-        groundLevel(camera.position.x, camera.position.z) + 1.65
-    }
+    visitor.advance(camera.position, house, v.x, v.z)
     dirty = true
   }
+  let lookPointer: number | undefined
   let lastX = 0,
     lastY = 0
   canvas.onpointerdown = (e) => {
-    if (!e.isPrimary) return
+    // A second finger can look while the primary finger holds the walk pad.
+    if (lookPointer !== undefined || e.button !== 0) return
+    lookPointer = e.pointerId
     lastX = e.clientX
     lastY = e.clientY
     canvas.setPointerCapture(e.pointerId)
   }
+  canvas.onlostpointercapture =
+    canvas.onpointercancel =
+    canvas.onpointerup =
+      (e) => {
+        if (e.pointerId === lookPointer) lookPointer = undefined
+      }
   canvas.onpointermove = (e) => {
-    if (plan || !canvas.hasPointerCapture(e.pointerId)) return
+    if (
+      plan ||
+      e.pointerId !== lookPointer ||
+      !canvas.hasPointerCapture(e.pointerId)
+    )
+      return
     const dx = e.clientX - lastX,
       dy = e.clientY - lastY
     if (guided && Math.hypot(dx, dy) < 4) return
@@ -413,18 +445,25 @@ async function init() {
         dt * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 4.8 : 2.83),
       )
     }
+    if (
+      walking &&
+      !guided &&
+      visitor.settle(camera.position, dt, reduce.checked)
+    )
+      dirty = true
     if (house?.tick(dt)) {
       renderer.shadowMap.needsUpdate = true
       dirty = true
     }
     if (house) {
-      const d = walking && !guided && house.near(camera.position)
+      const d =
+        walking && !guided && house.near(visitor.contact(camera.position))
       action.hidden = !d
       if (d)
         action.textContent =
           (d.target ? 'Close ' : 'Open ') +
           (d.id === 'Dome' ? 'hatch' : 'door') +
-          ' · E'
+          (touch ? '' : ' · E')
       canvas.dataset.room = house.room
       canvas.dataset.floor = house.floor
     }

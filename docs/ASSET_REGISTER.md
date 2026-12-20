@@ -125,3 +125,11 @@ All work below is original code in the interior branch. The GLB, art sources and
 |Balconies|Recessing panels at B15, B18, B19, B20, B25 and B27. B17 remains view-only.|balcony-north, balcony-south, clearance.log|
 |Articulated shell|cut.ts, portals.ts, transfer.ts, relief.worker.ts and assembly.ts. Original joined exterior stays available when sealed.|difference.log|
 |Walking network|graph.ts and walk.ts, 42 stops with room and floor IDs|test.log, browser.log|
+
+### Interior Stage 03
+
+|Component|Source|Evidence in evidence/interior/03|
+|---|---|---|
+|Visitor camera|src/navigation/visitor.ts and tests/visitor.test.ts|route.log and test.log|
+|Desktop focus and door controls|src/main.ts and tools/interior/desktop03.mjs|browser.log, threshold.png and outsideAgain.png|
+|Concurrent touch controls|src/main.ts and tools/interior/mobile03.mjs|phone.log, phone-entrance.png and phone-hall.png|

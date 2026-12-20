@@ -46,3 +46,14 @@ Three rendered entrance cycles and one simultaneous stress cycle held at 183 geo
 **Visual · PASS.** visual_check inspected all 40 captures of the final build. All 20 sealed controls matched the originals byte for byte with zero changed pixels. The entrance now opens inward, and the closed porch before and after walking matches exactly. The revised west-return angle shows the end guard and descending treads. No roof or dormer backs were exposed. Minor finish seams remain assigned to Stage 5.
 
 **Decision · Stage 2 PASSED.** All four reviewers passed this build in their assigned scopes. The browser test returned to the identical porch position. No blocking Stage 2 finding remains. This decision covers the greybox only. The Stage 3 camera and input checks and later physical hardware tests remain open.
+
+## Stage 03 · Camera and controls
+
+Evidence in evidence/interior/03. Four independent scoped passes.
+
+- Architecture and navigation PASS. Independent replay visited all 42 stops, resealed the doors and returned to the square. Measured eye offsets were −111 to +66.5 mm. At 16∶9 the near-plane corner distance of 124 mm fits within the 350 mm margin. The upper camera bound of 1.809 m clears the measured west turn at 1.93 m.
+- Technical FAIL → PASS. Major shortcut leakage while focusing controls. The lead suppressed shortcuts on interactive targets, cleared held keys and restored canvas focus after door actions. Reinspection confirmed suppression of E, W, Right and R, then successful door operation and return in browser.log.
+- Visual PASS. Entry, shut interior, stair and matching porch return frames inspected alongside upper landing and tower views from Stage 2. Minor keyboard hints on touch fixed by the lead. Reinspection confirmed touch wording, clear controls and concurrent movement and look in phone-entrance.png, phone-hall.png and phone.log.
+- Performance PASS for incremental camera cost. One reusable vector, no extra render pass or GPU resources. Final bundle grew 0.96 kB minified and 0.41 kB compressed from Stage 2. Size advisory assigned to the Stage 9 lead.
+
+NOT VERIFIED on physical devices or in rendered motion for every aspect ratio and stop. The full traversal is simulated. Hardware profiling and sustained traversal belong to Stage 9.
