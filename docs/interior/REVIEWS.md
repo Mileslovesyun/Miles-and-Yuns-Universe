@@ -57,3 +57,12 @@ Evidence in evidence/interior/03. Four independent scoped passes.
 - Performance PASS for incremental camera cost. One reusable vector, no extra render pass or GPU resources. Final bundle grew 0.96 kB minified and 0.41 kB compressed from Stage 2. Size advisory assigned to the Stage 9 lead.
 
 NOT VERIFIED on physical devices or in rendered motion for every aspect ratio and stop. The full traversal is simulated. Hardware profiling and sustained traversal belong to Stage 9.
+
+## Stage 04 · First lighting pass
+
+- Architecture PASS after correction. The first mask missed 414 sampled points just behind D051. The lead extended the threshold shield to local Z 6.46 and added a regression check. Independent reinspection found zero misses at 354,090 points over the seven plate polygons at 0.05, 1.65 and 2.05 m above each plate.
+- Technical PASS. The lead aligned the moon halo falloff on both sides of 18:00 and prevented overlapping lunar discs. Independent reinspection checked both shader paths, confirmed shelter at 59,220 entrance samples and checked that the porch stays exposed.
+- Visual PASS. The four front and hall views and the two daylight and night glass pairs showed distinct times and readable circulation. Both evening frames reviewed in the first run are byte-identical to the repeat frames. Continuous moving reflections remain for Stage 7.
+- Performance PASS on incremental scope. After the first garden view, the software renderer reported 215 geometries and 39 textures through all remaining presets. The hall recorded 72 calls, the dome 228 and the garden 77. Front calls ranged from 96 to 130. The Stage 9 lead owns the cost of ten light gradients per fragment, shadow refresh during slider use and the Vite size advisory. Sustained GPU timing, memory recovery and real phones remain NOT VERIFIED.
+
+See evidence/interior/04/final/browser.log for renderer counters. A final touch-only wording change in the settings dialog was included in the phone recheck.

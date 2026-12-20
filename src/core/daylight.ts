@@ -1,0 +1,97 @@
+import * as T from 'three'
+
+// Art direction keys. Evening retains the two existing shadow rigs.
+const keys = [
+  // hour, daylight, sunset, night, key multiplier, fill multiplier, haze, east, elevation, south
+  [0, 0, 0, 1, .45, .48, .78, 26, 48, -19],
+  [5, 0, 0, 1, .45, .48, .78, -24, 36, -26],
+  [7, .2, .8, 0, .86, .89, 1.2, 46, 22, 18],
+  [12, 1, 0, 0, 1.65, 1.53, .72, 13, 56, 18],
+  [17, 0, 1, 0, 1.2, 1, 1.1, -46, 21, 18],
+  [18, 0, 0, 0, 1, 1, 1, -32, 42, 15],
+  [23, 0, 0, 1, .45, .48, .78, 31, 42, -17],
+  [24, 0, 0, 1, .45, .48, .78, 26, 48, -19],
+]
+export function daylight(hour: number) {
+  const h = ((hour % 24) + 24) % 24
+  const i = keys.findIndex(k => k[0] > h)
+  const a = keys[i-1], b = keys[i]
+  const t = T.MathUtils.smoothstep(h, a[0], b[0])
+  const [,day, sunset, night, key, fill, haze, x,y,z] =
+    a.map((v,j) => T.MathUtils.lerp(v,b[j],t))
+  const evening = Math.max(0, 1-day-sunset-night)
+  const mix = (base:number, noon:number, gold:number, blue:number) =>
+    new T.Color(base).multiplyScalar(evening)
+      .add(new T.Color(noon).multiplyScalar(day))
+      .add(new T.Color(gold).multiplyScalar(sunset))
+      .add(new T.Color(blue).multiplyScalar(night))
+  return {
+    h, day, sunset, night, key, fill, haze,
+    weights: new T.Vector3(day,sunset,night),
+    sun: new T.Vector3(x,y,z),
+    castle: new T.Vector3(x-2*evening,y-9*evening,z+25*evening),
+    direct: mix(0xffddcf,0xfff5eb,0xffa663,0x9bbcff),
+    sky: mix(0xb9caff,0xe7f6ff,0xffd5bd,0x809fee),
+    ground: mix(0xcda6ca,0xd0e0ff,0xc5939b,0x896d9e),
+    valley: mix(0x63729e,0xb0d1ef,0xc68083,0x202f59),
+    mountain: mix(0x98a8ca,0xd3e3ff,0xffb497,0x354877),
+  }
+}
+
+// Applied only to enclosed study meshes. Local irradiance is independent
+// of outdoor light and fog, including when looking in through an open door.
+export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
+  root.traverse(mesh => {
+    if (!(mesh instanceof T.Mesh)) return
+    const mat = mesh.material as T.MeshStandardMaterial
+    mat.fog = false
+    mat.onBeforeCompile = shader => {
+      shader.uniforms.winter = weights
+      shader.vertexShader = 'varying vec3 localPoint;\n' + shader.vertexShader.replace(
+        '#include <begin_vertex>', '#include <begin_vertex>\nlocalPoint = position;')
+      shader.fragmentShader = `varying vec3 localPoint;
+      uniform vec3 winter;
+      float pool(vec3 offset, vec3 scale) {
+        vec3 r=offset/scale;
+        return max(0.,1.-dot(r,r));
+      }
+      ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
+        vec3 p=localPoint;
+        vec3 n=inverseTransformDirection(normal,viewMatrix);
+        float daylightFill=.30+.39*winter.x-.10*winter.z;
+        float lamps=.8-.50*winter.x+.22*winter.z;
+        float warmth=.16;
+        // Hall chandelier, living hearth, gallery and kitchen
+        warmth+=.74*pool(p-vec3(-5.,2.2,2.4),vec3(4.,3.4,4.8));
+        warmth+=1.12*pool(p-vec3(1.8,.7,3.),vec3(3.3,2.6,3.));
+        warmth+=.70*pool(p-vec3(5.7,2.4,2.),vec3(4.,3.4,4.));
+        warmth+=.83*pool(p-vec3(13.55,2.,-2.4),vec3(4.,3.,4.));
+        warmth+=.91*pool(p-vec3(5.7,.8,-6.5),vec3(3.,2.6,3.));
+        // Private chamber, memory rooms, reading desk and attic
+        warmth+=.52*pool(p-vec3(0.,5.6,2.25),vec3(3.8,2.8,4.));
+        warmth+=.48*pool(p-vec3(1.2,6.,-8.),vec3(3.5,2.5,5.));
+        warmth+=.97*pool(p-vec3(1.,9.7,-7.),vec3(2.5,2.6,2.5));
+        warmth+=.40*pool(p-vec3(.8,14.,-6.),vec3(3.,3.,5.));
+        warmth+=.52*pool(p-vec3(-2.,5.,-2.),vec3(4.,8.,3.));
+        float relief=.82+dot(n,vec3(.11,.20,-.09));
+        vec3 indirect=vec3(.79,.87,1.)*daylightFill;
+        vec3 artificial=vec3(1.,.63,.34)*warmth*lamps;
+        outgoingLight=diffuseColor.rgb*(indirect+artificial)*relief;
+        #include <opaque_fragment>`)
+    }
+  })
+}
+
+// Conservative local envelopes, including the wider attic shoulders.
+export function sheltered(x:number, y:number, z:number) {
+  return y >= 0 && (
+    (Math.abs(x + 5) < 1.5 && z >= 5.75 && z < 6.46 && y < 3.5) ||
+    (x > -6.2 && x < 7.25 && z > -12 && z < 7.35 && y >= 12.3 && y < 16.8) ||
+    (x > -9.5 && x < 18.13 && z > -8.9 && z < 5.8 && y < 14.5) ||
+    (x > -3.2 && x < 4.85 && z > -14 && z < 7.41 && y < 17.9) ||
+    (Math.hypot(x + 9.65, z - 4.6) < 2.6 && y < 21) ||
+    (Math.hypot(x - 10.3, z - 4.4) < 3.05 && y < 21.1) ||
+    (Math.hypot(x - 16.6, z - 4.5) < 4.51 && y < 6.16) ||
+    (Math.hypot(x - 5.38, z - 4.91) < 2.94 && y < 8.85)
+  )
+}

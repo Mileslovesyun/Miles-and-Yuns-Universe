@@ -133,3 +133,13 @@ All work below is original code in the interior branch. The GLB, art sources and
 |Visitor camera|src/navigation/visitor.ts and tests/visitor.test.ts|route.log and test.log|
 |Desktop focus and door controls|src/main.ts and tools/interior/desktop03.mjs|browser.log, threshold.png and outsideAgain.png|
 |Concurrent touch controls|src/main.ts and tools/interior/mobile03.mjs|phone.log, phone-entrance.png and phone-hall.png|
+
+### Interior Stage 04
+
+|Component|Source|Evidence in evidence/interior/04|
+|---|---|---|
+|Clock and time controls|src/core/daylight.ts, src/main.ts, index.html and src/style.css|test.log, phone.log, final/manual.png|
+|Sky, shadow rigs, exterior fill and snowfall|src/core/scene.ts and tests/daylight.test.ts|final/*-front.png and final/difference.log|
+|Interior indirect light|lightRooms in src/core/daylight.ts|final/*-hall.png|
+|Glazed reflection response|src/world/castle.ts|final/*-dome.png and final/*-garden.png|
+|Offline comparison|tools/interior/light-sheet.mjs and phone04.mjs|Moonpine-light.html|

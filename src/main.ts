@@ -36,7 +36,7 @@ async function init() {
   renderer.shadowMap.type = T.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
   renderer.shadowMap.needsUpdate = true
-  const { scene, update, loadCastle } = await createScene()
+  const { scene, update, loadCastle, setHour } = await createScene()
   const camera = new T.PerspectiveCamera(60, 1, 0.08, 800)
   camera.rotation.order = 'YXZ'
   const map = new T.OrthographicCamera(-50, 50, 50, -50, 0.1, 800)
@@ -121,6 +121,8 @@ async function init() {
     showGuide(false)
     focusWalk()
   }
+  if (touch) el('dialog p').textContent =
+    'Hold the pad to walk and drag with a second finger to look around. Tap the door button near a doorway.'
   dialog.onclose = focusWalk
   el('#journey').onclick = startJourney
   el('#options').onclick = () => {
@@ -129,6 +131,21 @@ async function init() {
     held.clear()
     dialog.showModal()
   }
+  const preset = document.querySelector<HTMLSelectElement>('#preset')!
+  const hour = document.querySelector<HTMLInputElement>('#hour')!
+  function changeTime(minutes: number) {
+    hour.value = String(minutes)
+    const time = minutes / 60
+    preset.value = [12, 17, 18, 23].includes(time) ? String(time) : ''
+    const label = [Math.floor(time), minutes % 60]
+      .map(n => String(n).padStart(2, '0')).join(':')
+    el('#clock').textContent = label
+    hour.setAttribute('aria-valuetext', label)
+    setHour(time)
+    dirty = true
+  }
+  hour.oninput = () => changeTime(hour.valueAsNumber)
+  preset.onchange = () => changeTime(Number(preset.value) * 60)
   dialog.onchange = () => {
     renderer.shadowMap.enabled = quality.value !== 'low'
     renderer.shadowMap.needsUpdate = true

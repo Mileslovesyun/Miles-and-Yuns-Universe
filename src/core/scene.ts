@@ -1,3 +1,4 @@
+import { daylight, lightRooms, sheltered } from './daylight'
 import { addApproach } from '../world/approach'
 import { snowman } from '../world/snowman'
 import { winterPaving, stallSigns } from '../world/promenade'
@@ -100,7 +101,11 @@ export async function createScene() {
   addApproach(scene, maps)
   const haze = new T.FogExp2(0x63729e, 0.007)
   scene.fog = haze
-  scene.add(new T.HemisphereLight(0xb9caff, 0xcda6ca, 1.42))
+  let light = daylight(18)
+  const winter = { value: light.weights }
+  const hour = { value: 18 }
+  const hemisphere = new T.HemisphereLight(0xb9caff, 0xcda6ca, 1.42)
+  scene.add(hemisphere)
   const sun = new T.DirectionalLight(0xffddcf, 1.23)
   sun.position.set(-32, 42, 15)
   sun.castShadow = true
@@ -120,17 +125,35 @@ export async function createScene() {
     new T.SphereGeometry(650, 48, 32),
     new T.ShaderMaterial({
       side: T.BackSide,
+      uniforms: { winter, hour },
       depthWrite: false,
       vertexShader: `varying vec3 ray;
  void main(){ ray=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.); }`,
       fragmentShader: `varying vec3 ray;
+ uniform vec3 winter;
+ uniform float hour;
  void main(){
  vec3 d=normalize(ray);
  float t=smoothstep(-.06,.48,d.y);
  vec3 color=mix(vec3(.74,.32,.24),vec3(.105,.135,.33),smoothstep(-.05,.24,d.y));
  color=mix(color,vec3(.009,.025,.096),t);
- float moon=distance(d,normalize(vec3(.265+.16*smoothstep(55.,160.,-cameraPosition.z),.415,-1.)));
+ vec3 moonDir=vec3(.265+.16*smoothstep(55.,160.,-cameraPosition.z),.415,-1.);
+ float moon=distance(d,normalize(moonDir));
+ if(hour==18.) {
  color+=vec3(1.,.77,.48)*(.23*exp(-moon*13.)+1.-smoothstep(.039,.04,moon));
+ } else {
+   float phase=hour*6.2831853/24.;
+   float dusk=1.-dot(winter,vec3(1.));
+   vec3 noon=mix(vec3(.84,.91,1.),vec3(.075,.29,.67),t);
+   vec3 gold=mix(vec3(1.,.36,.115),vec3(.055,.075,.23),t);
+   vec3 dark=mix(vec3(.048,.077,.18),vec3(.002,.006,.035),t);
+   float sun=distance(d,normalize(vec3(sin(phase),-cos(phase),.35)));
+   float lunar=distance(d,normalize(mix(moonDir,vec3(-sin(phase),cos(phase),-1.),winter.z)));
+   vec3 halo=vec3(1.,.85,.60)*(.34*exp(-sun*11.)+1.-smoothstep(.042,.044,sun));
+   vec3 moonGlow=(vec3(1.,.77,.48)*dusk+vec3(.75,.86,1.)*winter.z)
+     *((.23+.12*winter.z)*exp(-lunar*13.)+1.-smoothstep(.039,.04,lunar));
+   color=color*dusk+noon*winter.x+gold*winter.y+dark*winter.z+halo*(winter.x+winter.y)+moonGlow;
+ }
  gl_FragColor=vec4(color,1.);
  #include <colorspace_fragment>
  }`,
@@ -185,6 +208,7 @@ export async function createScene() {
   const snow = new T.Points(
     flake,
     new T.ShaderMaterial({
+      uniforms: { winter },
       transparent: true,
       depthWrite: false,
       vertexShader: `void main(){
@@ -192,7 +216,7 @@ export async function createScene() {
        gl_Position=projectionMatrix*mv;
        gl_PointSize=clamp(24./max(1.,-mv.z),1.2,7.);
     }`,
-      fragmentShader: `void main(){gl_FragColor=vec4(1.,.98,.94,.78*(1.-smoothstep(.12,.5,length(gl_PointCoord-.5))));}`,
+      fragmentShader: `uniform vec3 winter; void main(){gl_FragColor=vec4(vec3(1.,.98,.94)-winter.z*vec3(.38,.28,.11)-winter.y*vec3(0.,.13,.22),.78*(1.-smoothstep(.12,.5,length(gl_PointCoord-.5))));}`,
     }),
   )
   scene.add(snow)
@@ -203,12 +227,13 @@ export async function createScene() {
     glow: T.Object3D | undefined
   async function loadCastle() {
     const { castle } = await import('../world/castle')
-    const residence = await castle(loader)
+    const residence = await castle(loader, winter)
     architecture = residence.getObjectByName('Castle architecture')
     firs = residence.getObjectByName('Alpine firs')
     reflection = residence.getObjectByName('Pond reflection')
     glow = residence.getObjectByName('Lantern glow')
     rooms = residence.getObjectByName('Interior • spatial study')
+    if (rooms) lightRooms(rooms, winter)
     scene.add(residence)
     shadowZone = -1
   }
@@ -216,6 +241,16 @@ export async function createScene() {
   return {
     scene,
     loadCastle,
+    setHour(value: number) {
+      light = daylight(value)
+      hour.value = light.h
+      winter.value = light.weights
+      hemisphere.color.copy(light.sky)
+      hemisphere.groundColor.copy(light.ground)
+      hemisphere.intensity = 1.42 * light.fill
+      sun.color.copy(light.direct)
+      shadowZone = -1
+    },
     update(
       time: number,
       map: boolean,
@@ -237,15 +272,15 @@ export async function createScene() {
         sun.target.position.set(zone ? 35 : 0, zone ? 25 : 0, zone ? -240 : 0)
         sun.position
           .copy(sun.target.position)
-          .add(zone ? new T.Vector3(-34, 33, 40) : new T.Vector3(-32, 42, 15))
-        sun.intensity = zone ? 1.78 : 1.23
+          .add(zone ? light.castle : light.sun)
+        sun.intensity = (zone ? 1.78 : 1.23) * light.key
         renderer.shadowMap.needsUpdate = true
       }
       village.visible =
         eye.z > -100 || camera.getWorldDirection(new T.Vector3()).z > 0.2
       const ascent = T.MathUtils.smootherstep(-eye.z, 47, 154)
-      haze.density = T.MathUtils.lerp(0.007, 0.0046, ascent)
-      haze.color.set(0x63729e).lerp(new T.Color(0x98a8ca), ascent)
+      haze.density = T.MathUtils.lerp(0.007, 0.0046, ascent) * light.haze
+      haze.color.copy(light.valley).lerp(light.mountain, ascent)
       if (map) scene.fog = null
       else scene.fog = haze
       const follow = T.MathUtils.smootherstep(-eye.z, 36, 65)
@@ -265,26 +300,17 @@ export async function createScene() {
       const pos = flake.attributes.position
       for (let i = 0; i < pos.count; i++)
         pos.setY(i, (xyz[i * 3 + 1] + 21 - (time % 21)) % 21)
+      snow.position.x += 0.45 * Math.sin(time * 0.34)
       if (rooms?.visible) {
         // Reject flakes within the connected building while doors are open.
         for (let i = 0; i < pos.count; i++) {
           const x = pos.getX(i) + snow.position.x - 35,
             z = pos.getZ(i) + snow.position.z + 245
           const y = pos.getY(i) + snow.position.y - 25
-          if (y < 0) continue
-          if (
-            (x > -9.5 && x < 18.13 && z > -8.9 && z < 5.8 && y < 14.5) ||
-            (x > -3.2 && x < 4.85 && z > -14 && z < 7.41 && y < 17.9) ||
-            (Math.hypot(x + 9.65, z - 4.6) < 2.6 && y < 21) ||
-            (Math.hypot(x - 10.3, z - 4.4) < 3.05 && y < 21.1) ||
-            (Math.hypot(x - 16.6, z - 4.5) < 4.51 && y < 6.16) ||
-            (Math.hypot(x - 5.38, z - 4.91) < 2.94 && y < 8.85)
-          )
-            pos.setY(i, -1000)
+          if (sheltered(x,y,z)) pos.setY(i, -1000)
         }
       }
       pos.needsUpdate = true
-      snow.position.x += 0.45 * Math.sin(time * 0.34)
     },
   }
 }

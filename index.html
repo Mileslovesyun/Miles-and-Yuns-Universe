@@ -97,6 +97,18 @@
             <option value="high">High</option>
           </select></label
         >
+        <label>Winter light
+          <select id="preset">
+            <option value="12">Day</option>
+            <option value="17">Sunset</option>
+            <option value="18" selected>Evening</option>
+            <option value="23">Night</option>
+            <option value="" disabled>Custom</option>
+          </select>
+        </label>
+        <label>Time <output id="clock" for="hour">18:00</output>
+          <input id="hour" type="range" min="0" max="1439" value="1080" aria-label="Time of day" />
+        </label>
         <label>Falling snow <input id="snow" type="checkbox" checked /></label>
         <label>Reduce motion <input id="reduce" type="checkbox" /></label>
         <p>

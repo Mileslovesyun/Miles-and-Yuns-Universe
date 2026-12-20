@@ -6,7 +6,7 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |---|---|---|
 |02|PASSED|Four independent approvals. Reviewed checkpoint interior-stage-02-pass.|
 |03|PASSED|Four approvals at interior-stage-03-pass.|
-|04|NOT STARTED|Time and weather|
+|04|PASSED|Four approvals at interior-stage-04-pass.|
 |05|NOT STARTED|Architectural finishing|
 |06|NOT STARTED|Materials|
 |07|NOT STARTED|Final lighting|
@@ -50,3 +50,11 @@ The original branch baseline and Stage 1 recovery bundle are untouched. Historic
 [Camera and controls](CAMERA_AND_CONTROLS.md) covers the square, towers and return. The visitor controller and main input handlers preserve a single camera, damp stair movement and support simultaneous touch gestures. Desktop focus and phone prompts were corrected and independently rechecked.
 
 The [build](../../evidence/interior/03/build.log) passed at index-cXsbRLNC with the existing size advisory. [Tests](../../evidence/interior/03/test.log) passed all 88 checks and four GLB validations. The [simulated round trip](../../evidence/interior/03/route.log) covered 42 stops over 27,358 moving frames. [Desktop](../../evidence/interior/03/browser.log) returned to the same porch position. [Touch emulation](../../evidence/interior/03/phone.log) reached the hall at 390 × 844. See REVIEWS.md for scope. Physical devices remain unverified until Stage 9. The next step is the lighting foundation.
+
+## 04 · First lighting pass — PASSED
+
+[Winter light](LIGHTING_PLAN.md) explains the four presets, manual clock, lighting zones and indoor weather protection. [Build](../../evidence/interior/04/build.log) index-fq5nNMdz passes with a 732.62 kB main chunk. [Tests](../../evidence/interior/04/test.log) passed 91 checks and all four GLB validations. See REVIEWS.md for corrections and independent findings.
+
+The [repeat comparison](../../evidence/interior/04/final/difference.log) found zero differing pixels in 20 sealed exterior and through-glass controls after time changes and operating the doors. These captures predate the final adjustment of the non-reference moon glow, the interior threshold snow guard and the touch help copy. None of those paths affects the sealed 18:00 controls. The [phone recheck](../../evidence/interior/04/phone.log) exercised the final production bundle across 17:59, 18:00, 18:01 and 23:30 without moving the camera. It also verified [the standalone still comparison](../../evidence/interior/04/Moonpine-light.html) in Chromium at 390 × 844. Physical devices remain unverified.
+
+The next submission is Stage 5 architectural geometry. The rooms still use study surfaces. Furnishings and detailed light fixtures remain outstanding.

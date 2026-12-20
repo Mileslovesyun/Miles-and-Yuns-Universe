@@ -5,13 +5,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 // A translucent study material. The arcs on the glass are actual framing in the GLB.
-function glazing() {
+function glazing(winter: T.IUniform<T.Vector3>) {
   return new T.ShaderMaterial({
     side: T.DoubleSide,
     transparent: true,
     depthWrite: false,
     fog: true,
-    uniforms: T.UniformsUtils.clone(T.UniformsLib.fog),
+    uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.fog), winter },
     vertexShader: `
      #include <fog_pars_vertex>
      varying vec3 normalWorld; varying vec3 world;
@@ -25,6 +25,7 @@ function glazing() {
      }`,
     fragmentShader: `
      #include <fog_pars_fragment>
+     uniform vec3 winter;
      varying vec3 normalWorld; varying vec3 world;
      void main(){
        vec3 n=normalize(normalWorld);
@@ -34,6 +35,7 @@ function glazing() {
        vec3 col=mix(vec3(.085,.28,.48),vec3(.48,.77,.93),smoothstep(-.55,.4,r.y));
        float light=pow(max(0.,dot(r,normalize(vec3(-.65,.58,.59)))),14.);
        col+=light*vec3(.74,.81,.9)+vec3(.29,.32,.35)*edge;
+       col*=vec3(1.)+winter.x*vec3(.45,.29,.17)+winter.y*vec3(.55,-.09,-.31)-winter.z*vec3(.68,.55,.35);
        gl_FragColor=vec4(col, .29+edge*.42+light*.18);
        #include <colorspace_fragment>
        #include <fog_fragment>
@@ -373,10 +375,10 @@ function hillside() {
   return group
 }
 
-export async function castle(loader: GLTFLoader) {
+export async function castle(loader: GLTFLoader, winter = { value: new T.Vector3() }) {
   const source = (await loader.loadAsync('/assets/castle/moonpine-D.glb')).scene
   const model = new T.Group()
-  const glass = glazing()
+  const glass = glazing(winter)
   // Preserve named parts in Blender and GLB, but submit static solids by material.
   // Sort the three glazed shells independently for back-to-front blending.
   const parts = new Map<T.Material, T.BufferGeometry[]>()

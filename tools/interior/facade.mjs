@@ -42,6 +42,10 @@ const b = await chromium.launch({
 try {
   const p = await b.newPage({ viewport: { width: 1100, height: 720 } })
   const errors = []
+  p.on('console', m => { if (m.type() === 'error') {
+    errors.push(m.text())
+    console.error(m.text())
+  }})
   p.on('pageerror', (e) => errors.push(e.message))
   await p.route('**/assets/index-*.js', async (route) => {
     const response = await route.fetch()
@@ -79,11 +83,39 @@ try {
       update(0, false, c, r, 'balanced', true)
       r.info.reset()
       r.render(s, c)
-      return r.domElement.toDataURL()
+      return [r.domElement.toDataURL(), r.info.render.calls, r.info.memory.geometries, r.info.memory.textures]
     }, v)
-    writeFileSync(out + key + '.png', Buffer.from(data.split(',')[1], 'base64'))
-    console.log(key)
+    writeFileSync(out + key + '.png', Buffer.from(data[0].split(',')[1], 'base64'))
+    console.log(key, 'calls, geometries, textures', ...data.slice(1))
   }
+  if (process.env.CLOCK_CHECK) {
+    const preset = async h => p.selectOption('#preset', String(h), {force:true})
+    const door = async id => p.evaluate(id => {
+      const h = window.audit.house()
+      for (const d of h.doors) d.target = d.id === id ? 1 : 0
+      h.tick(1)
+      window.audit.renderer.shadowMap.needsUpdate = true
+    }, id)
+    await p.click('#options')
+    await p.locator('#hour').fill('812')
+    assert.equal(await p.textContent('#clock'), '13:32')
+    await shoot('manual', views.front.v)
+    for (const h of [12,17,23,18]) {
+      await preset(h)
+      assert.equal(await p.textContent('#clock'), h+':00')
+      await door('')
+      await shoot(h+'-front', views.front.v)
+      await door('D051')
+      await shoot(h+'-hall', [30,26.65,-240.5,30,26.65,-245,70])
+      if (h===12 || h===23) {
+        await door('Dome')
+        await shoot(h+'-dome', views['inside-dome'].v)
+        await door('W087')
+        await shoot(h+'-garden', views['inside-pavilion'].v)
+      }
+    }
+    await p.keyboard.press('Escape')
+  } else {
   // Exercise the complete derivative before the comparison. Every leaf must
   // return to rest and the original closed view must survive the round trip.
   for (const [key, [x, y, z, u, w, q, id = 'D051']] of Object.entries(poses)) {
@@ -94,6 +126,7 @@ try {
       window.audit.renderer.shadowMap.needsUpdate = true
     }, id)
     await shoot(key, [35 + x, 25 + y, z - 245, 35 + u, 25 + w, q - 245, 75])
+  }
   }
   await p.evaluate(() => {
     const h = window.audit.house()

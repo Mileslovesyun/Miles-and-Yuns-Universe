@@ -4,3 +4,23 @@ Use a single manual 24-hour controller. Day 12, sunset 17, evening 18 and night 
 Exclude snow particles spatially from enclosed room volumes even when seen from the porch. Apply indoor atmosphere to interior surfaces only. Use room-level indirect fill for perceived daylight behind opaque windows, baked gradients, emissive panels and a small pooled set of nearby local lights. Prevent exterior fill and interior shadows from leaking through walls. Never switch off a visible room by camera position alone.
 
 Warm chandelier in the entry, low amber simulated hearths, task lighting in kitchen and library, warmer soft bedroom and intimate memory lighting. Cool moonlight in dome with warm instruments below and original pavilion lanterns. At Stage 7 inspect transitions looking in and out, stair turns, glass sorting, enclosed fog suppression and evening reference at each camera. Leave costly effects off pending comparison.
+
+## Stage 4 implementation
+
+Open Display settings. Day selects 12:00, Sunset 17:00, Evening 18:00 and Night 23:00. The time slider covers every minute of the day. Custom indicates an intermediate value. The session opens at Evening. Time changes preserve position and camera orientation. A guided journey pauses when settings open.
+
+The sky shader moves the sun and moon. The directional key is art-directed to retain the two Gate F shadow angles at 18:00. The hemisphere, key, fog, snow tint and glazing share the clock. The existing pond reflector samples the changed world. Low quality keeps its existing reflection limit. The opaque window assemblies stay intact.
+
+The enclosed wall, tread and floor shader uses local positions, surface orientation, independent daylight fill and ten soft light gradients. These mark the entrance, living hearth, dining, kitchen, other hearth, bedroom, memories, reading, attic and grand stair. These gradients approximate indirect illumination and do not cast individual shadows. The dome and palm house retain their own glass and visible lamps. Weather exclusion uses the displaced particle position when the articulated rooms are active. The original sealed rendering path remains unchanged at Evening.
+
+### Reproduction
+
+Run npm run build and serve dist with Vite preview on port 4317. Use a fresh output directory for any new comparison.
+
+```sh
+export MOONPINE_EVIDENCE=.tmp/clock
+CLOCK_CHECK=1 node tools/interior/facade.mjs
+python3 tools/interior/difference.py
+```
+
+The fixed cameras exercise manual time, four presets, open glass connections and resealing before 20 reference comparisons. The browser logs count render calls, geometries and textures. These measurements cannot establish frame rate. Stage 7 owns final material response, room fixtures and moving reflection review. Stage 9 owns sustained slider, traversal and physical-device profiling.
