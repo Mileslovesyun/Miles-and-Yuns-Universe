@@ -46,7 +46,8 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
     const mat = mesh.material as T.MeshStandardMaterial
     mat.fog = false
     const roundel = mat.name === 'Interior • polishedStone'
-    mat.customProgramCacheKey = () => roundel ? 'hall-roundel' : 'room-fill'
+    const candle = mat.name === 'Interior • candle'
+    mat.customProgramCacheKey = () => candle ? 'candle' : roundel ? 'hall-roundel' : 'room-fill'
     mat.onBeforeCompile = shader => {
       // A solid stone roundel interrupts the tile grid under the hall inlay.
       if (roundel) {
@@ -74,24 +75,34 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
       ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
         vec3 p=localPoint;
         vec3 n=inverseTransformDirection(normal,viewMatrix);
-        float daylightFill=.30+.39*winter.x-.10*winter.z;
+        float daylightFill=.32+.49*winter.x-.15*winter.z;
         float lamps=.8-.50*winter.x+.22*winter.z;
         float warmth=.16;
         // Hall chandelier, living hearth, gallery and kitchen
         warmth+=.74*pool(p-vec3(-5.,2.2,2.4),vec3(4.,3.4,4.8));
-        warmth+=1.12*pool(p-vec3(1.8,.7,3.),vec3(3.3,2.6,3.));
+        warmth+=.65*pool(p-vec3(0.,2.35,3.4),vec3(3.1,3.1,3.5));
         warmth+=.70*pool(p-vec3(5.7,2.4,2.),vec3(4.,3.4,4.));
         warmth+=.83*pool(p-vec3(13.55,2.,-2.4),vec3(4.,3.,4.));
         warmth+=.91*pool(p-vec3(5.7,.8,-6.5),vec3(3.,2.6,3.));
         // Private chamber, memory rooms, reading desk and attic
         warmth+=.52*pool(p-vec3(0.,5.6,2.25),vec3(3.8,2.8,4.));
         warmth+=.48*pool(p-vec3(1.2,6.,-8.),vec3(3.5,2.5,5.));
-        warmth+=.97*pool(p-vec3(1.,9.7,-7.),vec3(2.5,2.6,2.5));
+        warmth+=1.34*pool(p-vec3(1.,8.7,-7.1),vec3(3.2,2.6,2.65));
+        warmth+=.84*pool(p-vec3(13.,8.8,-3.),vec3(3.,2.5,3.));
+        warmth+=.64*pool(p-vec3(13.,5.75,-2.),vec3(3.6,2.45,4.));
+        warmth+=.78*pool(p-vec3(0.,5.85,4.7),vec3(3.8,2.25,3.4));
         warmth+=.40*pool(p-vec3(.8,14.,-6.),vec3(3.,3.,5.));
         warmth+=.52*pool(p-vec3(-2.,5.,-2.),vec3(4.,8.,3.));
         float relief=.82+dot(n,vec3(.11,.20,-.09));
         vec3 indirect=vec3(.79,.87,1.)*daylightFill;
         vec3 artificial=vec3(1.,.63,.34)*warmth*lamps;
+        // Project light only into the rooms in front of the two fireboxes.
+        vec3 fire=p.z>0.?vec3(p.x,p.y-.67,6.86-p.z):vec3(p.x-6.63,p.y-.67,p.z+8.36);
+        float hearth=pool(fire,vec3(2.4,2.35,3.35))*step(-.08,fire.z);
+        artificial+=vec3(1.,.335,.082)*hearth*hearth*(1.15+lamps);
+        float moon=pool(p-vec3(10.3,16.,4.4),vec3(3.1,2.2,3.1));
+        indirect+=vec3(.25,.45,.94)*moon*winter.z*(.65+.35*n.y);
+        indirect+=vec3(.28,.095,.012)*winter.y*max(0.,-n.x);
         vec3 viewDir=normalize(vViewPosition);
         vec3 reflected=inverseTransformDirection(reflect(-viewDir,normal),viewMatrix);
         float gloss=1.-roughnessFactor;
@@ -104,6 +115,15 @@ export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
         vec3 sheen=f0*(.12+highlight*3.2+rim*.65)*gloss;
         outgoingLight=pigment*roomLight*(1.-.34*metalnessFactor)
           +sheen*(indirect+artificial+vec3(.56,.43,.28)*lamps);
+        // Luminous electric insert behind the real logs and grate.
+        if(abs(fire.x)<.805 && abs(fire.z)<.007 && p.y>.17 && p.y<1.28){
+          float f=fire.x;
+          float height=.73+.13*sin(f*22.)+.09*cos(f*35.)+.045*sin(f*54.);
+          float flame=1.-smoothstep(height-.28,height+.05,p.y);
+          float body=flame*(1.-smoothstep(.46,.79,abs(f)));
+          outgoingLight+=vec3(2.8,.37,.026)*body+vec3(1.8,1.2,.17)*body*body;
+        }
+        ${candle ? 'outgoingLight = vec3(4.,2.1,.6)*lamps;' : ''}
         #include <opaque_fragment>`)
     }
   })

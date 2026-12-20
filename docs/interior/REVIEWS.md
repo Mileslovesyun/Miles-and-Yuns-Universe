@@ -115,3 +115,10 @@ Technical PASS on initial maps and shader, including independent projection chec
 - Technical initially FAIL on the same clearance and minor UV compression on 256 curved trim triangles. Lead selected the projection from the triangle normal. Reinspection PASS on all 1,136 B18 triangles and 30 texture hashes. Regression tests cover both sides and the center path.
 - Visual PASS on finishes, grain, compass, bedroom and balcony. Lead to investigate residual amber highlights beside bedroom panels during Stage 07. Furniture applications are scheduled for 08.
 - Performance PASS for the materials increment. Nine architectural pairs loaded, about 2.85 MB compressed and 24 MiB RGBA8 with mipmaps. Six furnishing pairs deferred. Upper gallery 244 calls versus 234 before materials. Measure cold entry latency in 09, particularly texture loading after geometry preparation. Physical hardware NOT VERIFIED.
+
+## Stage 07 · Lighting
+
+- Architecture initially FAIL. Two upper mounts stopped below the soffits. Lead extended rods and corrected two smaller gaps. Independent reinspection PASS for all nine contacts with at least 2.152 m finished-floor clearance. The initial finial clearance test also failed and the drops were shortened before reinspection.
+- Technical PASS on local shading and reversible suppression of the four bedroom sprites. Restored radii in sealed mode.
+- Visual PASS across four time presets, both sides of glass, bedroom and pendant stills. Minor dining glow traced to the exterior point at (7.409, 2.477, 5.339). Lead extended the same suppression to this point. The clock study precedes the pendant pass.
+- Performance PASS for incremental cost. One wick batch, 30,288 new triangles, no extra texture, shadow pass or dynamic light. Profile the additional per-fragment lighting on hardware at Stage 9.

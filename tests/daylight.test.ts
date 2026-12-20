@@ -35,3 +35,16 @@ it('shelters the room boundaries and tower landings without blanketing the porch
   expect(sheltered(10.3,17.2,4.4)).toBe(true)
   expect(sheltered(-5,1.65,9)).toBe(false)
 })
+
+import { chandeliers,fixtures } from '../src/interior/fixtures'
+it('keeps every pendant at least 2.1 metres over its floor',()=>{
+  let count=0
+  chandeliers(g=>{
+    g.computeBoundingBox()
+    const box=g.boundingBox!
+    const y=box.min.y, floor=y>7.3?7.3:y>4.15?4.15:0
+    expect(y-floor).toBeGreaterThan(2.1)
+    count++
+  })
+  expect(count).toBeGreaterThan(fixtures.length*20)
+})

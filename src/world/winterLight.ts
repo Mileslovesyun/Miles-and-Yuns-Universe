@@ -30,6 +30,7 @@ export function winterLight(group: T.Group, lamps: number[][]) {
  float d=max(.25,-p.z);
  p.z+=min(.38,radius*.17);
  gl_Position=projectionMatrix*p;
+ if(radius<=0.) gl_Position=vec4(2.,2.,2.,1.);
  gl_PointSize=clamp(halfHeight*projectionMatrix[1][1]*radius/d,1.,255.);
  }`,
       fragmentShader: `void main(){

@@ -196,3 +196,12 @@ Each pair in public/assets/interior uses a 512 px sRGB albedo and linear +Y norm
 |paper|30 cm|Stationery reserve|
 |ceramic|80 cm|Glazed 20 cm tile grid reserve|
 |B18|2.34 m opening|bedroom.ts, suites.ts. Paired walnut panels, gold inlay and guarded jambs|
+
+### Interior Stage 07
+
+|Asset|Source|Evidence|
+|---|---|---|
+|Nine original candle chandeliers|src/interior/fixtures.ts, brass arms and marble drops, shared wick batch|07/pendants|
+|Two simulated electric fireplace inserts|src/core/daylight.ts, filtered to back plane behind both grates|07/12-salon.png and 07/23-salon.png|
+|Reading pools and observatory moonlight|src/core/daylight.ts|07/*-reading.png and 07/*-dome.png|
+|Buried garden garland suppression|src/interior/assembly.ts and src/world/winterLight.ts|07/pendants/bedroom.png|

@@ -1,3 +1,4 @@
+import { chandeliers, wick } from './fixtures'
 import { splitSlab, finishByBatch, projectFinish, type Finish, type FloorFinish } from './finishes'
 import { reveals, windowCases } from './reveals'
 import { suites, rafters } from './suites'
@@ -125,6 +126,7 @@ export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMateria
       }
   }
   windowCases(solid)
+  chandeliers(solid)
   linings(solid, masonry)
   // Span the split between the wing ceilings and raised central floor.
   for (const [x, z, u, v] of [
@@ -262,6 +264,7 @@ export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMateria
     }
     const mat = liner.clone()
     mat.color.set(col)
+    if(col===wick) mat.name="Interior • candle"
     mat.emissive.set(col).multiplyScalar(0.15)
     mat.fog = false
     const mesh = new T.Mesh(mergeGeometries(batch), mat)

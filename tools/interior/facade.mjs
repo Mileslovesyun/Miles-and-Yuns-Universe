@@ -73,18 +73,22 @@ try {
     (process.env.MOONPINE_URL || 'http://localhost:4317') + '/?interior&still',
   )
   await p.waitForSelector('canvas[data-ready=true]', { timeout: 180000 })
+  if(process.env.QUICK_LOOK){
+    assert(process.env.POSES_ONLY)
+    await p.evaluate(()=>window.audit.renderer.setPixelRatio(.55))
+  }
   const shoot = async (key, v) => {
-    const data = await p.evaluate((v) => {
+    const data = await p.evaluate(([v,quick]) => {
       const { scene: s, camera: c, renderer: r, update } = window.audit
       c.position.set(...v.slice(0, 3))
       c.lookAt(...v.slice(3, 6))
       c.fov = v[6]
       c.updateProjectionMatrix()
-      update(0, false, c, r, 'balanced', true)
+      update(0, false, c, r, quick?'low':'balanced', true)
       r.info.reset()
       r.render(s, c)
       return [r.domElement.toDataURL(), r.info.render.calls, r.info.memory.geometries, r.info.memory.textures]
-    }, v)
+    }, [v,!!process.env.QUICK_LOOK])
     writeFileSync(out + key + '.png', Buffer.from(data[0].split(',')[1], 'base64'))
     console.log(key, 'calls, geometries, textures', ...data.slice(1))
   }
@@ -125,6 +129,7 @@ try {
       'library': [1.1, 8.95, -7.45, 1, 8.95, -4.8],
       'dining': [5.7, 1.65, 0.5, 5.7, 1.65, -3.2],
     })) {
+      if(process.env.PENDANTS && !['arrival','salon','bedroom','return','keepsakes','supper'].includes(key)) continue
       if(process.env.B18_CHECK && !['bedroom','doors','open'].includes(key)) continue
       if(key==='open') await p.evaluate(()=>{ const h=window.audit.house(); h.doors.find(d=>d.id==='B18').target=1; h.tick(1) })
       if (process.env.FINISH_ONLY && !['grand','vault','salon','bedroom','memory','upper-join'].includes(key)) continue
@@ -160,7 +165,17 @@ try {
       await shoot(h+'-front', views.front.v)
       await door('D051')
       await shoot(h+'-hall', [30,26.65,-240.5,30,26.65,-245,70])
-      if (h===12 || h===23) {
+      if(process.env.LIGHT_CHECK){
+        await shoot(h+'-reading',[36,33.95,-252.45,36,34.35,-249.8,72])
+        await shoot(h+'-salon',[33.85,26.65,-243.04,35,26.7,-238,72])
+        if(h===18){
+          await shoot('bedroom',[33.06,30.8,-241.88,37.86,31.05,-240.58,75])
+          await shoot('turn',[31.3,30.8,-248.12,36.8,31.1,-246.5,75])
+        }
+        await shoot(h+'-glass',views['glass-room'].v)
+        await shoot(h+'-tower',views['glass-tower'].v)
+      }
+      if (h===12 || h===23 || process.env.LIGHT_CHECK) {
         await door('Dome')
         await shoot(h+'-dome', views['inside-dome'].v)
         await door('W087')

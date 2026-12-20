@@ -24,3 +24,9 @@ python3 tools/interior/difference.py
 ```
 
 The fixed cameras exercise manual time, four presets, open glass connections and resealing before 20 reference comparisons. The browser logs count render calls, geometries and textures. These measurements cannot establish frame rate. Stage 7 owns final material response, room fixtures and moving reflection review. Stage 9 owns sustained slider, traversal and physical-device profiling.
+
+## Stage 7 · Local lighting
+
+The room shader computes bounded pools in castle metres on the existing material batches. Two inserts use the iron backing planes at Z 6.86 and −8.36. Their falloff stops behind each firebox. The dome receives additional cool fill at night. The glazing retains its clock-driven reflection color, without changing the approved evening reflection. Four sprites of the decorative garden railing project through the royal bedroom panels. The assembly stores and restores their exact radii and the point shader rejects zero-radius sprites before rasterization.
+
+Use CLOCK_CHECK=1 LIGHT_CHECK=1 with tools/interior/facade.mjs for the four presets, manual adjustment and return to the twenty exterior cameras. The light study records the unadorned architecture before adding pendants. Use ARCH_CHECK=1 QUICK_LOOK=1 PENDANTS=1 POSES_ONLY=1 for companion fixture views. QUICK_LOOK is a reduced-resolution low-quality diagnostic that cannot run the reference comparison. These views show static reflections from both sides. Continuous motion on physical devices remains for Stage 9.

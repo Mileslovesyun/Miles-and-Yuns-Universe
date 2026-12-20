@@ -11,3 +11,5 @@
 ## Castle interior
 
 The owner approved Stage 5 architectural geometry and authorized Stage 6 materials and shading.
+
+The owner requested continuation through Stages 7 and 8 after reviewing the Stage 6 finishes. Independent reviews remain required at each checkpoint.

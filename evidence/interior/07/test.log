@@ -1,0 +1,41 @@
+
+> moonpine-christmas@1.0.0 test
+> vitest run && node tools/validate.mjs && node tools/validate.mjs art/blender/square.glb && node tools/validate.mjs public/assets/village/central.glb && node tools/validate.mjs public/assets/castle/moonpine-D.glb
+
+
+ RUN  v5.1.2 /workspace/moonpine-interior
+
+ ❯ tests/daylight.test.ts (4 tests | 1 failed) 195ms
+   × keeps every pendant at least 2.1 metres over its floor 97ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/daylight.test.ts > keeps every pendant at least 2.1 metres over its floor
+AssertionError: expected 2.0520001411437985 to be greater than 2.1
+ ❯ tests/daylight.test.ts:46:21
+     44|     const box=g.boundingBox!
+     45|     const y=box.min.y, floor=y>7.3?7.3:y>4.15?4.15:0
+     46|     expect(y-floor).toBeGreaterThan(2.1)
+       |                     ^
+     47|     count++
+     48|   })
+ ❯ mount src/interior/fixtures.ts:19:50
+ ❯ chandeliers src/interior/fixtures.ts:39:5
+ ❯ tests/daylight.test.ts:42:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 108 passed (109)
+   Start at  23:45:28
+   Duration  29.01s (tests 83%, import 14%, transform 2%, worker 1%)
+
+    Isolate  12 workers spawned · ~380ms startup each (spawn + environment, per file)
+             at least ~4.18s faster with isolate: false — reuses workers across files instead of one per file
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

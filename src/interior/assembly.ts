@@ -90,8 +90,15 @@ export async function assemble(model: T.Group, details: T.Group) {
   const positions = glow?.geometry.attributes.position
   const lamps = glow?.geometry.attributes.radius
   const panelLights: { index: number; radius: number }[] = []
+  const buried: { index:number; radius:number }[]=[]
   if (positions && lamps)
     for (let i = 0; i < positions.count; i++) {
+      // Four glow sprites from the angled garden garland are inside the bedroom liner.
+      const x=positions.getX(i), y=positions.getY(i), z=positions.getZ(i)
+      const bedroom=x>2.49 && x<2.94 && z>6 && z<6.6 && y>4.7 && y<5.1
+      const dining=Math.hypot(x-7.409,y-2.477,z-5.339)<.01
+      if(bedroom || dining)
+        buried.push({index:i,radius:lamps.getX(i)})
       if (
         Math.abs(positions.getX(i) + 5) < 0.01 &&
         Math.abs(positions.getZ(i) - 6.19) < 0.01
@@ -110,6 +117,10 @@ export async function assemble(model: T.Group, details: T.Group) {
     if (open !== active) {
       for (const { mesh, original, cut } of batches)
         mesh.geometry = open ? cut : original
+      if(lamps && buried.length){
+        for(const {index,radius} of buried) lamps.setX(index,open?0:radius)
+        lamps.needsUpdate=true
+      }
       rooms.visible = open
       active = open
     }
