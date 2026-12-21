@@ -2,6 +2,8 @@
 
 **Stage 11 software delivery** · [Setup, restore and review](docs/interior/DELIVERY.md)
 
+[Download the Stage 11 build and checksum](https://github.com/Mileslovesyun/Miles-and-Yuns-Universe/releases/tag/moonpine-11-rc1)
+
 After starting the server, open `/?interior&castle&walk=garden` to explore the residence. Approach the front doors and press E or tap the action button. Start at `/?interior` for the full village approach.
 
 Gate F brings together the approved square, woodland approach and Moonpine Castle. Miles visually approved Gate F, the last of the six planned gates. See [verification limits](docs/PROGRESS.md#gate-f--visual-approval). The castle combines the approved Blender model with procedural detailing, lighting and Material Maker textures in Three.js.
