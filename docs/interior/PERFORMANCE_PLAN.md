@@ -68,3 +68,20 @@ The comparison uses `09/after` and `08b/walk` under `evidence/interior/`. The 67
 The estimated combined room storage increased by 1.72 MiB. The second navigation transferred 9,300 bytes for 31 maps after 6,166,837 bytes on first navigation. The dome, garden and sealed return were identical. The entrance sees changed interior details. After warm-up, ten traversals retained 263 geometries, 70 textures, 60 programs, zero pending updates and 136,967,602 bytes of backing storage. Post-collection JavaScript heap stayed between 20,568,612 and 20,586,672 bytes. Captures overlapped on a software renderer. Do not infer device timing or memory usage from these figures.
 
 Reproduce the additional counts with `node tools/interior/residence-cost.mjs`. Run `python3 tools/interior/compare09.py --residence` on the stored profiles. For fresh checks, use the Stage 09 commands in a fresh output directory with the current build, saving profile data in a walk subdirectory. Use `POSE_SCALE=.85` for the 14 residence poses. Keep the original evidence folders intact. The pattern map is counted by default. When testing the earlier 30-map build with the new repeat-visit tool, set `BASE09=1`.
+
+## 09b · Full-resolution normal maps and startup
+
+On interior URLs the castle import and worker preparation begin alongside the square assets. Scene insertion still waits for the original assembly and lighting setup. Ordinary village loads keep their previous schedule. All 15 source normals retain 512 × 512 samples. In a browser with 2D canvas support, the two tangent components use RG8. Three.js reconstructs the positive third component in the fragment shader. Without a usable canvas the loader retains the original PNG textures. Downloads are unchanged.
+
+Estimated room texture storage including mipmaps fell from 44 to 34 MiB. The packed arrays also occupy 7.5 MiB of CPU storage. These allocations are separate from driver allocations and the browser's decoded image cache. Avoid reporting the GPU estimate as total process savings. Geometry buffers stayed at 27,255,804 bytes. Nine matched cameras submitted 8,106,715 triangles and 883 draws in each build.
+
+The diagnostic tooling lives in `tools/interior/`. Use two independent Vite previews of a5599ce and the 09b build, then run `BASE_URL=http://localhost:4323 MOONPINE_URL=http://localhost:4320 bash tools/interior/cold09b.sh /tmp/moonpine-cold` into a fresh folder without other render workloads. The series alternates order between pairs. The readback includes GPU completion on the software renderer, browser startup after navigation, shader compilation and application work. It does not measure physical-device frame rate. The base0 through base4 and new1 through new4 directories are exploratory runs, some concurrent with other work. Only the cold directory is used for final timing.
+
+For recorded evidence run `python3 tools/interior/compare09.py --packed` and `python3 tools/interior/verify09b.py`. The latter compares every furnished view and measures local contrast at representative seam locations. `node tools/interior/report09b.mjs` builds the illustrated review from the recorded PNGs. The room captures precede the addition of a missing-document guard for Node. The browser path is unchanged.
+
+|Cold navigation, milliseconds|a5599ce samples|09b samples|Median change|
+|---|---|---|---|
+|First interior texture request|1419.8, 1386.1, 1157.9|1152.4, 1107, 1226.4|1386.1 → 1152.4|
+|Ready with synchronized readback|10128, 10053.9, 9213.8|9969.8, 9377.5, 9636|10053.9 → 9636|
+
+The 418 ms lower median is preliminary. Three samples per build and overlapping ranges do not establish a consistent speedup. In the independent repeated-walk test, measured backing store was flat at 144,833,313 bytes. Touch emulation recorded seven clock updates with a mean of 12.84 ms and peak 23.4 ms to CPU submission. See `09b/touch/walk.json`. Fixed mode reports no frame rate.

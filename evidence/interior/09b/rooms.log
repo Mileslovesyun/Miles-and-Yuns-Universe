@@ -1,0 +1,26 @@
+bedroom mean absolute RGB delta 0.000334 peak 21 pixels over 10 7
+salon mean absolute RGB delta 5.6e-05 peak 1 pixels over 10 0
+dinner mean absolute RGB delta 8.1e-05 peak 1 pixels over 10 0
+kitchen mean absolute RGB delta 8.9e-05 peak 1 pixels over 10 0
+study mean absolute RGB delta 0.000158 peak 1 pixels over 10 0
+library mean absolute RGB delta 0.000336 peak 12 pixels over 10 2
+gallery mean absolute RGB delta 0.000177 peak 1 pixels over 10 0
+letters mean absolute RGB delta 0.000659 peak 36 pixels over 10 19
+bath mean absolute RGB delta 0.000538 peak 34 pixels over 10 4
+christmas mean absolute RGB delta 0.004675 peak 35 pixels over 10 127
+tea mean absolute RGB delta 0.000128 peak 1 pixels over 10 0
+lounge mean absolute RGB delta 0.000163 peak 1 pixels over 10 0
+archive mean absolute RGB delta 0.000721 peak 14 pixels over 10 30
+instruments mean absolute RGB delta 0.000458 peak 1 pixels over 10 0
+08b letters (118, 265) local peak contrast 27.0
+rooms letters (118, 265) local peak contrast 1.5
+08b archive (446, 226) local peak contrast 12.0
+rooms archive (446, 226) local peak contrast 2.0
+08b christmas (578, 51) local peak contrast 34.5
+rooms christmas (578, 51) local peak contrast 1.0
+08b christmas (754, 266) local peak contrast 13.5
+rooms christmas (754, 266) local peak contrast 1.5
+before firstTexture ms [1419.8, 1386.1, 1157.9] median 1386.1
+before readyReadbackMs ms [10128, 10053.9, 9213.8] median 10053.9
+after firstTexture ms [1152.4, 1107, 1226.4] median 1152.4
+after readyReadbackMs ms [9969.8, 9377.5, 9636] median 9636

@@ -54,14 +54,44 @@ export function architecturalMaterials(){
   return loadFinishes(['polishedStone','parquet',...finishByBatch.values()])
 }
 
+// These tangent-space maps face positive Z. Three reconstructs Z for RG8
+// normals, preserving the full XY resolution and the original source PNGs.
+export function packedNormals(rgba: Uint8ClampedArray, width: number, height: number) {
+  if (rgba.length !== width * height * 4) throw Error('Invalid normal map dimensions')
+  const xy = new Uint8Array(width * height * 2)
+  for (let i=0, j=0; i<rgba.length; i+=4) {
+    xy[j++] = rgba[i]
+    xy[j++] = rgba[i+1]
+  }
+  const texture = new T.DataTexture(xy,width,height,T.RGFormat)
+  texture.magFilter = T.LinearFilter
+  texture.minFilter = T.LinearMipmapLinearFilter
+  texture.generateMipmaps = true
+  texture.flipY = true
+  texture.needsUpdate = true
+  return texture
+}
+
 // Furnishings request only their own finishes when instantiated.
 export async function loadFinishes(names:readonly Finish[]){
   const loader = new T.TextureLoader()
+  const canvas = typeof document === 'undefined' ? undefined : document.createElement('canvas')
+  const context = canvas?.getContext('2d',{willReadFrequently:true})
   const materials = new Map<Finish,T.MeshStandardMaterial>()
   await Promise.all([...new Set(names)].map(async name=>{
     const [map,normalMap]=await Promise.all(['albedo','normal'].map(channel =>
       loader.loadAsync('/assets/interior/'+name+'-'+channel+'.png')))
-    materials.set(name,interiorFinish(name,{map,normalMap}))
+    let normal: T.Texture = normalMap
+    if (canvas && context) {
+      const image = normalMap.image as HTMLImageElement
+      if (canvas.width !== image.width) canvas.width = image.width
+      if (canvas.height !== image.height) canvas.height = image.height
+      context.drawImage(image,0,0)
+      const pixels = context.getImageData(0,0,image.width,image.height)
+      normal = packedNormals(pixels.data,image.width,image.height)
+    }
+    materials.set(name,interiorFinish(name,{map,normalMap:normal}))
+    if (normal !== normalMap) normal.dispose()
     map.dispose()
     normalMap.dispose()
   }))

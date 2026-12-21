@@ -133,7 +133,7 @@ try {
               texBytes +=
                 t.image.width *
                 t.image.height *
-                4 *
+                (t.isDataTexture ? t.image.data.byteLength / (t.image.width * t.image.height) : 4) *
                 (t.generateMipmaps ? 4 / 3 : 1)
             }
           })

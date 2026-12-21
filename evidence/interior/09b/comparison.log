@@ -1,0 +1,20 @@
+entrance different pixels 3 peak 1 draws 114 114 triangles 1172680 1172680
+hall different pixels 13 peak 1 draws 75 75 triangles 757244 757244
+salon different pixels 2 peak 1 draws 230 230 triangles 1172319 1172319
+bedroom different pixels 90 peak 29 draws 94 94 triangles 841513 841513
+study different pixels 17 peak 1 draws 57 57 triangles 652403 652403
+library different pixels 45 peak 30 draws 64 64 triangles 687860 687860
+dome different pixels 0 peak 0 draws 88 88 triangles 1057442 1057442
+garden different pixels 0 peak 0 draws 91 91 triangles 1025816 1025816
+return different pixels 0 peak 0 draws 70 70 triangles 739438 739438
+calls 883 883 0.0 %
+triangles 8106715 8106715 0.0 %
+buffers 27255804 27255804 0.0 %
+texBytes 46137344.00000001 35651584 -22.73 %
+programs 60
+geometries 263
+textures 70
+pending 0
+usedSize min 20595772 max 20636404 end 20634268
+backingStorageSize min 144833313 max 144833313 end 144833313
+Concurrent captures. No timing comparison.

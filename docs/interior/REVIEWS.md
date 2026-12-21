@@ -151,3 +151,15 @@ Four independent read-only reviews cover the incremental furniture work. All evi
 - Performance PASS for incremental resource use. The additional 4 MiB of estimated texture storage exceeds the 2.28 MiB buffer saving. No growing renderer counts across ten measured circuits. See `comparison.log`, `geometry.log` and `walk/cycles.json`. Physical timing, GPU usage and thermals are NOT VERIFIED and remain a Stage 09 requirement.
 
 The lead repeated the closed-view comparison against the 20 original controls, including the glazed rooms. Zero different pixels. The mobile exercise in `touch.log` used Chromium emulation. Stage 09 remains open.
+
+## 09b · Loading, normal maps and wall seams
+
+The comparison starts at Git checkpoint a5599ce. Evidence is in `evidence/interior/09b/`. The existing gate remains open for physical-device testing.
+
+- Technical PASS for parallel preparation, Three.js 0.187.0 RG8 support and texture accounting. The reviewer inspected all 15 opaque normal maps. The largest reconstructed normal Z error before filtering was 0.00522. The initial Node test could not create a canvas. The lead retained the original normal texture in environments without a document or 2D context. See `tests.log`.
+- Architectural PASS. The open derivative has 20 mm more clearance on the buried west edge of the north hall, leaving 276 mm to its exterior. The lining, stairs, collisions, openings and furnishings retain their original coordinates. Both the reviewer and lead measured 5,072 successful probes.
+- Visual PASS across 14 matched 935 × 612 views. The Memory Room and archive no longer show the dotted lines. The diagonal above the Christmas tree and the line on the rear wall are resolved. Minor residual finding for the lead to monitor on hardware, two isolated faint pixels at (753,229) and (754,232) in `rooms/christmas.png`. The comparison found no visible lighting, material or furnishing regression. Memory frames remain blank. See `rooms.log` and `Moonpine-09b.png`.
+
+The technical reviewer independently passed the corrected Node fallback and depth reset on reinspection. The lead verified all 20 closed-view controls against the approved originals with zero pixel changes. The dome, garden and sealed return in the traversal profile also matched 08b exactly.
+
+Performance PASS for software resource use and timing methodology. The reviewer confirmed the 7.5 MiB CPU backing store increase, 10 MiB reduction in estimated GPU texture allocation, flat post-warm-up counts and unchanged submission totals. The lead subsequently verified simultaneous forward motion and camera rotation, porch entry, hall arrival and seven manual clock changes using Chromium touch emulation. Physical desktop Chromium and Firefox, Android Chrome and iOS Safari are NOT VERIFIED. This blocks advancement.

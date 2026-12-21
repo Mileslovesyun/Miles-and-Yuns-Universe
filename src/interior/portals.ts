@@ -21,6 +21,12 @@ for (const plane of west.planes.slice(2)) {
   plane[1] = slope
   plane[3] += 15.15 * slope
 }
+const roofs = roofVolumes().map(body => relief(body.volume, body.pitchClearance))
+// Recess the buried west edge of the north hall where the slate of the
+// residence meets its lining. Keep the walkable shell at the measured plane.
+const northHall = roofs[0]
+northHall.planes.find(([x,y]) => x === -1 && y === 0)![3] += .020
+northHall.bounds.min.x -= .020
 const voids: Cutter[] = [
   prism(1, -3.65, 15.96, 10.26, 0.001, 10.55),
   prism(-5.3, 0.3, 8.16, 10.76, 0.001, 9.8),
@@ -38,7 +44,7 @@ const voids: Cutter[] = [
   // Clear only the inward dormer backs above the final west turning arc.
   relief(west),
   prism(10.3, 4.4, 5.22, 5.22, 0.001, 15.17, 0, 24),
-  ...roofVolumes().map((body) => relief(body.volume,body.pitchClearance)),
+  ...roofs,
 ]
 export class Portal {
   t = 0

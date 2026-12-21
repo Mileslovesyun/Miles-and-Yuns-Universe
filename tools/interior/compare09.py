@@ -7,15 +7,19 @@ from PIL import Image
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--residence', action='store_true', help='compare the refined furnishings with the Stage 09 build')
-residence = parser.parse_args().residence
+parser.add_argument('--packed', action='store_true', help='compare 08b with Stage 09b')
+args = parser.parse_args()
+residence = args.residence
 base = Path('evidence/interior/09')
 pair = (base / 'after', base.parent / '08b/walk') if residence else (base / 'before', base / 'after')
+if args.packed:
+    pair = (base.parent / '08b/walk', base.parent / '09b/walk')
 before, after = [json.loads((d / 'profile.json').read_text()) for d in pair]
 for field in ['renderer', 'viewport', 'pixels']:
     assert before['startup'][field] == after['startup'][field], field
 assert len(before['frames']) == len(after['frames']) == 9
-assert before['startup']['textureCount'] == 30
-assert after['startup']['textureCount'] == (31 if residence else 30)
+assert before['startup']['textureCount'] == (31 if args.packed else 30)
+assert after['startup']['textureCount'] == (31 if residence or args.packed else 30)
 for a,b in zip(before['frames'], after['frames'], strict=True):
     name = a['name']
     assert name == b['name']
@@ -44,7 +48,7 @@ for k in ['programs','geometries','textures','pending']:
 for k in ['usedSize','backingStorageSize']:
     values=[r['heap'][k] for r in cycles]
     print(k,'min',min(values),'max',max(values),'end',values[-1])
-if residence:
+if residence or args.packed:
     print('Concurrent captures. No timing comparison.')
     raise SystemExit(0)
 for label, values in [('hall', [r['shots'][0]['ms'] for r in cycles]),('return',[r['shots'][1]['ms'] for r in cycles]),('route', [r['routeMs'] for r in cycles])]:

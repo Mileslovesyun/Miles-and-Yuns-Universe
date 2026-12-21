@@ -12,3 +12,7 @@ The last passed checkpoint is `interior-stage-08-pass` (5f12d18). The local `/wo
 ## 08b · Furnishing overlay
 
 Preserve the Stage 08 bundle and the Stage 09 working archive above. For the furnished build, restore those two layers first in a fresh directory. Verify `/workspace/recovery/Moonpine-stage-08b-over-09.tar.gz` against its sibling SHA-256 file. Inspect its paths and extract this final overlay there. Some integration files intentionally replace the Stage 09 copies. No deletions are needed. Install locked dependencies and run the production build and tests. Omit the final overlay to recover exactly the earlier Stage 09 working version. The stage tag remains at 08 until the Stage 09 hardware review passes.
+
+## 09b · Working overlay
+
+Base commit `a5599ce182cc64d0ecb53b7271404afd7f317cb4` contains the previous Stage 09 work and Stage 08b furnishings. It is the verified GitHub checkpoint. Use a new checkout of that commit, without either of the earlier overlays. Verify the sibling SHA-256 file for `/workspace/recovery/Moonpine-stage-09b-work.tar.gz`, inspect its relative paths and extract in the new checkout. No tracked files need removal. Install locked dependencies, run `npm run build` and `npm test`. The overlay is a local working snapshot pending hardware review.

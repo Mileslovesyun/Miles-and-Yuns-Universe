@@ -1,3 +1,4 @@
+import { liningDepth } from '../interior/occlusion'
 import { daylight, lightRooms, sheltered } from './daylight'
 import { addApproach } from '../world/approach'
 import { snowman } from '../world/snowman'
@@ -14,6 +15,14 @@ import { masses } from '../world/layout'
 export async function createScene() {
   const scene = new T.Scene()
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  let light = daylight(18)
+  const winter = { value: light.weights }
+  // Overlap the interior worker and texture requests with the village load.
+  // Attach the residence only at the original scene insertion point.
+  const requestCastle = () => import('../world/castle').then(({ castle }) => castle(loader, winter))
+  const earlyCastle = new URLSearchParams(location.search).has('interior') ? requestCastle() : undefined
+  // loadCastle awaits the original promise and reports errors through init.
+  earlyCastle?.catch(() => {})
   const [gltf, square, { finish, maps }] = await Promise.all([
     loader.loadAsync('/assets/kit.glb'),
     loader.loadAsync('/assets/village/central.glb'),
@@ -101,8 +110,6 @@ export async function createScene() {
   addApproach(scene, maps)
   const haze = new T.FogExp2(0x63729e, 0.007)
   scene.fog = haze
-  let light = daylight(18)
-  const winter = { value: light.weights }
   const hour = { value: 18 }
   const hemisphere = new T.HemisphereLight(0xb9caff, 0xcda6ca, 1.42)
   scene.add(hemisphere)
@@ -220,20 +227,23 @@ export async function createScene() {
     }),
   )
   scene.add(snow)
+  let adjustDepth: ReturnType<typeof liningDepth> | undefined
   let rooms: T.Object3D | undefined
   let architecture: T.Object3D | undefined,
     firs: T.Object3D | undefined,
     reflection: T.Object3D | undefined,
     glow: T.Object3D | undefined
   async function loadCastle() {
-    const { castle } = await import('../world/castle')
-    const residence = await castle(loader, winter)
+    const residence = await (earlyCastle ?? requestCastle())
     architecture = residence.getObjectByName('Castle architecture')
     firs = residence.getObjectByName('Alpine firs')
     reflection = residence.getObjectByName('Pond reflection')
     glow = residence.getObjectByName('Lantern glow')
     rooms = residence.getObjectByName('Interior • spatial study')
-    if (rooms) lightRooms(rooms, winter)
+    if (rooms) {
+      lightRooms(rooms, winter)
+      if (architecture) adjustDepth = liningDepth(residence, architecture)
+    }
     scene.add(residence)
     shadowZone = -1
   }
@@ -260,6 +270,7 @@ export async function createScene() {
       showSnow: boolean,
     ) {
       const eye = camera.position
+      adjustDepth?.(!!rooms?.visible && !map, eye.x - 35, eye.y - 25, eye.z + 245)
       if (architecture) architecture.visible = eye.z < -60
       if (firs) firs.visible = eye.z < -65
       if (reflection)

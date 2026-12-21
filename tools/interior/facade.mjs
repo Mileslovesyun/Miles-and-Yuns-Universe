@@ -84,7 +84,7 @@ try {
     if(process.env.RESIDENCE){
       const tour=JSON.parse(readFileSync("tools/interior/residence.json","utf8"))
       for(const [key,[,x,y,z,u,w,q]] of Object.entries(tour)){
-        if(process.env.POSE_KEY && key!==process.env.POSE_KEY)continue
+        if(process.env.POSE_KEY && !process.env.POSE_KEY.split(',').includes(key))continue
         if(process.env.ACTIONS && !['salon','study'].includes(key))continue
         await shoot(key,[35+x,25+y,z-245,35+u,25+w,q-245,72])
       }

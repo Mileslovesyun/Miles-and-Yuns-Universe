@@ -1,0 +1,321 @@
+[
+  {
+    "cycle": 0,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 35.79999999701977,
+    "routeMs": 4906,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 3213.9000000059605
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 2674.5
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20546572,
+      "totalSize": 21807104,
+      "embedderHeapUsedSize": 1798312,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 1,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 31.200000002980232,
+    "routeMs": 3143.7999999970198,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 3804.1000000089407
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 1721.5999999940395
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20595772,
+      "totalSize": 21807104,
+      "embedderHeapUsedSize": 1807448,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 2,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 35.5,
+    "routeMs": 3061.7000000029802,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 3647.2999999970198
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 2125
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20623060,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1795640,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 3,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 36.70000000298023,
+    "routeMs": 1988.5,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 3169.7000000029802
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 3486.5999999940395
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20631788,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1806208,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 4,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 24,
+    "routeMs": 1968.2999999970198,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 2012.9000000059605
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 3431.2000000029802
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20621868,
+      "totalSize": 21807104,
+      "embedderHeapUsedSize": 1804304,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 5,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 2.199999988079071,
+    "routeMs": 3172.2999999970198,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 3312.7999999970198
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 2216.9000000059605
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20635792,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1804080,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 6,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 6.299999997019768,
+    "routeMs": 3775.800000026822,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 4562.699999988079
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 1852.7999999970198
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20636404,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1805272,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 7,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 20.200000002980232,
+    "routeMs": 2940.0999999940395,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 3361.7999999970198
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 1524.2999999970198
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20629972,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1803424,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 8,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 31.799999997019768,
+    "routeMs": 2611.800000011921,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 4263.899999991059
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 1260.7000000029802
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20629292,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1801712,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 9,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 8.299999997019768,
+    "routeMs": 3990,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 4614.9000000059605
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 1423
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20630456,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1800192,
+      "backingStorageSize": 144833313
+    }
+  },
+  {
+    "cycle": 10,
+    "nodes": 42,
+    "ticks": 288,
+    "worstTickMs": 4.300000011920929,
+    "routeMs": 1864,
+    "shots": [
+      {
+        "calls": 104,
+        "triangles": 1119633,
+        "ms": 2724.5
+      },
+      {
+        "calls": 70,
+        "triangles": 739438,
+        "ms": 1507.2999999970198
+      }
+    ],
+    "pending": 0,
+    "geometries": 263,
+    "textures": 70,
+    "programs": 60,
+    "heap": {
+      "usedSize": 20634268,
+      "totalSize": 21544960,
+      "embedderHeapUsedSize": 1799952,
+      "backingStorageSize": 144833313
+    }
+  }
+]
