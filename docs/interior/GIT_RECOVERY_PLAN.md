@@ -16,3 +16,7 @@ Preserve the Stage 08 bundle and the Stage 09 working archive above. For the fur
 ## 09b · Working overlay
 
 Base commit `a5599ce182cc64d0ecb53b7271404afd7f317cb4` contains the previous Stage 09 work and Stage 08b furnishings. It is the verified GitHub checkpoint. Use a new checkout of that commit, without either of the earlier overlays. Verify the sibling SHA-256 file for `/workspace/recovery/Moonpine-stage-09b-work.tar.gz`, inspect its relative paths and extract in the new checkout. No tracked files need removal. Install locked dependencies, run `npm run build` and `npm test`. The overlay is a local working snapshot pending hardware review.
+
+## Stage 10 · Presentation review
+
+Start with a fresh clone containing a5599ce. Verify and fetch HEAD from the incremental local bundle `/workspace/recovery/Moonpine-09b-owner.bundle`, then check out 4065ff7 in that fresh clone. This retains the owner's Stage 09b approval separately from hardware verification. Verify the sibling SHA-256 file and inspect the relative paths of `/workspace/recovery/Moonpine-stage-10-work.tar.gz` before applying that overlay. No deletions are needed. Install locked dependencies, build and run the tests. Stage 10 is awaiting owner review.

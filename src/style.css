@@ -36,7 +36,7 @@ header {
 }
 footer {
   bottom: 0;
-  background: linear-gradient(transparent, #0e1933db);
+  background: linear-gradient(transparent, #0e193399 46%, #0e1933ef);
   padding-top: 100px;
   padding-bottom: 4%;
   align-items: flex-end;
@@ -456,3 +456,49 @@ dialog button {
 #door {position:fixed; left:50%; transform:translateX(-50%); bottom:26%; z-index:5; color:#ffedcd; background:#152037ef; padding:.9rem 1.25rem; border:1px solid #c3a26a; border-radius:2rem}
 dialog #hour { width: 55%; }
 #memory-art {border:4px double #cda65d; text-align:center; font:72px/1.8 Georgia; color:#edd199;background:#263956}
+
+/* Keep the action clear of the two rows of walking controls in landscape. */
+#door {
+  bottom: max(130px, 18dvh);
+  width: max-content;
+  max-width: 94vw;
+}
+.walking footer {
+  background: linear-gradient(transparent, #091629e0);
+}
+.walking footer > div:first-child { min-width: 0; }
+.walking h1 { text-wrap: balance; text-shadow: 0 1px 5px #08142c; }
+@media (max-height: 500px) {
+  header, .castle header { padding-block: 8px; }
+  .walking footer { padding-block: 10px; }
+  .walking #hint, .brand small { display: none; }
+  .walking h1 { font-size: 20px; }
+  dialog { padding: 16px; max-height: 92dvh; overflow-y: auto; }
+}
+@media (max-width: 390px) {
+  .walking #hint { display: none; }
+  .walking h1 { font-size: 18px; line-height: 1.2; }
+  #routes { gap: 7px; }
+  #routes > button { min-height: 44px; }
+  .brand { font-size: 15px; }
+}
+@media (pointer: coarse) {
+  #options, #switcher button { width: 44px; height: 44px; }
+  nav button, #location, dialog button { min-height: 44px; }
+}
+
+footer > div:first-child { text-shadow: 0 1px 4px #08142c; }
+@media (max-height: 500px) {
+  body:not(.walking) footer { padding: 45px 3% 10px; gap: 8px; }
+  body:not(.walking) h1 { margin: 4px 0; font-size: 25px; }
+  body:not(.walking) #hint { display: none; }
+  body:not(.walking) #tag { letter-spacing: 1px; }
+}
+@media (max-height: 500px) and (min-width: 520px) {
+  #door { left: auto; right: 3%; transform: none; bottom: 120px; }
+}
+@media (max-width: 345px) {
+  body:not(.walking) #hint { display: none; }
+  body:not(.walking) footer { gap: 4px; padding-bottom: 9px; }
+  body:not(.walking) h1 { margin: 5px 0; font-size: 26px; }
+}

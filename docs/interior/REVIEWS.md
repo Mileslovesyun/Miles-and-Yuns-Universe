@@ -163,3 +163,12 @@ The comparison starts at Git checkpoint a5599ce. Evidence is in `evidence/interi
 The technical reviewer independently passed the corrected Node fallback and depth reset on reinspection. The lead verified all 20 closed-view controls against the approved originals with zero pixel changes. The dome, garden and sealed return in the traversal profile also matched 08b exactly.
 
 Performance PASS for software resource use and timing methodology. The reviewer confirmed the 7.5 MiB CPU backing store increase, 10 MiB reduction in estimated GPU texture allocation, flat post-warm-up counts and unchanged submission totals. The lead subsequently verified simultaneous forward motion and camera rotation, porch entry, hall arrival and seven manual clock changes using Chromium touch emulation. Physical desktop Chromium and Firefox, Android Chrome and iOS Safari are NOT VERIFIED. This blocks advancement.
+
+## 10 · Presentation
+
+- Architecture PASS. Independent traversal covered 42 stops and 82 crossings. Every stop received a name. The terrace caption clears on return to the outdoor walking route. Geometry and collision are unchanged.
+- Technical PASS for room captions, time selection and route reset. The reviewer checked control widths from 320 through 1051 CSS pixels. No overflow found.
+- Performance PASS for incremental UI scope. The changes add no new geometry, textures, lights or render passes. The heading is updated only when its text changes. Physical device tests remain NOT VERIFIED.
+- Visual PASS for the four preset views and initial landscape and narrow phone captures. Evening preserves the clearest architectural detail. The lead reduced the narrow footer after a minor pond overlap, moved the landscape interaction button and revised framing for the 1280-pixel overview. Portrait views retain more sky and foreground to show the full castle.
+
+Visual reinspection PASS. The final desktop dome clears the controls, the 320 px footer clears the pond, and the landscape door action sits above the pad with the entrance visible. The final build, 127 tests and four GLB validations passed. The lead exercised keyboard view switching, 18:01 custom time, dialog dismissal, exit to the square, all four presets, plan return, simultaneous touch movement and look, orientation changes and threshold crossing. See `evidence/interior/10/{desktop,mobile,presentation,tests,build}.log`. The sheet loaded at 320, 390 and 870 CSS pixels. Owner review pending.

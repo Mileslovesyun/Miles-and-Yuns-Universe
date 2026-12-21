@@ -1,0 +1,16 @@
+Concurrent forward pad and second-finger look [ 30, 26.65, -232.4, -1.5707963267948966 ] [ 36.09738048622127, 26.65, -233.0027043430683, -1.1307963267948966 ]
+Facing entrance after dragging [ 30, 26.65, -232.4, -0.0027963267948964976 ]
+Porch [
+  30.02010349697014,
+  26.65,
+  -237.8912395307114,
+  -0.0027963267948964976
+]
+Hall [
+  30.033216915904077,
+  26.65,
+  -242.58074319599712,
+  -0.0027963267948964976
+]
+Room caption follows actual threshold crossing
+Phone emulation passed

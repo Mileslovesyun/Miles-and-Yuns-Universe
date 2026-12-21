@@ -7,6 +7,7 @@ import { move, groundLevel } from './walk'
 export class Visitor {
   readonly standing = new Vector3()
   private active = false
+  get onResidenceRoute() { return this.active }
   reset() {
     this.active = false
   }

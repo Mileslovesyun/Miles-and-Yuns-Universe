@@ -1,3 +1,4 @@
+import { names, winterLabel } from './navigation/presentation'
 import { ShadowRefresh } from './core/refresh'
 import { circuits } from './core/daylight'
 import { journeyView, routeLength, placeName } from './navigation/journey'
@@ -144,6 +145,7 @@ async function init() {
       .map(n => String(n).padStart(2, '0')).join(':')
     el('#clock').textContent = label
     hour.setAttribute('aria-valuetext', label)
+    if (!walking && !plan) el('#tag').textContent = winterLabel(minutes)
     setHour(time)
     dirty = true
   }
@@ -222,14 +224,13 @@ async function init() {
         : 'North up　·　42 m square　·　8 m arrival street'
       : walking
         ? 'WASD to walk　·　Drag to look　·　Shift to hurry　·　Esc to exit'
-        : 'Drag to look around　·　Use ← → to change view'
+        : touch ? 'Drag to look · Tap the arrows for more views'
+                : 'Drag to look around　·　Use ← → to change view'
     el('#tag').textContent = plan
       ? 'MOONPINE  /  SITE PLAN'
       : walking
         ? 'MOONPINE  /  WALKTHROUGH'
-        : atCastle
-          ? 'MOONPINE  /  WINTER EVENING'
-          : 'MOONPINE  /  WINTER EVENING'
+        : winterLabel(hour.valueAsNumber)
     el('#switcher').hidden = plan || walking
     el('#routes').hidden = plan || walking
     el('#garden').hidden = !atCastle || plan || walking
@@ -257,10 +258,10 @@ async function init() {
     camera.aspect = innerWidth / innerHeight
     if (atCastle && !walking) {
       const wide = castleViews[index].fov
-      // Keep the glass crown below the controls on compact landscape screens.
+      // Reserve header space above the glass crown on the castle overview.
       const headroom =
-        index === 0 && innerWidth < 1280
-          ? 0.45 / Math.max(0.3, 0.5 - 84 / innerHeight)
+        index === 0
+          ? (innerWidth < 1280 ? 0.45 : 0.49) / Math.max(0.3, 0.5 - 84 / innerHeight)
           : 1
       camera.fov = T.MathUtils.radToDeg(
         2 *
@@ -475,6 +476,7 @@ async function init() {
   const sample=params.has('profile')
     ? (await import('./core/profile')).recordWalk(renderer,dialog,!!fixed)
     : undefined
+  const heading = el('h1')
   let last = performance.now()
   function frame(now: number) {
     const dt = Math.min(software ? 0.3 : 0.1, (now - last) / 1000)
@@ -506,6 +508,11 @@ async function init() {
       dirty = true
     }
     if (house) {
+      if (walking && !guided) {
+        const name = visitor.onResidenceRoute && names[house.room]
+        const title = name || (garden ? 'Garden walk' : 'Explore on foot')
+        if (heading.textContent !== title) heading.textContent = title
+      }
       const d =
         walking && !guided && house.near(visitor.contact(camera.position))
       const option=!d && walking && !guided && !memory.open && house?.action(visitor.contact(camera.position))

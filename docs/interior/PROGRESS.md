@@ -11,8 +11,8 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |06|PASSED|Materials and shading at interior-stage-06-pass.|
 |07|PASSED|Lighting at interior-stage-07-pass.|
 |08|PASSED|Residence at interior-stage-08-pass.|
-|09|IN PROGRESS|Software checks passed. Physical desktop and phone performance remain unverified.|
-|10|NOT STARTED|Presentation|
+|09|09B OWNER APPROVED|Physical desktop and phone performance remain unverified for delivery.|
+|10|IN REVIEW|Presentation and mobile controls|
 |11|NOT STARTED|Integration and delivery|
 
 ## 02 · Blockout and spatial architecture — PASSED
@@ -168,3 +168,15 @@ Kept the Stage 08b furnishings, collision layout and closed exterior. Relieved o
 The build passed with the existing large-chunk advisory. All 125 tests, four GLB validations, 5,072 clearance probes and 20 closed-view comparisons passed. The dome, conservatory and sealed return also matched Stage 08b exactly. Ten measured walks visited 42 stops each with fixed counts of 263 geometries, 70 textures and 60 programs. No queued buffer updates remained. Stage 09 requires real desktop and phone testing before Stage 10.
 
 The lead verified Chromium touch emulation and three cold navigations per build. Median synchronized startup was 9.64 seconds compared with 10.05 seconds before. Ranges overlap on the software renderer. See [timing samples and scope](PERFORMANCE_PLAN.md#09b--full-resolution-normal-maps-and-startup).
+
+## 10 · Presentation — IN REVIEW
+
+The owner approved the 09b work and explicitly requested Stage 10. This supersedes the earlier hold on presentation. Physical-device verification remains outstanding before final delivery. The approved software checkpoint is 4065ff7. No hardware pass tag was created.
+
+[Phone sheet](../../evidence/interior/10/Moonpine-10.jpg) · [Full captures](../../evidence/interior/10/Moonpine-10.html)
+
+The room name follows the existing walk route across 42 stops. The view caption follows all four winter presets and the manual clock, including after a site plan visit. The walking and guided journey captions remain independent. Touch controls have larger targets, touch-specific hints, a shorter footer on small screens and separate space for the door action. The castle overview reserves space above the glass crown on wide screens. Walking cameras, gallery positions, the Central Square camera, approved assets, lighting curves and all scene materials remain unchanged.
+
+The evening preset retains the most facade detail. Noon gives strong snow highlights and night emphasizes the warm windows. The review retained the approved exposure and added no postprocessing. The same overview appears at balanced quality for evening and light quality for the other three touch captures. This is a composition and usability comparison. Do not use it to isolate lighting differences.
+
+Run the production preview at localhost:4320 after building. Use a fresh MOONPINE_EVIDENCE directory for tools/interior/presentation.mjs, desktop10.mjs and mobile03.mjs. For mobile03 also set MOONPINE_URL=http://localhost:4320 and PRESENTATION=1. The sheet generator tools/interior/sheet10.mjs uses the recorded evidence in this stage.

@@ -77,6 +77,15 @@ try {
   console.log('Porch', await pose())
   await toggle('Close')
   await p.screenshot({ path: output + '/phone-entrance.png' })
+  if (process.env.PRESENTATION) {
+    await p.setViewportSize({width:667,height:375})
+    await p.screenshot({path:output+'/landscape-entrance.png'})
+    const action=await p.locator('#door').boundingBox()
+    const padBox=await p.locator('#steps').boundingBox()
+    assert(action.y+action.height < padBox.y)
+    assert(action.x > 667 / 2)
+    await p.setViewportSize({width:390,height:844})
+  }
   await send('touchStart', pad)
   await p.waitForFunction(() => window.testCamera.position.z < -240.58)
   await send('touchEnd')
@@ -84,6 +93,10 @@ try {
   console.log('Hall', end)
   assert(end[2] < -240.58)
   assert.equal(await p.locator('canvas').getAttribute('data-room'), '01')
+  if (process.env.PRESENTATION) {
+    assert.equal(await p.locator('h1').innerText(),'Entrance Hall')
+    console.log('Room caption follows actual threshold crossing')
+  }
   await p.screenshot({ path: output + '/phone-hall.png' })
   if (process.env.PROFILE) {
     await p.locator('#options').tap()
