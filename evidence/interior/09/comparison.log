@@ -1,0 +1,22 @@
+entrance different pixels 0 peak 0 draws 111 114 triangles 1219522 1196048
+hall different pixels 9 peak 1 draws 74 76 triangles 824075 788726
+salon different pixels 1 peak 1 draws 231 227 triangles 1317020 1180023
+bedroom different pixels 7 peak 20 draws 90 94 triangles 904330 863489
+study different pixels 130 peak 51 draws 59 55 triangles 815988 650117
+library different pixels 4 peak 1 draws 64 63 triangles 810989 693342
+dome different pixels 0 peak 0 draws 87 87 triangles 1234156 1065564
+garden different pixels 0 peak 0 draws 90 89 triangles 1199306 1029718
+return different pixels 0 peak 0 draws 70 70 triangles 739438 739438
+calls 876 875 -0.11 %
+triangles 9064824 8206465 -9.47 %
+buffers 37548432 29643422 -21.05 %
+texBytes 41943040 41943040 0.0 %
+programs 58
+geometries 264
+textures 69
+pending 0
+usedSize min 20482956 max 20506116 end 20501952
+backingStorageSize min 139353686 max 139353686 end 139353686
+hall ms mean, p95, p99 1280.8 1453.6 1453.6
+return ms mean, p95, p99 902.6 985.2 985.2
+route ms mean, p95, p99 1322.5 1498.4 1498.4

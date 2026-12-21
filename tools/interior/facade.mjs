@@ -1,3 +1,4 @@
+import {instrument} from './audit-bindings.mjs'
 // Production bundle instrumentation is local to the test browser. Fixed
 // diagnostic cameras are separate from inspect.mjs's continuous player walk.
 import { chromium } from 'playwright'
@@ -47,35 +48,14 @@ try {
     console.error(m.text())
   }})
   p.on('pageerror', (e) => errors.push(e.message))
-  await p.route('**/assets/index-*.js', async (route) => {
-    const response = await route.fetch()
-    const source = await response.text()
-    const names = source.match(
-      /(\w+)=new \w+\(\{canvas:\w+,antialias:!0\}\).*?\{scene:(\w+),update:(\w+),loadCastle:/s,
-    )
-    const house = source.match(/\.dataset.room=(\w+)\.room/)
-    if (!names || !house) throw Error('Unable to identify scene bindings')
-    const body = source.replace(
-      /(\w+)\.rotation.order=`YXZ`/,
-      'window.audit={scene:' +
-        names[2] +
-        ',update:' +
-        names[3] +
-        ',renderer:' +
-        names[1] +
-        ',house:()=>' +
-        house[1] +
-        ',camera:$1},$&',
-    )
-    await route.fulfill({ response, body })
-  })
+  await instrument(p)
   await p.goto(
     (process.env.MOONPINE_URL || 'http://localhost:4317') + '/?interior&still'+(process.env.ACTIONS?'&castle&walk=garden':''),
   )
   await p.waitForSelector('canvas[data-ready=true]', { timeout: 180000 })
   if(process.env.QUICK_LOOK){
     assert(process.env.POSES_ONLY)
-    await p.evaluate(()=>window.audit.renderer.setPixelRatio(.55))
+    await p.evaluate(scale=>window.audit.renderer.setPixelRatio(scale),Number(process.env.POSE_SCALE||.55))
   }
   const shoot = async (key, v) => {
     const data = await p.evaluate(([v,quick]) => {
@@ -104,6 +84,7 @@ try {
     if(process.env.RESIDENCE){
       const tour=JSON.parse(readFileSync("tools/interior/residence.json","utf8"))
       for(const [key,[,x,y,z,u,w,q]] of Object.entries(tour)){
+        if(process.env.POSE_KEY && key!==process.env.POSE_KEY)continue
         if(process.env.ACTIONS && !['salon','study'].includes(key))continue
         await shoot(key,[35+x,25+y,z-245,35+u,25+w,q-245,72])
       }

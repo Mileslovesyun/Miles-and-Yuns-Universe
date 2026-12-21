@@ -1,0 +1,23 @@
+startup {"userAgent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","viewport":[440,288],"pixels":[286,187],"readyReadbackMs":23673.5,"firstTexture":2679.7000000029802,"textureCount":31,"tasks":[[877.1000000089407,221],[1190.800000011921,62],[1394,965],[2613.800000011921,68],[2878,74],[3007.300000011921,2674],[6971,
+entrance 114 1172680 8493
+hall 75 757244 2969
+salon 230 1172319 8572
+bedroom 94 841513 4302
+study 57 652403 1716
+library 64 687860 1797
+dome 88 1057442 3242
+garden 91 1025816 6147
+return 70 739438 3237
+(node:35988) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Cycle 0 42 263 70 60 5176 20535768 136967602
+Cycle 1 42 263 70 60 2038 20568612 136967602
+Cycle 2 42 263 70 60 1161 20573288 136967602
+Cycle 3 42 263 70 60 1297 20586672 136967602
+Cycle 4 42 263 70 60 1127 20577164 136967602
+Cycle 5 42 263 70 60 1346 20584328 136967602
+Cycle 6 42 263 70 60 2410 20584616 136967602
+Cycle 7 42 263 70 60 1447 20579196 136967602
+Cycle 8 42 263 70 60 2319 20578744 136967602
+Cycle 9 42 263 70 60 3093 20577416 136967602
+Cycle 10 42 263 70 60 3085 20582192 136967602

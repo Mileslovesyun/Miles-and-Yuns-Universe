@@ -1,0 +1,176 @@
+{
+  "startup": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      440,
+      288
+    ],
+    "pixels": [
+      286,
+      187
+    ],
+    "readyReadbackMs": 10352.09999999404,
+    "firstTexture": 1324,
+    "textureCount": 30,
+    "tasks": [
+      [
+        360.29999999701977,
+        107
+      ],
+      [
+        524.0999999940395,
+        106
+      ],
+      [
+        762.5,
+        451
+      ],
+      [
+        1420.699999988079,
+        1390
+      ],
+      [
+        5954.699999988079,
+        393
+      ],
+      [
+        6351.29999999702,
+        1994
+      ],
+      [
+        8345.29999999702,
+        1972
+      ]
+    ],
+    "marks": []
+  },
+  "frames": [
+    {
+      "name": "entrance",
+      "ms": 3020.2999999970198,
+      "calls": 136,
+      "triangles": 1179058,
+      "memory": {
+        "geometries": 132,
+        "textures": 44
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "hall",
+      "ms": 1045.8999999910593,
+      "calls": 94,
+      "triangles": 760347,
+      "memory": {
+        "geometries": 132,
+        "textures": 44
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "salon",
+      "ms": 3187.5,
+      "calls": 234,
+      "triangles": 1123288,
+      "memory": {
+        "geometries": 281,
+        "textures": 69
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "bedroom",
+      "ms": 1249.7000000029802,
+      "calls": 108,
+      "triangles": 827830,
+      "memory": {
+        "geometries": 289,
+        "textures": 69
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "study",
+      "ms": 518.2000000029802,
+      "calls": 61,
+      "triangles": 591836,
+      "memory": {
+        "geometries": 289,
+        "textures": 69
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "library",
+      "ms": 730.2999999970198,
+      "calls": 75,
+      "triangles": 649457,
+      "memory": {
+        "geometries": 289,
+        "textures": 69
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "dome",
+      "ms": 693.3000000119209,
+      "calls": 88,
+      "triangles": 994844,
+      "memory": {
+        "geometries": 291,
+        "textures": 69
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "garden",
+      "ms": 905.3999999910593,
+      "calls": 90,
+      "triangles": 952062,
+      "memory": {
+        "geometries": 291,
+        "textures": 69
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": true
+    },
+    {
+      "name": "return",
+      "ms": 845.2000000029802,
+      "calls": 70,
+      "triangles": 739438,
+      "memory": {
+        "geometries": 291,
+        "textures": 69
+      },
+      "objects": 84,
+      "buffers": 37730016,
+      "texBytes": 41943040,
+      "visible": false
+    }
+  ]
+}

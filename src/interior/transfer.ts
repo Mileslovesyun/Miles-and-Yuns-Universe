@@ -16,3 +16,8 @@ export function unpack(data: Buffers) {
 }
 export type Piece = { id: string; side: number; geometry: Buffers }
 export type Result = { rest: Buffers; pieces: Piece[] }
+
+export type FurnitureBatch = {
+  surface: import('./finishes').Finish | 'accents' | 'pattern' | 'wick'
+  geometry: Buffers
+}

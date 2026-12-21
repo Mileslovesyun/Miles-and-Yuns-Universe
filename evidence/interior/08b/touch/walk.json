@@ -1,0 +1,99 @@
+{
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "dpr": 1,
+  "firstRenderMs": 13961,
+  "note": "Visible consecutive animation frames only. Up to 72000 latest samples. Counts include all visible submissions. Startup ends at first render submission.",
+  "intervalsMs": {
+    "n": 0
+  },
+  "meanFps": null,
+  "clockInputToSubmissionMs": {
+    "n": 7,
+    "mean": 20.028571469443186,
+    "p95": 43.70000076293945,
+    "p99": 43.70000076293945,
+    "peak": 43.70000076293945
+  },
+  "calls": {
+    "n": 38,
+    "mean": 67.36842105263158,
+    "p95": 104,
+    "p99": 107,
+    "peak": 107
+  },
+  "triangles": {
+    "n": 38,
+    "mean": 736418.447368421,
+    "p95": 1119780,
+    "p99": 1139442,
+    "peak": 1139442
+  },
+  "memory": {
+    "geometries": 105,
+    "textures": 45
+  },
+  "programs": 54,
+  "changes": [
+    {
+      "ms": 11766.20000000298,
+      "state": "253 548 balanced snow 1080 outside settled fixed"
+    },
+    {
+      "ms": 31480,
+      "state": "390 844 balanced snow 1080 outside settled fixed"
+    },
+    {
+      "ms": 35996.5,
+      "state": "253 548 balanced snow 1080 outside settled fixed"
+    },
+    {
+      "ms": 44562.9,
+      "state": "253 548 balanced snow 1080 Terrace settled fixed"
+    },
+    {
+      "ms": 47179.4,
+      "state": "253 548 balanced snow 1080 Terrace moving fixed"
+    },
+    {
+      "ms": 53162.6,
+      "state": "253 548 balanced snow 1080 Terrace settled fixed"
+    },
+    {
+      "ms": 55879.1,
+      "state": "253 548 balanced snow 1080 Gallery settled fixed"
+    },
+    {
+      "ms": 56862.4,
+      "state": "253 548 balanced snow 1080 01 settled fixed"
+    },
+    {
+      "ms": 60662.3,
+      "state": "253 548 balanced snow 720 01 settled fixed"
+    },
+    {
+      "ms": 62895.4,
+      "state": "253 548 balanced snow 1020 01 settled fixed"
+    },
+    {
+      "ms": 65412.1,
+      "state": "253 548 balanced snow 1080 01 settled fixed"
+    },
+    {
+      "ms": 67595.3,
+      "state": "253 548 balanced snow 1380 01 settled fixed"
+    },
+    {
+      "ms": 69411.9,
+      "state": "253 548 balanced snow 988 01 settled fixed"
+    },
+    {
+      "ms": 71428.5,
+      "state": "253 548 balanced snow 965 01 settled fixed"
+    },
+    {
+      "ms": 73561.7,
+      "state": "253 548 balanced snow 1080 01 settled fixed"
+    }
+  ]
+}

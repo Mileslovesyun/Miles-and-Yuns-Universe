@@ -129,3 +129,25 @@ Technical PASS on initial maps and shader, including independent projection chec
 - Technical PASS on geometry, contact and interaction positions. The initial tree ribbon overrun was corrected. Added distinct west and east memory identities, an explicit return from the E handler, and automated reach tests for all nine lighting controls and three inspection sites.
 - Visual initially FAIL on bath feet and unsupported objects. Lead corrected frame supports, the instrument tripod, tub feet, cabinet attachments and tabletop contacts. Suppressed a halo seen from the tea alcove through opaque stone. Reinspection PASS including the restored salon relief. Minor dotted seams at the study ceiling remain for the lead in the presentation pass.
 - Incremental performance PASS. Reviewer measured 28 furniture batches and approximately 16.46 MiB vertex storage for 67 pieces. Stage 09 should profile startup, shader cost and repeated geometry. No physical-device claim.
+
+## Stage 09 · Efficiency — OPEN
+
+Evidence root is `evidence/interior/09/`. Four independent reviewers inspected the software changes.
+
+- Architecture PASS for the incremental changes. The measured east roof relief and north backing trim are confined to the active derivative. The chandelier tip belongs to the actual fixture. No new obstruction appeared in 5,072 clearance probes or the repeated 42-stop simulation. See `clearance.log` and `after/cycles.json`.
+- Visual PASS for the matched views. The large dotted lines disappeared in the 605 × 396 study comparison. A few faint pixels remain at 286 × 187. The lead will check those at device resolution. The bedroom change includes a single rug-edge pixel. The paired entrance, dome, conservatory and return were identical. The separate post-cycle comparison also matched all 20 protected views pixel for pixel. See `actions/study.png`, `comparison.log` and `difference.log`.
+- Technical PASS after reinspection. The first harness omitted the two sets of inner balcony leaves and had no slider timing. The updated clearance harness now adds B15 and B18 in the open position. A separate report series recorded seven clock inputs at a mean 12.7 ms and peak 18.4 ms to CPU submission. Fixed mode recorded no live frame intervals. The reviewer also verified worker sequencing, isolation of the original shell and the matched traversal counts. See `touch/walk.json`, `touch.log`, `tests.log` and `build.log`.
+- Performance PASS for software scope after cold and repeat visits. Moderate startup risk remains with the lead. The first texture request moved earlier but median synchronized startup was 4.6% slower in three runs per build. Retained counts plateaued over ten measured simulations. The lead must measure sustained performance and check shadow motion and reflections on devices before advancing.
+
+Physical desktop Chromium and Firefox, Android Chrome and iOS Safari are NOT VERIFIED. This is a blocking gap for the Stage 09 gate. No Stage 09 pass tag or Stage 10 work.
+
+## 08b · Furnishing review
+
+Four independent read-only reviews cover the incremental furniture work. All evidence here is relative to `evidence/interior/08b/`. The lead owns the corrections and remaining checks.
+
+- Architecture PASS after correcting a gap under the bed finials, apron clearance, mantel attachments and gift ribbons. Reinspection found 4 mm of finial contact, secured decoration and clear ribbons. Existing 67 placements remain intact. See `clearance.log` and `tests-final.log`.
+- Technical PASS after reinspection of two minor occlusion issues. The solid oven backing hid its front and the canopy support hid the embroidery. The lead inset the backing faces and added exposure rays for the grille, oven door and canopy. The UV, hearth and contact tests passed. The profiler and repeat visit check now include the new map.
+- Visual PASS across the 14 final poses after mirroring the cutlery and goblets and checking the canopy. The gallery frame seam is resolved. Both sets of mounts remain empty. Minor pre-existing dotted wall seams appear in `archive.png`, `christmas.png` and `letters.png`. The lead will inspect those wall surfaces during architectural cleanup. No wall geometry changed in this pass.
+- Performance PASS for incremental resource use. The additional 4 MiB of estimated texture storage exceeds the 2.28 MiB buffer saving. No growing renderer counts across ten measured circuits. See `comparison.log`, `geometry.log` and `walk/cycles.json`. Physical timing, GPU usage and thermals are NOT VERIFIED and remain a Stage 09 requirement.
+
+The lead repeated the closed-view comparison against the 20 original controls, including the glazed rooms. Zero different pixels. The mobile exercise in `touch.log` used Chromium emulation. Stage 09 remains open.

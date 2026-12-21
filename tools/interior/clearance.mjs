@@ -1,37 +1,10 @@
 // Offline, double-sided ray survey of the actual articulated triangles.
 // Node 24. The worker and this audit share the same carve() implementation.
-import { registerHooks, stripTypeScriptTypes } from 'node:module'
+import './node-source.mjs'
 import { readFileSync } from 'node:fs'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 globalThis.location = { search: '' }
-registerHooks({
-  resolve(id, ctx, next) {
-    if (
-      id.startsWith('.') &&
-      ctx.parentURL?.endsWith('.ts') &&
-      !id.includes('.json')
-    )
-      id += '.ts'
-    return next(id, ctx)
-  },
-  load(url, ctx, next) {
-    if (url.endsWith('/plates.json'))
-      return {
-        format: 'module',
-        shortCircuit: true,
-        source: 'export default ' + readFileSync(new URL(url), 'utf8'),
-      }
-    if (!url.endsWith('.ts')) return next(url, ctx)
-    return {
-      format: 'module',
-      shortCircuit: true,
-      source: stripTypeScriptTypes(readFileSync(new URL(url), 'utf8'), {
-        mode: 'transform',
-      }),
-    }
-  },
-})
 const { house, steps, spirals } = await import('../../src/interior/walk.ts')
 const { greybox } = await import('../../src/interior/greybox.ts')
 const { carve } = await import('../../src/interior/portals.ts')
@@ -71,7 +44,14 @@ for (const d of house.doors) {
 }
 const { finishes, interiorFinish } = await import("../../src/interior/finishes.ts")
 const materials = new Map(Object.keys(finishes).map(name=>[name,interiorFinish(name)]))
-greybox(root,materials)
+const { prepareFurniture } = await import('../../src/interior/furniture.ts')
+greybox(root,materials,prepareFurniture())
+const rooms=root.getObjectByName('Interior • spatial study')
+const { bedroomDoors } = await import('../../src/interior/bedroom.ts')
+const { memoryPanels } = await import('../../src/interior/reveals.ts')
+const { mergeGeometries } = await import('three/addons/utils/BufferGeometryUtils.js')
+bedroomDoors(rooms,house.doors.find(d=>d.id==='B18'),materials)()
+for(const slide of memoryPanels(rooms,mergeGeometries))slide(1)
 root.updateMatrixWorld()
 const entrance = house.doors[0]
 console.log(

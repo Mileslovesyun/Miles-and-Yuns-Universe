@@ -376,6 +376,14 @@ function hillside() {
 }
 
 export async function castle(loader: GLTFLoader, winter = { value: new T.Vector3() }) {
+  if (new URLSearchParams(location.search).has('interior')) {
+    const { assemble } = await import('../interior/assembly')
+    return assemble(buildShell(loader,winter))
+  }
+  return (await buildShell(loader,winter)).model
+}
+
+async function buildShell(loader:GLTFLoader,winter:T.IUniform<T.Vector3>){
   const source = (await loader.loadAsync('/assets/castle/moonpine-D.glb')).scene
   const model = new T.Group()
   const glass = glazing(winter)
@@ -427,10 +435,6 @@ export async function castle(loader: GLTFLoader, winter = { value: new T.Vector3
         o.material.map = map
     })
   }
-  if (new URLSearchParams(location.search).has('interior')) {
-    const { assemble } = await import('../interior/assembly')
-    await assemble(model, details)
-  }
   model.position.set(35, 25, -245)
-  return model
+  return {model,details}
 }

@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { prism, type Cutter } from './cut'
 
-type Surface = { shell: T.BufferGeometry; volume: Cutter }
+type Surface = { shell: T.BufferGeometry; volume: Cutter; pitchClearance?: number }
 type Point = [number, number]
 
 // Measured eaves inset 300 mm. Extend the wall lining from the first-storey
@@ -17,6 +17,7 @@ function gable(
   eave: number,
   ridge: number,
   cap: number,
+  pitchClearance = .004,
 ): Surface {
   const across = axis === 'x'
   const half = (across ? width : depth) / 2
@@ -43,7 +44,7 @@ function gable(
     const c = across ? 0 : slope
     volume.planes.push([a, 1, c, ridge + a * x + c * z])
   }
-  return { shell, volume }
+  return { shell, volume, pitchClearance }
 }
 
 // The garden bay's eight sides are not a regular octagon. Use their actual
@@ -80,8 +81,8 @@ export function roofVolumes() {
     gable(-5.3, 0.3, 7.8, 10.4, 'z', 9.74, 14.25, 12.12),
     gable(0, 1.2, 5.8, 11.8, 'x', 11.91, 18.07, 15.84),
     gable(6.75, -0.1, 8.3, 9.4, 'z', 10.32, 14.7, 12.1),
-    gable(13.2, -2.85, 7, 11.1, 'x', 10.12, 14.25, 11.56),
-    gable(15.2, -1.55, 5.25, 6.15, 'z', 9.98, 14.12, 11.35),
+    gable(13.2, -2.85, 7, 11.1, 'x', 10.12, 14.25, 11.56, .024),
+    gable(15.2, -1.55, 5.25, 6.15, 'z', 9.98, 14.12, 11.35, .024),
     gable(1.2, -8.05, 6.7, 7.45, 'x', 11.46, 17.58, 15.72),
     gardenBay(),
   ]

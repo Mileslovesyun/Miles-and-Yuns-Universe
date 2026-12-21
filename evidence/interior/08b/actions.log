@@ -1,0 +1,10 @@
+salon calls, geometries, textures 264 246 70
+study calls, geometries, textures 57 247 70
+off calls, geometries, textures 226 247 70
+on calls, geometries, textures 226 247 70
+West { label: 'Inspect frames', item: 'west' }
+West inspection opened and dismissed
+East { label: 'Inspect frames', item: 'east' }
+East inspection opened and dismissed
+Letters { label: 'Inspect letters', item: 'letters' }
+Letters inspection opened and dismissed

@@ -1,3 +1,4 @@
+import { ShadowRefresh } from './core/refresh'
 import { circuits } from './core/daylight'
 import { journeyView, routeLength, placeName } from './navigation/journey'
 import './style.css'
@@ -44,6 +45,7 @@ async function init() {
   map.position.set(0, 100, 0)
   map.up.set(0, 0, -1)
   map.lookAt(0, 0, 0)
+  const shadows = new ShadowRefresh()
   const params = new URLSearchParams(location.search)
   let atCastle = params.has('castle')
   let index = 0,
@@ -166,6 +168,8 @@ async function init() {
     keys.clear()
     held.clear()
     visitor.reset()
+    if (house?.doors.some(d=>d.t>0)) renderer.shadowMap.needsUpdate = true
+    shadows.reset()
     house?.reset()
     garden = mode === 'garden'
     plan = mode === 'plan'
@@ -468,6 +472,9 @@ async function init() {
   if (atCastle || params.has('tour') || params.has('still'))
     await finishLoading()
   else el('#loading').hidden = false
+  const sample=params.has('profile')
+    ? (await import('./core/profile')).recordWalk(renderer,dialog,!!fixed)
+    : undefined
   let last = performance.now()
   function frame(now: number) {
     const dt = Math.min(software ? 0.3 : 0.1, (now - last) / 1000)
@@ -494,29 +501,34 @@ async function init() {
     )
       dirty = true
     if (house?.tick(dt)) {
-      renderer.shadowMap.needsUpdate = true
+      if(shadows.update(now,house.doors.some(d=>d.t!==d.target)))
+        renderer.shadowMap.needsUpdate = true
       dirty = true
     }
     if (house) {
       const d =
         walking && !guided && house.near(visitor.contact(camera.position))
       const option=!d && walking && !guided && !memory.open && house?.action(visitor.contact(camera.position))
-      action.hidden = !d && !option
+      const hidden = !d && !option
+      if(action.hidden!==hidden) action.hidden=hidden
       if(option){
         const label=option.circuit===undefined?option.label:
           option.label+' lights '+(circuits.value.getComponent(option.circuit)?'off':'on')
         const text=label+(touch?'':' · E')
         if(action.textContent!==text) action.textContent=text
       }
-      if (d)
-        action.textContent =
+      if (d) {
+        const label =
           (d.target ? 'Close ' : 'Open ') +
           (d.id === 'Dome' ? 'hatch' : 'door') +
           (touch ? '' : ' · E')
-      canvas.dataset.room = house.room
-      canvas.dataset.floor = house.floor
+        if(action.textContent!==label) action.textContent=label
+      }
+      if (canvas.dataset.room!==house.room) canvas.dataset.room = house.room
+      if (canvas.dataset.floor!==house.floor) canvas.dataset.floor = house.floor
     }
-    if (dirty || (!plan && !still)) {
+    const render = dirty || (!plan && !still)
+    if (render) {
       update(
         still ? 0 : now * 0.00076,
         plan,
@@ -531,6 +543,9 @@ async function init() {
       canvas.dataset.stats = JSON.stringify(renderer.info.render)
       dirty = false
     }
+    sample?.(now, render, still || plan || dialog.open || memory.open,
+      [quality.value, snow.checked?'snow':'clear', hour.value, house?.room || 'outside',
+       house?.doors.some(d=>d.t!==d.target)?'moving':'settled'].join(' '))
     requestAnimationFrame(frame)
   }
   frame(last)

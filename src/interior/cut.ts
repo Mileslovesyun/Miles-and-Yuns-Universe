@@ -56,12 +56,20 @@ export function cut(g: T.BufferGeometry, volume: Cutter, save = false) {
     throw Error('Expected nonindexed positions first')
   const outside: number[] = [],
     inside: number[] = [],
-    untouched: number[] = []
+    untouched = new Uint32Array(pos.count / 3)
+  let untouchedCount = 0
   const { min, max } = volume.bounds
   let changed = false
   function emit(poly: Vertex[], dest: number[]) {
     for (let i = 2; i < poly.length; i++)
       dest.push(...poly[0], ...poly[i - 1], ...poly[i])
+  }
+
+  function read(j: number) {
+    const v: Vertex = []
+    for (const [, a] of attrs)
+      for (let k = 0; k < a.itemSize; k++) v.push(a.getComponent(j, k))
+    return v
   }
 
   for (let i = 0; i < pos.count; i += 3) {
@@ -73,13 +81,9 @@ export function cut(g: T.BufferGeometry, volume: Cutter, save = false) {
       Math.max(pos.getZ(i), pos.getZ(i + 1), pos.getZ(i + 2)) < min.z ||
       Math.min(pos.getZ(i), pos.getZ(i + 1), pos.getZ(i + 2)) > max.z
     ) {
-      untouched.push(i)
+      untouched[untouchedCount++] = i
       continue
     }
-    const read = (j: number) =>
-      attrs.flatMap(([, a]) =>
-        Array.from({ length: a.itemSize }, (_, k) => a.getComponent(j, k)),
-      )
     let poly = [read(i), read(i + 1), read(i + 2)]
 
     for (const [x, y, z, d] of volume.planes) {
@@ -120,12 +124,13 @@ export function cut(g: T.BufferGeometry, volume: Cutter, save = false) {
     const stride = attrs.reduce((total, [, a]) => total + a.itemSize, 0)
     for (const [name, a] of attrs) {
       const values = new Float32Array(
-        (data.length / stride + (data === outside ? untouched.length * 3 : 0)) *
+        (data.length / stride + (data === outside ? untouchedCount * 3 : 0)) *
           a.itemSize,
       )
       let n = 0
       if (data === outside)
-        for (const j of untouched) {
+        for (let nFace = 0; nFace < untouchedCount; nFace++) {
+          const j = untouched[nFace]
           const first = j * a.itemSize
           for (let k = 0; k < 3 * a.itemSize; k++)
             values[n++] = a.array[first + k]

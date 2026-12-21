@@ -1,5 +1,8 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { mkdirSync } from 'node:fs'
+const output = process.env.MOONPINE_EVIDENCE || 'evidence/interior/03'
+mkdirSync(output, { recursive: true })
 const b = await chromium.launch({
   executablePath: '/usr/bin/chromium',
   args: ['--enable-unsafe-swiftshader'],
@@ -22,7 +25,11 @@ try {
     )
     await route.fulfill({ response, body })
   })
-  await p.goto('http://localhost:4317/?interior&castle&still&walk=garden')
+  await p.goto(
+    (process.env.MOONPINE_URL || 'http://localhost:4317') +
+      '/?interior&castle&still&walk=garden' +
+      (process.env.PROFILE ? '&profile' : ''),
+  )
   await p.waitForSelector('canvas[data-ready=true]')
   const session = await p.context().newCDPSession(p)
   const send = (type, ...touchPoints) =>
@@ -69,7 +76,7 @@ try {
   }
   console.log('Porch', await pose())
   await toggle('Close')
-  await p.screenshot({ path: 'evidence/interior/03/phone-entrance.png' })
+  await p.screenshot({ path: output + '/phone-entrance.png' })
   await send('touchStart', pad)
   await p.waitForFunction(() => window.testCamera.position.z < -240.58)
   await send('touchEnd')
@@ -77,7 +84,35 @@ try {
   console.log('Hall', end)
   assert(end[2] < -240.58)
   assert.equal(await p.locator('canvas').getAttribute('data-room'), '01')
-  await p.screenshot({ path: 'evidence/interior/03/phone-hall.png' })
+  await p.screenshot({ path: output + '/phone-hall.png' })
+  if (process.env.PROFILE) {
+    await p.locator('#options').tap()
+    const values = [720, 1020, 1080, 1380, 988, 965, 1080]
+    for (const minute of values) {
+      await p.locator('#hour').evaluate((input, value) => {
+        input.value = String(value)
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      }, minute)
+      await p.evaluate(
+        () =>
+          new Promise((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => done())),
+          ),
+      )
+    }
+    const pending = p.waitForEvent('download')
+    await p.getByRole('button', { name: 'Save walk report' }).tap()
+    const report = output + '/walk.json'
+    await (await pending).saveAs(report)
+    const { readFileSync } = await import('node:fs')
+    const { clockInputToSubmissionMs, meanFps, changes } = JSON.parse(
+      readFileSync(report),
+    )
+    assert.equal(meanFps, null)
+    assert.equal(clockInputToSubmissionMs.n, values.length)
+    assert.equal(changes.at(-1).state.split(' ')[4], '1080')
+    console.log('Clock input to render submission', clockInputToSubmissionMs)
+  }
   assert.deepEqual(errors, [])
   console.log('Phone emulation passed')
 } finally {

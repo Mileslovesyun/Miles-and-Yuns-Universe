@@ -1,0 +1,36 @@
+Triangles per family {
+  console: 1888,
+  bench: 6112,
+  rug: 28,
+  sofa: 9864,
+  coffee: 6618,
+  tree: 23752,
+  chair: 14240,
+  painting: 76,
+  dinner: 6676,
+  cabinet: 360,
+  counter: 6124,
+  oven: 1736,
+  island: 3336,
+  tea: 2206,
+  bed: 7822,
+  nightstand: 2992,
+  wardrobe: 720,
+  vanity: 3656,
+  bath: 2736,
+  books: 20024,
+  gallery: 3280,
+  letters: 1640,
+  desk: 3824,
+  chest: 624,
+  telescope: 1004,
+  chart: 970,
+  stool: 1632,
+  seat: 7152
+}
+Piece count 67 Batch count 21 Triangles 141092
+Additional mantel triangles 5864
+Additional contact triangles 3744
+Core rooms without moving door leaves 46 27133212 bytes 364520 triangles
+(node:37040) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

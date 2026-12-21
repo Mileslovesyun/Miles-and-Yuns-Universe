@@ -45,7 +45,8 @@ export const circuits = {value:new T.Vector3(1,1,1)}
 export function lightRooms(root:T.Object3D, weights:T.IUniform<T.Vector3>) {
   root.traverse(mesh => {
     if (!(mesh instanceof T.Mesh)) return
-    const mat = mesh.material as T.MeshStandardMaterial
+    const mat = mesh.material
+    if (!(mat instanceof T.MeshStandardMaterial)) return
     mat.fog = false
     const roundel = mat.name === 'Interior • polishedStone'
     const candle = mat.name === 'Interior • candle'

@@ -1,4 +1,5 @@
-import { furnish } from './furniture'
+import { compactNormals, indexNeighbours, staticBatches } from './batches'
+import { unpack, type FurnitureBatch } from './transfer'
 import { chandeliers, wick } from './fixtures'
 import { splitSlab, finishByBatch, projectFinish, type Finish, type FloorFinish } from './finishes'
 import { reveals, windowCases } from './reveals'
@@ -21,12 +22,36 @@ import {
 } from './walk'
 import plates from './plates.json'
 
-export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMaterial>) {
+export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMaterial>, furniture:FurnitureBatch[]=[], patterns?:T.MeshStandardMaterial) {
   const surfaces:Record<FloorFinish,T.BufferGeometry[]>={polishedStone:[],parquet:[]}
   const rooms = new T.Group()
   rooms.name = 'Interior • spatial study'
-  if(floors?.has('linen')) furnish(rooms,floors)
+  // Combine the small shared furniture finishes with their architectural
+  // equivalents after UV projection. Keep large spatial groups independent.
+  const shared=new Map<Finish,T.BufferGeometry[]>()
   const paint = new Map<number, T.BufferGeometry[]>()
+  for(const {surface,geometry} of furniture){
+    if(surface==='wick'){
+      paint.set(wick,[unpack(geometry)])
+      continue
+    }
+    if(surface==='pattern'){
+      const material=patterns??new T.MeshStandardMaterial({side:T.DoubleSide})
+      const mesh=new T.Mesh(unpack(geometry),material)
+      mesh.name='Residence • decorated surfaces'
+      rooms.add(mesh)
+      continue
+    }
+    if(surface!=='accents' && geometry.position.values.length<40500){
+      if(!shared.has(surface)) shared.set(surface,[])
+      shared.get(surface)!.push(unpack(geometry))
+      continue
+    }
+    const mat=surface==='accents'?new T.MeshStandardMaterial({vertexColors:true}):floors!.get(surface)!
+    const mesh=new T.Mesh(unpack(geometry),mat)
+    mesh.name='Residence • '+surface
+    rooms.add(mesh)
+  }
   function solid(g: T.BufferGeometry, col: number) {
     g = g.index ? g.toNonIndexed() : g
     if (!g.attributes.position.count) return
@@ -260,8 +285,12 @@ export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMateria
     const name = finishByBatch.get(col)
     if (name && floors?.has(name)) {
       for (const piece of batch) projectFinish(piece, name === 'walnut' || name === 'oak')
-      const geometry = mergeGeometries(batch)
-      rooms.add(new T.Mesh(geometry, floors.get(name)!))
+      if(shared.has(name)){
+        batch.push(...shared.get(name)!)
+        shared.delete(name)
+      }
+      for(const geometry of staticBatches(batch))
+        rooms.add(new T.Mesh(geometry, floors.get(name)!))
       continue
     }
     const mat = liner.clone()
@@ -271,6 +300,11 @@ export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMateria
     mat.fog = false
     const mesh = new T.Mesh(mergeGeometries(batch), mat)
     mesh.receiveShadow = true
+    rooms.add(mesh)
+  }
+  for(const [name,parts] of shared){
+    const mesh=new T.Mesh(mergeGeometries(parts),floors!.get(name)!)
+    mesh.name='Residence • '+name
     rooms.add(mesh)
   }
   const guard: T.BufferGeometry[] = []
@@ -299,6 +333,10 @@ export function greybox(root: T.Group, floors?: Map<Finish,T.MeshStandardMateria
   )
   safety.name = 'Observatory • retracting guard'
   safety.position.y = 15.5275
+  for (const mesh of rooms.children) if(mesh instanceof T.Mesh){
+    indexNeighbours(mesh.geometry)
+    compactNormals(mesh.geometry)
+  }
   root.add(rooms, safety)
   return safety
 }

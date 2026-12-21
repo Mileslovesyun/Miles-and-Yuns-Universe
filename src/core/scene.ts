@@ -204,7 +204,7 @@ export async function createScene() {
     (i * 0.7539) % 21,
     Math.sin(i * 21.39) * 49,
   ]).flat()
-  flake.setAttribute('position', new T.Float32BufferAttribute(xyz, 3))
+  flake.setAttribute('position', new T.Float32BufferAttribute(xyz, 3).setUsage(T.DynamicDrawUsage))
   const snow = new T.Points(
     flake,
     new T.ShaderMaterial({
@@ -297,19 +297,22 @@ export async function createScene() {
         quality === 'low' ? 1200 : quality === 'balanced' ? 3100 : 4600,
       )
       if (!snow.visible) return
-      const pos = flake.attributes.position
-      for (let i = 0; i < pos.count; i++)
+      const pos = flake.attributes.position as T.BufferAttribute
+      const count = flake.drawRange.count
+      for (let i = 0; i < count; i++)
         pos.setY(i, (xyz[i * 3 + 1] + 21 - (time % 21)) % 21)
       snow.position.x += 0.45 * Math.sin(time * 0.34)
       if (rooms?.visible) {
         // Reject flakes within the connected building while doors are open.
-        for (let i = 0; i < pos.count; i++) {
+        for (let i = 0; i < count; i++) {
           const x = pos.getX(i) + snow.position.x - 35,
             z = pos.getZ(i) + snow.position.z + 245
           const y = pos.getY(i) + snow.position.y - 25
           if (sheltered(x,y,z)) pos.setY(i, -1000)
         }
       }
+      pos.clearUpdateRanges()
+      pos.addUpdateRange(0, count*3)
       pos.needsUpdate = true
     },
   }

@@ -1,8 +1,17 @@
 import * as T from 'three'
 import { carve, makePortals } from './portals'
 import { pack, unpack, type Buffers, type Piece } from './transfer'
+import { prepareFurniture } from './furniture'
 const mat = new T.MeshBasicMaterial()
-self.onmessage = ({ data }: { data: Buffers }) => {
+self.onmessage = ({ data }: { data: Buffers | 'furniture' }) => {
+  if (data === 'furniture') {
+    const batches = prepareFurniture()
+    const transfer = batches.flatMap(({ geometry }) =>
+      Object.values(geometry).map((a) => a.values.buffer),
+    )
+    self.postMessage(batches, { transfer })
+    return
+  }
   const doors = makePortals()
   const source = unpack(data)
   const g = carve(source, mat, doors)

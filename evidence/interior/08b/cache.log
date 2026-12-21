@@ -1,0 +1,16 @@
+[
+  {
+    visit: 'new context',
+    readyReadbackMs: 16212.70000000298,
+    mapCount: 31,
+    zeroTransferMaps: 0,
+    mapTransferBytes: 6166837
+  },
+  {
+    visit: 'second visit',
+    readyReadbackMs: 9080.300000011921,
+    mapCount: 31,
+    zeroTransferMaps: 0,
+    mapTransferBytes: 9300
+  }
+]

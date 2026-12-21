@@ -4,8 +4,13 @@ import { cut, prism, type Cutter } from './cut'
 
 // Use the same pitched sections for the derivative and its inner skin.
 // Recess residual faces by 4 mm so intersecting gables cannot show through.
-function relief(volume: Cutter) {
-  for (const p of volume.planes) p[3] += 0.004 * Math.hypot(p[0], p[1], p[2])
+function relief(volume: Cutter, pitchClearance=.004) {
+  // Extra separation at the two overlapping study slopes prevents residual
+  // slate edges from bleeding through. Leave wall and cap offsets unchanged.
+  for (const p of volume.planes) {
+    const inset=p[1] && (p[0] || p[2]) ? pitchClearance : .004
+    p[3] += inset * Math.hypot(p[0], p[1], p[2])
+  }
   volume.bounds.expandByScalar(0.004)
   return volume
 }
@@ -21,6 +26,9 @@ const voids: Cutter[] = [
   prism(-5.3, 0.3, 8.16, 10.76, 0.001, 9.8),
   prism(0, 1.2, 6.16, 12.16, 0.001, 11.98),
   prism(6.75, -0.1, 8.66, 9.76, 0.001, 10.36),
+  // The blind arch backing above the north study wall grazes the inner
+  // lining. Relieve only its buried portion, behind the exterior frame.
+  prism(13.2, -8.555, 1.72, .19, 10.60, 12.20),
   prism(13.2, -2.85, 7.36, 11.46, 0.001, 10.15),
   prism(15.2, -1.55, 5.61, 6.51, 0.001, 10),
   prism(1.2, -8.05, 7.06, 7.81, 0.001, 11.5),
@@ -30,7 +38,7 @@ const voids: Cutter[] = [
   // Clear only the inward dormer backs above the final west turning arc.
   relief(west),
   prism(10.3, 4.4, 5.22, 5.22, 0.001, 15.17, 0, 24),
-  ...roofVolumes().map((body) => relief(body.volume)),
+  ...roofVolumes().map((body) => relief(body.volume,body.pitchClearance)),
 ]
 export class Portal {
   t = 0

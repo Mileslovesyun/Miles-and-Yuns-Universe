@@ -245,16 +245,12 @@ export class Residence {
       }
       if (Math.abs(d.y - y) > 0.55 || Math.abs(a) > d.width / 2 + 0.22)
         return false
-      // The whole footprint must still have support after the leaves close.
-      // Narrow balconies may only permit operation from the room side.
-      if (d.target === 1 && this.valid(x, z, y, d) === undefined) return false
-      if (d.id === 'D051')
-        return (b >= 0.78 && b < 1.7) || (b <= -1.78 && b > -2.45)
-      return (
-        Math.abs(a) < d.width / 2 - 0.35 &&
-        (b <= -d.insideLimit || b >= 0.89) &&
-        Math.abs(b) < 1.7
-      )
+      const inReach = d.id === 'D051'
+        ? (b >= 0.78 && b < 1.7) || (b <= -1.78 && b > -2.45)
+        : Math.abs(a) < d.width / 2 - 0.35 &&
+          (b <= -d.insideLimit || b >= 0.89) && Math.abs(b) < 1.7
+      // Only run the footprint support test within operating distance.
+      return inReach && (d.target !== 1 || this.valid(x,z,y,d) !== undefined)
     })
   }
   trigger(p: Vector3) {

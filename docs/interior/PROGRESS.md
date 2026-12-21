@@ -8,10 +8,10 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |03|PASSED|Four approvals at interior-stage-03-pass.|
 |04|PASSED|Four approvals at interior-stage-04-pass.|
 |05|PASSED|Four scoped approvals at interior-stage-05-pass.|
-|06|IN PROGRESS|Interior finish library and verified source maps. Surface application pending.|
-|07|NOT STARTED|Final lighting|
-|08|NOT STARTED|Furnishing and interaction|
-|09|NOT STARTED|Optimization and hardware|
+|06|PASSED|Materials and shading at interior-stage-06-pass.|
+|07|PASSED|Lighting at interior-stage-07-pass.|
+|08|PASSED|Residence at interior-stage-08-pass.|
+|09|IN PROGRESS|Software checks passed. Physical desktop and phone performance remain unverified.|
 |10|NOT STARTED|Presentation|
 |11|NOT STARTED|Integration and delivery|
 
@@ -140,3 +140,21 @@ All four independent reviews passed after jamb and trim corrections. The product
 Production build passed with the existing chunk size advisory. All 113 tests passed, four GLBs validated and all 5,072 clearance measurements passed with furniture included. The twenty exterior and glazed controls matched after resealing. The later interior-only relief depth and E key corrections were exercised separately. Browser diagnostics tested keyboard off, touch on and three inspection dialogs. The first run timed out after the E key also entered the held movement keys. The handler now consumes E before movement processing. See actions.log, on.png, off.png, tests.log, difference.log and clearance.log.
 
 For the fixed cameras use ARCH_CHECK=1 RESIDENCE=1 QUICK_LOOK=1 POSES_ONLY=1 with tools/interior/facade.mjs and MOONPINE_EVIDENCE=evidence/interior/08. Add ACTIONS=1 for keyboard and simulated taps. Use CONTROLS_ONLY=1 without quick mode for the reference views, then run difference.py. Generate the phone review with node tools/interior/tour-sheet.mjs 08. Physical devices and sustained performance remain for Stage 09.
+
+## 09 · Runtime efficiency — OPEN
+
+[Phone review](../../evidence/interior/09/Moonpine-09.html) · [Image](../../evidence/interior/09/sheet.png) · [Comparison](../../evidence/interior/09/comparison.log) · [Protected views](../../evidence/interior/09/difference.log)
+
+The same world, entrance, house layout, garden, opaque windows and glass structures remain in place. A worker prepares the furniture while the castle shell and materials load. Room construction overlaps shell carving. Opaque finishes share compatible batches, with a spatial split for heavy groups. Static meshes share identical corners and use signed 16-bit normals. Positions, UVs, portal offsets and exterior attributes retain their original precision. Unseen moving doors no longer accumulate duplicate attribute uploads. Animated shadows refresh on the first and final poses and at intervals of at least 50 ms during travel. Snow updates follow the selected particle count. The active study lining now clears the two easterly roof slopes and the backing of the north window.
+
+The software checks passed. Interior geometry buffers fell from 37.55 to 29.64 MB. The nine matched renders submitted 9.47% fewer triangles. The first texture request moved earlier, but the median first frame took 0.43 s longer across three cold runs per build. The 740.00 kB main chunk still triggers Vite's size advisory.
+
+All 118 tests, four GLB validations and 5,072 clearance checks passed. All 20 closed exterior and glass controls matched after door cycling. Ten measured round trips visited all 42 stops and returned to the sealed porch. Chromium touch emulation exercised concurrent movement and looking, entry and seven clock adjustments. See PERFORMANCE_PLAN.md and REVIEWS.md for the measurement limits. Hardware acceptance, the pass tag and Stage 10 remain pending.
+
+## 08b · Furnishing refinement over the Stage 09 working build
+
+[Phone highlights](../../evidence/interior/08b/Moonpine-Stage-8b.jpg) · [Fourteen before and after views](../../evidence/interior/08b/Moonpine-Stage-8b.html) · [Protected views](../../evidence/interior/08b/difference.log) · [Resource comparison](../../evidence/interior/08b/comparison.log)
+
+Kept the existing 67 furniture placements and the Stage 09 rendering changes. The suite has a gathered canopy, woven medallions and matching bed linen. The drawing room has a new winter landscape, upholstered seating and decorated hearth. Both mantels have greenery and candles. The dining room, tea setting and kitchen now have individual dishes, place settings, cookware and preparation items. Upstairs refinements include book bindings, the desk, bath, winter tree, archive and telescope. Personal frames remain blank. The tea setting and telescope remain outside the glazed rooms.
+
+The production build, 122 tests, four GLB validations and 5,072 clearance checks passed. All 20 closed controls matched the audit pixel for pixel. All three memory inspections opened and closed. Ten post-warm-up traversals reached all 42 stops with stable renderer counts. Touch emulation passed the entrance, concurrent two-finger movement and look, clock and report checks. The comparison gallery loaded all 28 images at 320, 390 and 1024 CSS pixels. Stage 09 stays open for real desktop and phone testing. No move to Stage 10.
