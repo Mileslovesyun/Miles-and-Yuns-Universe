@@ -172,3 +172,6 @@ Performance PASS for software resource use and timing methodology. The reviewer 
 - Visual PASS for the four preset views and initial landscape and narrow phone captures. Evening preserves the clearest architectural detail. The lead reduced the narrow footer after a minor pond overlap, moved the landscape interaction button and revised framing for the 1280-pixel overview. Portrait views retain more sky and foreground to show the full castle.
 
 Visual reinspection PASS. The final desktop dome clears the controls, the 320 px footer clears the pond, and the landscape door action sits above the pad with the entrance visible. The final build, 127 tests and four GLB validations passed. The lead exercised keyboard view switching, 18:01 custom time, dialog dismissal, exit to the square, all four presets, plan return, simultaneous touch movement and look, orientation changes and threshold crossing. See `evidence/interior/10/{desktop,mobile,presentation,tests,build}.log`. The sheet loaded at 320, 390 and 870 CSS pixels. Owner review pending.
+
+## Stage 11
+Independent architectural and technical reviewers confirmed the prior visual, navigation and software resource evidence applies to unchanged application 6e96731. Lead verified restoration from GitHub, locked install, build, 127 tests, four GLBs and ZIP integrity. Hardware NOT VERIFIED.

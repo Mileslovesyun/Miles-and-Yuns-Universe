@@ -1,4 +1,9 @@
 # Moonpine Castle and Christmas Central Square
+
+**Stage 11 software delivery** · [Setup, restore and review](docs/interior/DELIVERY.md)
+
+After starting the server, open `/?interior&castle&walk=garden` to explore the residence. Approach the front doors and press E or tap the action button. Start at `/?interior` for the full village approach.
+
 Gate F brings together the approved square, woodland approach and Moonpine Castle. Miles visually approved Gate F, the last of the six planned gates. See [verification limits](docs/PROGRESS.md#gate-f--visual-approval). The castle combines the approved Blender model with procedural detailing, lighting and Material Maker textures in Three.js.
 
 ## Run locally
@@ -15,7 +20,7 @@ Display settings offer Light, Balanced and High graphics, a snow toggle and redu
 
 **Garden walk** starts at the upper porch, facing the conservatory. The direct URL is `?castle=1&walk=garden`. Follow the paving around all four sides. Use WASD or the on-screen direction pad to move. Drag to look or use the left and right arrow keys to turn. Choose **Exit walk** to return to review mode.
 
-**Walk** switches to eye level. Use WASD, drag to turn, Shift to hurry and Escape to return to the bookmark. R resets to the bridge in castle mode or the arrival street in village mode. From the first castle view hold W to reach the outer door. For the whole walk, follow the square's north street from either side of the tree, turn with the uphill road to the overlook, then follow the bend to the bridge and the staircase left of the pond. Turn left or right at the top of the stairs to join the exterior loop. The building interiors remain closed.
+**Walk** switches to eye level. Use WASD, drag to turn, Shift to hurry and Escape to return to the bookmark. R resets to the bridge in castle mode or the arrival street in village mode. From the first castle view hold W to reach the outer door. For the whole walk, follow the square's north street from either side of the tree, turn with the uphill road to the overlook, then follow the bend to the bridge and the staircase left of the pond. Turn left or right at the top of the stairs to join the exterior loop. The default tour keeps the castle closed. Enable the residence route above to enter.
 
 ## Build and verify
 - With the production server running, use `node tools/world.mjs` to check guided controls, display settings, keyboard handoff, emulated touch and recovery. Use `BROWSER=firefox node tools/world.mjs` for the desktop checks with Playwright Firefox and a display. See [Gate F evidence](docs/reviews/GATE_F.md).
@@ -28,3 +33,7 @@ Display settings offer Light, Balanced and High graphics, a snow toggle and redu
 - For the older village pipeline use the running Vite server at port 5173, `npm run kit`, `bash tools/stage.sh 8` for the bakery and `npm run square` for the village. The texture generator is art/scripts/maps.py with Pillow and NumPy.
 
 Read [the reference hierarchy and dimensions](docs/CASTLE.md), [Gate E reviews](docs/reviews/GATE_E.md), [Material Maker workflow](docs/MATERIALS.md), [current progress](docs/PROGRESS.md) and [approval ledger](docs/APPROVALS.md). The browser view is the presentation reference. The Blender and GLB source forms are in art/blender and public/assets/castle.
+
+## Stage 11 · Software delivery
+
+[Handover and reproduction](docs/interior/DELIVERY.md). Fresh GitHub restore, production build, 127 tests and four GLB validations passed. Hardware and final owner sign-off remain pending.

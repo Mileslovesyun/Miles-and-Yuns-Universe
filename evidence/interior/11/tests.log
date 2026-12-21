@@ -1,0 +1,20 @@
+
+> moonpine-christmas@1.0.0 test
+> vitest run && node tools/validate.mjs && node tools/validate.mjs art/blender/square.glb && node tools/validate.mjs public/assets/village/central.glb && node tools/validate.mjs public/assets/castle/moonpine-D.glb
+
+
+ RUN  v5.1.2 /tmp/tmp.Yv93AyNiyH
+
+
+ Test Files  17 passed (17)
+      Tests  127 passed (127)
+   Start at  14:47:29
+   Duration  12.59s (tests 78%, import 15%, transform 6%, worker 1%)
+
+    Isolate  17 workers spawned · ~131ms startup each (spawn + environment, per file)
+             at least ~2.10s faster with isolate: false — reuses workers across files instead of one per file
+
+kit 0 errors 0 warnings 0 info
+art/blender/square.glb 0 errors 0 warnings 38 info
+public/assets/village/central.glb 0 errors 0 warnings 40 info
+public/assets/castle/moonpine-D.glb 0 errors 0 warnings 0 info

@@ -1,0 +1,24 @@
+
+> moonpine-christmas@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 60 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          4.80 kB │ gzip:   1.80 kB
+dist/assets/relief.worker-o-5eRYP5.js  217.12 kB
+dist/assets/index-DBuMVRJ8.css           6.60 kB │ gzip:   2.20 kB
+dist/assets/profile-CjXIXNeD.js          1.85 kB │ gzip:   1.08 kB
+dist/assets/assembly-CPXhKW19.js        20.67 kB │ gzip:   8.97 kB
+dist/assets/castle-DdG1W5u-.js          31.79 kB │ gzip:  13.50 kB
+dist/assets/walk-CZciEUlH.js            59.34 kB │ gzip:  20.18 kB
+dist/assets/index-VTBJXqXG.js          742.01 kB │ gzip: 198.05 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 424ms

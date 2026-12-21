@@ -13,3 +13,7 @@ The user requested additional planting and a complete exterior walk within Gate 
 The user approved Gate E including the garden walk. The lantern road connects the square and porch in both directions. Review [controls](../README.md), [integration](INTEGRATION.md), [stage checks](reviews/GATE_F.md) and [measurement limits](PERFORMANCE.md). Miles visually reviewed and approved Gate F. All six human approval gates are closed. The current roadmap specifies no further production stage or approval gate.
 
 **NOT VERIFIED** — Hardware frame rates, GPU memory use, physical mobile devices, Safari and an uninterrupted real-time browser trip. The browser checks used seeking and emulated touch. Visual approval leaves these checks open.
+
+## Stage 11 · Software delivery
+
+Restored 6e96731 from GitHub. Locked install, production build, 127 tests and four GLB validations passed. See docs/interior/DELIVERY.md. Physical QA and final acceptance remain open.

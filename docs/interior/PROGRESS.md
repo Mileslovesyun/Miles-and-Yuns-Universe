@@ -13,7 +13,7 @@ Isolated recovery, two source checkpoints, inventory and runtime tracing, seven 
 |08|PASSED|Residence at interior-stage-08-pass.|
 |09|09B OWNER APPROVED|Physical desktop and phone performance remain unverified for delivery.|
 |10|IN REVIEW|Presentation and mobile controls|
-|11|NOT STARTED|Integration and delivery|
+|11|SOFTWARE DELIVERED|Physical QA and final acceptance pending|
 
 ## 02 · Blockout and spatial architecture — PASSED
 
@@ -180,3 +180,7 @@ The room name follows the existing walk route across 42 stops. The view caption 
 The evening preset retains the most facade detail. Noon gives strong snow highlights and night emphasizes the warm windows. The review retained the approved exposure and added no postprocessing. The same overview appears at balanced quality for evening and light quality for the other three touch captures. This is a composition and usability comparison. Do not use it to isolate lighting differences.
 
 Run the production preview at localhost:4320 after building. Use a fresh MOONPINE_EVIDENCE directory for tools/interior/presentation.mjs, desktop10.mjs and mobile03.mjs. For mobile03 also set MOONPINE_URL=http://localhost:4320 and PRESENTATION=1. The sheet generator tools/interior/sheet10.mjs uses the recorded evidence in this stage.
+
+## Stage 11 · Software delivery
+
+Restored 6e96731 from GitHub. Locked install, production build, 127 tests and four GLB validations passed. See docs/interior/DELIVERY.md. Physical QA and final acceptance remain open.
