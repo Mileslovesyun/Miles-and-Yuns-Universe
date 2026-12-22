@@ -1,0 +1,9 @@
+# Phase II — Release 1 local implementation
+
+Baseline `a85cdc005f62467751e35da27d76a06338bf69a7` (Moonpine Stage 11 RC). Development branch `phase-ii/r1-local-20261222` in a separate worktree. Original checkout, original brief, castle assets, historic evidence and original six gates are untouched. The original directory's 24 untracked Gate A documents and ZIP remain owner work; do not stage them.
+
+Mandate: implement only local Phases 1–5; return at Gate II-C with independent technical and visual reviews. The owner approved shell direction, npm dependencies and local commits. No P1b prerequisite, but physical Xiaomi/iPhone push, mainland access, account recovery with real users, full PostgreSQL and final privacy decisions remain NOT VERIFIED and block real release. No real accounts, media or external delivery. Future phases 6–14 remain separately gated.
+
+Current checkpoint: local Release 1 candidate for **II-C submission, not approval**. Web shell, Fastify/PGlite, synthetic two-account sessions, ordered Chat, limited media, Memories, offline ZIP export and independent static World entry exist under `phase-ii/`. See `TEST_MATRIX.md` and `GATE_C_REVIEW.md`. Original files remain unchanged. Full PostgreSQL, real-device and WAN certification and final trust decisions remain blocked. Runtime data stays ignored under `phase-ii/.local-data/`. Only synthetic screenshot evidence may be committed. Never expose runtime records, credentials or session cookies.
+
+Runbook: `cd phase-ii && npm ci && npm run dev`, loopback only; see `phase-ii/README.md` for explicit environment and export/restore controls. Do not run original historical capture scripts. Rollback this local branch by returning to the original checkout at `a85cdc0` without resetting it. Schema changes require explicit migration validation and independent recovery drill.
