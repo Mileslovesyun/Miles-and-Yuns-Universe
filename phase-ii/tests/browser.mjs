@@ -112,6 +112,25 @@ try {
   await chrome.evalJs("document.querySelector('.nav-link:nth-child(3)').click()")
   await chrome.until("document.querySelector('iframe') === null && document.querySelector('.chat-page') !== null")
   assert.equal(await chrome.evalJs("document.querySelector('canvas') === null"), true)
+  await chrome.evalJs(`(()=>{
+    const field=document.querySelector('textarea[aria-label="Write a message"]')
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,'PRIVATE SYNTHETIC DRAFT TO CLEAR')
+    field.dispatchEvent(new Event('input',{bubbles:true}))
+  })()`)
+  await chrome.evalJs("document.querySelector('.nav-link:nth-child(5)').click()")
+  await chrome.until("document.querySelector('.us-page') !== null")
+  await chrome.evalJs("[...document.querySelectorAll('.us-page button')].find(b=>b.textContent.includes('Sign out')).click()")
+  await chrome.until("document.querySelector('.login-form') !== null")
+  await chrome.evalJs(`(()=>{
+    const form=document.querySelector('.login-form')
+    form.querySelector('select[name=person]').value='yun'
+    form.querySelector('input[name=password]').value=${JSON.stringify(passwords.yun)}
+    form.requestSubmit()
+  })()`)
+  await chrome.until("document.querySelector('.us-page') !== null")
+  await chrome.evalJs("document.querySelector('.nav-link:nth-child(3)').click()")
+  await chrome.until("document.querySelector('.chat-page') !== null")
+  assert.equal(await chrome.evalJs("document.querySelector('textarea').value"), '', 'prior account draft cleared')
   assert.deepEqual(chrome.errors, [])
   assert.deepEqual(edge.errors, [])
   console.log(`PASS two distinct browser profiles; message ${sent}, reply ${reply}, memory and zero World requests on Chat`)

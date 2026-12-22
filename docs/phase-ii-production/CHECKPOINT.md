@@ -1,0 +1,11 @@
+# Release 1 local checkpoint
+
+2026-12-22 · branch `phase-ii/r1-local-20261222` · implementation commit `f0547c8a828ce4c2f8c3884a0323e954d11d1ee5` · baseline/rollback `a85cdc005f62467751e35da27d76a06338bf69a7`.
+
+Modified paths relative to baseline: `phase-ii/` and `docs/phase-ii-production/` only. No changes under `src/`, `art/`, `public/`, `evidence/` or `docs/BRIEF.md`. Original main worktree still has its owner's untracked Gate A ZIP and documents, unchanged and uncommitted.
+
+Installed project-local lockfile for reproducibility. Last recorded `npm run build` output: 289.15 kB JS / 90.38 kB gzip and 14.50 kB CSS / 4.27 kB gzip; `npm test`: 2 passing test groups, zero failures. Separate two-profile Chrome/Edge browser journey: local UI login, synthetic text/reply, shared memory, explicit Stage 11 World load and return to Chat, zero World requests on direct Chat. Subsequent same-browser Miles→Yun synthetic draft-clear journey PASS. Independent G technical reviewer initially required revisions; last targeted code-inspection verdict PASS after race and account-isolation fixes. H visual reviewer initially failed short landscape and narrow portrait Chat; last scoped verdict PASS on both mobile emulations and the corrected World embed. Neither reviewer independently executed our tests.
+
+Open blockers: no real phone push, China hosting, secure production accounts, validated full PostgreSQL role isolation, complete large/unsafe media handling, independent encrypted backup, real original-photo/device permission, phone performance and sustained FPS. Gate II-C **not approved**. Do not use personal data or allow public network access. Exact next action: owner reviews this local candidate and decides which specific physical-device and privacy feasibility work to authorize; II-B approval before new character or protected castle production.
+
+Rollback: return to original `main` at a85cdc0 for approved static Stage 11 presentation. This worktree is a separate branch and has not been pushed. Do not reset unknown user changes. Data from `.local-data` is synthetic and excluded from Git; re-run verified restore exercises before any schema upgrade. This checkpoint record is appended in a separate documentation-only commit after the implementation commit; its own SHA appears in `git log`.

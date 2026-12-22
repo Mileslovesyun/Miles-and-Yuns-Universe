@@ -25,11 +25,13 @@ const sampleStickers = [
   ['Missing you', '💌 Missing you'],
   ['Virtual hug', '🫂 A hug for you'],
 ]
-async function upload(file: File, uploadKey: string = crypto.randomUUID()) {
+async function upload(file: File, uploadKey: string = crypto.randomUUID(), signal?: AbortSignal) {
   if (file.size > 8 * 1024 * 1024) throw new Error('The local sample limit is 8 MB.')
   const bytes = await file.arrayBuffer()
+  if (signal?.aborted) throw new Error('Upload cancelled')
   const data = btoa(Array.from(new Uint8Array(bytes), byte => String.fromCharCode(byte)).join(''))
-  return api<{ id: string }> ('media', 'POST', { name: file.name, mime: file.type, data, uploadKey })
+  if (signal?.aborted) throw new Error('Upload cancelled')
+  return api<{ id: string }> ('media', 'POST', { name: file.name, mime: file.type, data, uploadKey }, signal)
 }
 function Media({ id, kind, preview = true }: { id: string; kind?: string; preview?: boolean }) {
   const url = `/api/media/${encodeURIComponent(id)}/content${preview ? '?preview=1' : ''}`
@@ -59,6 +61,9 @@ export default function App() {
   const [pending, setPending] = useState(false)
   const sending = useRef(false)
   const pendingAttempt = useRef<{ clientId: string; uploadKey: string; file: File | null; mediaId: string | null; kind: string; body: string; replyTo: number | null } | null>(null)
+  const sendAbort = useRef<AbortController | null>(null)
+  const memoryAbort = useRef<AbortController | null>(null)
+  const exportAbort = useRef<AbortController | null>(null)
   const [retryAvailable, setRetryAvailable] = useState(false)
   const [typing, setTyping] = useState(false)
   const [mediaPreview, setMediaPreview] = useState<File | null>(null)
@@ -81,6 +86,25 @@ export default function App() {
   const [alerts, setAlerts] = useState(0)
   const [partnerTyping, setPartnerTyping] = useState(false)
   const [worldLoaded, setWorldLoaded] = useState(false)
+  const identityRevision = useRef(0)
+  const clearPrivateState = () => {
+    identityRevision.current++
+    recorder.current?.state !== 'inactive' && recorder.current?.stop()
+    if (recorder.current) recorder.current.onstop = null
+    recordingStream.current?.getTracks().forEach(track => track.stop())
+    recordingStream.current = null; recorder.current = null
+    sendAbort.current?.abort(); sendAbort.current = null
+    memoryAbort.current?.abort(); memoryAbort.current = null
+    exportAbort.current?.abort(); exportAbort.current = null
+    pendingAttempt.current = null; sending.current = false
+    setDraft(''); setReplyTo(null); setMediaPreview(null); setRetryAvailable(false)
+    setRecording(false); setPending(false); setTyping(false); setStickersOpen(false)
+    setMemoryDialog(false); setMemoryFile(null); setMemoryTitle(''); setMemoryDescription('')
+    setMemoryPlace(''); setMemoryDay(dateNow()); setAlbumId(''); setAlbumName('')
+    setSourceSeq(null); setMemoryPending(false); setMemorySearch(''); setSearch('')
+    setMessages([]); setMemories([]); setAlbums([]); setReads({}); setDevices([])
+    setAlerts(0); setPartnerTyping(false); setError('')
+  }
   useEffect(() => {
     if (!mediaPreview) { setFilePreviewUrl(''); return }
     const url = URL.createObjectURL(mediaPreview)
@@ -89,11 +113,13 @@ export default function App() {
   }, [mediaPreview])
 
   const refresh = async () => {
+    const revision = identityRevision.current
     const [next, mem, groups, read, gear, notices, hidden] = await Promise.all([
       api<Message[]>('messages'), api<Memory[]>('memories'), api<Album[]>('albums'),
       api<Record<string, number>>('read'), api<typeof devices>('devices'),
       api<{ id: string }[]>('alerts'), api<number[]>('hidden'),
     ])
+    if (revision !== identityRevision.current) return
     setMessages(previous => {
       const all = new Map([...previous, ...next].map(item => [item.seq, item]))
       return [...all.values()].filter(item => !hidden.includes(item.seq)).sort((a, b) => a.seq - b.seq)
@@ -109,7 +135,9 @@ export default function App() {
   }, [])
   useEffect(() => {
     if (!identity) return
+    const revision = identityRevision.current
     const connection = connect(() => refresh().catch(() => {}), () => {
+      if (revision !== identityRevision.current) return
       setPartnerTyping(true); setTimeout(() => setPartnerTyping(false), 1800)
     })
     socket.current = connection
@@ -120,29 +148,43 @@ export default function App() {
   useEffect(() => {
     if (!identity || page !== 'Chat' || !messages.length) return
     const last = messages.at(-1)!.seq
-    api('read', 'POST', { seq: last }).then(() => setReads(value => ({ ...value, [identity.person]: last }))).catch(() => {})
+    const revision = identityRevision.current
+    api('read', 'POST', { seq: last }).then(() => {
+      if (revision === identityRevision.current) setReads(value => ({ ...value, [identity.person]: last }))
+    }).catch(() => {})
   }, [page, messages.at(-1)?.seq, identity?.person])
   useEffect(() => { if (page === 'Chat') chatEnd.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages.length, page])
   useEffect(() => { setWorldLoaded(page === 'World'); return () => setWorldLoaded(false) }, [page])
   const select = (next: Page) => { location.hash = next.toLowerCase(); setPage(next); setError('') }
   const perform = async (action: () => Promise<unknown>) => {
+    const revision = identityRevision.current
     setError('')
-    try { await action(); await refresh() } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong') }
+    try {
+      await action()
+      if (revision === identityRevision.current) await refresh()
+    } catch (e) {
+      if (revision === identityRevision.current) setError(e instanceof Error ? e.message : 'Something went wrong')
+    }
   }
   const signIn = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const fields = new FormData(e.currentTarget)
-    await perform(async () => {
+    setError('')
+    try {
       const next = await api<Identity>('login', 'POST', {
         person: fields.get('person'), password: fields.get('password'), label: 'Local browser',
       })
-      setMessages([]); setMemories([]); setReads({}); setDevices([]); setAlerts(0)
+      clearPrivateState()
       setIdentity(next)
-    })
+      await refresh()
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not sign in') }
   }
   const send = async (file = mediaPreview, kind = 'text') => {
     if (sending.current || (!file && !draft.trim())) return
+    const revision = identityRevision.current
     sending.current = true
+    const controller = new AbortController()
+    sendAbort.current = controller
     setPending(true); setError('')
     try {
       const body = draft.trim()
@@ -152,14 +194,17 @@ export default function App() {
         pendingAttempt.current = attempt
       }
       if (file && !attempt.mediaId) {
-        const uploaded = await upload(file, attempt.uploadKey)
+        const uploaded = await upload(file, attempt.uploadKey, controller.signal)
+        if (revision !== identityRevision.current) return
         attempt.mediaId = uploaded.id
         attempt.kind = kind !== 'text' ? kind : file.type.startsWith('image/') ? 'image' : file.type.startsWith('video/') ? 'video' : 'file'
       }
+      if (revision !== identityRevision.current) return
       await api('messages', 'POST', {
         clientId: attempt.clientId, body: attempt.body, replyTo: attempt.replyTo,
         kind: attempt.kind, mediaId: attempt.mediaId,
-      })
+      }, controller.signal)
+      if (revision !== identityRevision.current) return
       if (pendingAttempt.current === attempt) {
         pendingAttempt.current = null
         setRetryAvailable(false)
@@ -168,13 +213,23 @@ export default function App() {
         setMediaPreview(value => value === attempt.file ? null : value)
       }
       await refresh()
-    } catch (e) { setRetryAvailable(true); setError(e instanceof Error ? e.message : 'Send failed; keep your draft') }
-    finally { sending.current = false; setPending(false) }
+    } catch (e) {
+      if (revision === identityRevision.current) {
+        setRetryAvailable(true); setError(e instanceof Error ? e.message : 'Send failed; keep your draft')
+      }
+    } finally {
+      if (revision === identityRevision.current) { sending.current = false; sendAbort.current = null; setPending(false) }
+    }
   }
   const startRecord = async () => {
+    const revision = identityRevision.current
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('Microphone unavailable')
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (revision !== identityRevision.current) {
+        stream.getTracks().forEach(track => track.stop())
+        return
+      }
       recordingStream.current = stream
       const type = ['audio/webm', 'audio/mp4'].find(value => MediaRecorder.isTypeSupported(value))
       if (!type) throw new Error('Voice format unsupported')
@@ -184,28 +239,34 @@ export default function App() {
       rec.onstop = () => {
         stream.getTracks().forEach(track => track.stop())
         recordingStream.current = null
+        if (revision !== identityRevision.current) return
         const file = new File(pieces, 'voice.' + (type === 'audio/webm' ? 'webm' : 'm4a'), { type })
         setMediaPreview(file)
       }
       recorder.current = rec; rec.start(); setRecording(true)
     } catch (e) {
       recordingStream.current?.getTracks().forEach(track => track.stop())
-      setError(e instanceof Error ? e.message : 'Microphone denied')
+      if (revision === identityRevision.current) setError(e instanceof Error ? e.message : 'Microphone denied')
     }
   }
   const endRecord = () => { recorder.current?.stop(); setRecording(false) }
   const newMemory = async (e: FormEvent) => {
     e.preventDefault(); setMemoryPending(true)
+    const revision = identityRevision.current
+    const controller = new AbortController()
+    memoryAbort.current = controller
     await perform(async () => {
-      const mediaId = memoryFile ? (await upload(memoryFile)).id : sourceSeq
+      const mediaId = memoryFile ? (await upload(memoryFile, crypto.randomUUID(), controller.signal)).id : sourceSeq
         ? messages.find(message => message.seq === sourceSeq)?.mediaId : null
+      if (revision !== identityRevision.current) return
       await api('memories', 'POST', {
         title: memoryTitle, description: memoryDescription, place: memoryPlace, day: memoryDay,
         albumId: albumId || null, mediaId, sourceSeq,
-      })
+      }, controller.signal)
+      if (revision !== identityRevision.current) return
       setMemoryDialog(false); setMemoryFile(null); setMemoryTitle(''); setMemoryDescription(''); setMemoryPlace(''); setSourceSeq(null)
     })
-    setMemoryPending(false)
+    if (revision === identityRevision.current) { memoryAbort.current = null; setMemoryPending(false) }
   }
   if (loading) return <main className="center"><p>Opening our universe…</p></main>
   if (!identity) return <main className="login">
@@ -259,13 +320,17 @@ export default function App() {
         </div>
         <div className="message-list" aria-live="polite">
           {hasOlder && <button className="older" onClick={async () => {
+            const revision = identityRevision.current
             try {
               const first = messages[0]?.seq
               if (!first) return
               const older = await api<Message[]>(`messages?before=${first}`)
+              if (revision !== identityRevision.current) return
               setMessages(previous => [...older, ...previous])
               setHasOlder(older.length === 100)
-            } catch (e) { setError(e instanceof Error ? e.message : 'Could not load history') }
+            } catch (e) {
+              if (revision === identityRevision.current) setError(e instanceof Error ? e.message : 'Could not load history')
+            }
           }}>Load older messages</button>}
           {!messages.length && <div className="empty-note">{t.noHistory}</div>}
           {messages.filter(message => !search || message.body.toLowerCase().includes(search.toLowerCase())).map(message =>
@@ -346,15 +411,33 @@ export default function App() {
       </main>}
       {page === 'Us' && <main className="us-page"><div className="section-top"><div><span className="eyebrow">TWO PEOPLE, ONE HOME</span><h1>Us</h1><p>Signed in as {identity.person === 'miles' ? 'Miles' : 'Yun'}.</p></div></div>
         <section><h2>Trusted local sessions</h2><p>These are synthetic test accounts. Real account recovery remains a later security decision.</p>
-          {devices.map(device => <div className="device" key={device.id}><span>{device.label} {device.id === identity.deviceId && '(this browser)'}</span><button onClick={() => perform(async () => { await api(`devices/${device.id}`, 'DELETE'); if (device.id === identity.deviceId) { setMessages([]); setMemories([]); setReads({}); setIdentity(null) } })}>Revoke</button></div>)}</section>
+          {devices.map(device => <div className="device" key={device.id}><span>{device.label} {device.id === identity.deviceId && '(this browser)'}</span><button onClick={async () => {
+            try {
+              await api(`devices/${device.id}`, 'DELETE')
+              if (device.id === identity.deviceId) { clearPrivateState(); setIdentity(null) }
+              else await refresh()
+            } catch (e) { setError(e instanceof Error ? e.message : 'Device revocation failed') }
+          }}>Revoke</button></div>)}</section>
         <section><h2>Your data</h2><p>Download a local ZIP with shared messages, memories, media originals and a checksum manifest. This is not an encrypted production backup.</p>
           <button className="outline" onClick={() => perform(async () => {
-            const response = await fetch('/api/export.zip', { credentials: 'same-origin', cache: 'no-store' })
-            if (!response.ok) throw new Error('Export could not be prepared')
-            const blob = await response.blob()
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'our-universe-synthetic-export.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+            const revision = identityRevision.current
+            const controller = new AbortController()
+            exportAbort.current = controller
+            try {
+              const response = await fetch('/api/export.zip', { credentials: 'same-origin', cache: 'no-store', signal: controller.signal })
+              if (revision !== identityRevision.current) return
+              if (!response.ok) throw new Error('Export could not be prepared')
+              const blob = await response.blob()
+              if (revision !== identityRevision.current) return
+              const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'our-universe-synthetic-export.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+            } finally {
+              if (exportAbort.current === controller) exportAbort.current = null
+            }
           })}>Download synthetic archive</button></section>
-        <button className="outline" onClick={() => perform(async () => { await api('logout', 'POST'); setIdentity(null); setMessages([]); setMemories([]) })}>{t.logout}</button>
+        <button className="outline" onClick={async () => {
+          try { await api('logout', 'POST') } catch (e) { setError(e instanceof Error ? e.message : 'Sign out failed'); return }
+          clearPrivateState(); setIdentity(null)
+        }}>{t.logout}</button>
       </main>}
     </div>
     <nav className="mobile-nav" aria-label="Mobile navigation">{pages.map((item, index) =>

@@ -8,6 +8,8 @@ Initial verdict **REVISION REQUIRED**: `phase-ii/server/app.mjs` permitted queri
 
 Limits: no full PostgreSQL role/RLS test, external authentication or complete threat assessment. Server-readable synthetic-only model; do not use real relationship data.
 
+Later G audit of ZIP export and the account-switch path returned **REVISION REQUIRED**: logout or self-revoke left unsent draft/file/retry/memory-form data visible to the next identity. Lead added a full private-state reset and revision fences for outstanding refresh, older-history, send, read, typing, microphone permission, memory upload and ZIP export; in-flight upload/export requests abort on switch. G found and challenged several asynchronous continuations in sequence, each was corrected and rechecked. Final **scoped PASS on code inspection** found no remaining major cross-account exposure in those paths. Lead browser test switched Miles→Yun in the same isolated profile with an unsent synthetic draft and asserted the new composer was empty; pending-permission, slow export and large-media account-switch races were not independently exercised on devices. Treat them as NOT VERIFIED, not as a release-wide security pass.
+
 ## H — visual and interaction
 
 Initial verdict **FAIL for local UX**: 844×390 Chat composer obscured by mobile navigation; Enter could send during Chinese IME composition; symbol-only controls/keyboard-hidden attachment; 320px Memories form overflow. First correction fixed landscape, IME and ARIA but left populated 320px Chat with composer offscreen. Second correction fixed viewport scrolling and Memories layout but left textarea only ~67px wide. Final correction gives textarea a full row at narrow portrait, controls a second row and attachment a focusable 44×44 target.

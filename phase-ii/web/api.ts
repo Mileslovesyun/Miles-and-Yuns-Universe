@@ -13,9 +13,9 @@ export type Memory = {
 }
 export type Album = { id: string; owner: string; title: string }
 
-export async function api<T>(path: string, method = 'GET', value?: unknown): Promise<T> {
+export async function api<T>(path: string, method = 'GET', value?: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch('/api/' + path, {
-    method, credentials: 'same-origin', cache: 'no-store',
+    method, credentials: 'same-origin', cache: 'no-store', signal,
     headers: { ...(method !== 'GET' ? { 'X-OLU-CSRF': '1', 'Content-Type': 'application/json' } : {}) },
     body: method !== 'GET' ? JSON.stringify(value ?? {}) : undefined,
   })
