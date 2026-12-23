@@ -2,20 +2,28 @@ import pg from 'pg'
 import { mkdir, readFile } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 
+function cleanUrl(value) {
+  return String(value || '').trim().replace(/^['"]|['"]$/g, '')
+}
+
 async function localDatabaseUrl() {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL
+  if (process.env.DATABASE_URL) return cleanUrl(process.env.DATABASE_URL)
   if (process.env.VERCEL) return ''
   try {
     const text = await readFile(new URL('../.env', import.meta.url), 'utf8')
     const match = text.split(/\r?\n/).map(line => line.trim()).find(line => line.startsWith('DATABASE_URL='))
-    return match ? match.slice('DATABASE_URL='.length).replace(/^['"]|['"]$/g, '') : ''
+    return match ? cleanUrl(match.slice('DATABASE_URL='.length)) : ''
   } catch {
     return ''
   }
 }
 
 async function openPostgres(url) {
-  const client = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } })
+  const client = new pg.Client({
+    connectionString: url,
+    ssl: { rejectUnauthorized: false },
+    connectionTimeoutMillis: 8000,
+  })
   await client.connect()
   return {
     query: (text, params) => client.query(text, params),

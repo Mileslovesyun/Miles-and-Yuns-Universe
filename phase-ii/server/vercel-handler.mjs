@@ -41,6 +41,13 @@ function sendJson(res, status, body) {
   res.end(JSON.stringify(body))
 }
 
+function publicError(error) {
+  const message = String(error?.message || error || 'Server unavailable')
+    .replace(/postgres(?:ql)?:\/\/\S+/gi, '[database]')
+    .replace(/password=\S+/gi, 'password=[hidden]')
+  return message.slice(0, 180) || 'Server unavailable'
+}
+
 export default async function handler(req, res) {
   try {
     const instance = await app()
@@ -59,6 +66,6 @@ export default async function handler(req, res) {
     res.end(response.rawPayload)
   } catch (error) {
     pending = null
-    sendJson(res, 500, { error: error?.message === 'DATABASE_URL is not set' ? 'DATABASE_URL is not set' : 'Server unavailable' })
+    sendJson(res, 500, { error: publicError(error) })
   }
 }
