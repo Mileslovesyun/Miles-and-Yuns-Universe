@@ -8,6 +8,8 @@ import { openStore } from './store.mjs'
 import { token, digest, verifyPassword, assertId } from './security.mjs'
 import sharp from 'sharp'
 import { zipSync, strToU8 } from 'fflate'
+import { attachWorld } from './world-live.mjs'
+import { castleFloors, frameHosts, meetingPoints } from './meeting-points.mjs'
 
 const bad = (statusCode, message) => Object.assign(new Error(message), { statusCode })
 const other = person => person === 'miles' ? 'yun' : 'miles'
@@ -19,7 +21,7 @@ const maxText = (value, limit, required = false) => {
   return text
 }
 
-export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http://127.0.0.1:5174' } = {}) {
+export async function makeApp({ dataDir = resolve('.local-data'), origin = process.env.OLU_ORIGIN || 'http://127.0.0.1:5174' } = {}) {
   const rawDb = await openStore(dataDir)
   let chain = Promise.resolve()
   const schedule = work => {
@@ -71,11 +73,12 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http
   }
   app.addHook('onRequest', async (req) => {
     const host = req.headers.host
-    if (!host || !/^127\.0\.0\.1:\d+$/.test(host)) throw bad(403, 'Loopback only')
+    const publicHost = process.env.OLU_PUBLIC_HOST
+    if (!host || !( /^127\.0\.0\.1:\d+$/.test(host) || (publicHost && host === publicHost) || /\.vercel\.app$/.test(host) )) throw bad(403, 'Host denied')
     if (!req.url.startsWith('/api')) return
     if (req.method !== 'GET') {
       const requestOrigin = req.headers.origin
-      if (requestOrigin && requestOrigin !== origin && requestOrigin !== `http://${host}`) throw bad(403, 'Origin denied')
+      if (requestOrigin && requestOrigin !== origin && requestOrigin !== `http://${host}` && requestOrigin !== `https://${host}`) throw bad(403, 'Origin denied')
     }
     if (req.url === '/api/login') return
     req.identity = await auth(req.cookies.olu_session)
@@ -89,7 +92,9 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http
     const raw = socket.request.headers.cookie?.match(/(?:^|;\s*)olu_session=([^;]+)/)?.[1]
     try {
       const identity = await auth(raw)
-      if (!identity || socket.handshake.headers.origin !== origin) return next(new Error('Unauthorized'))
+      const requestOrigin = socket.handshake.headers.origin
+      const allowed = requestOrigin === origin || /^https:\/\/[\w.-]+\.vercel\.app$/.test(requestOrigin || '')
+      if (!identity || !allowed) return next(new Error('Unauthorized'))
       socket.data.identity = identity
       socket.data.secret = raw
       next()
@@ -107,6 +112,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http
       }
     })
   })
+  attachWorld(io, auth)
   const sendMessage = async (id, input) => atomic(async tx => {
     const clientId = assertId(input.clientId)
     const kind = ['text', 'image', 'video', 'voice', 'file', 'sticker'].includes(input.kind) ? input.kind : 'text'
@@ -154,10 +160,22 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http
       await tx.query(`INSERT INTO session(digest,device_id,person,expires_at)
         VALUES($1,$2,$3,now()+interval '7 days')`, [digest(secret), id, person])
     })
-    reply.setCookie('olu_session', secret, { path: '/', httpOnly: true, sameSite: 'strict', secure: false, maxAge: 7 * 86400 })
+    reply.setCookie('olu_session', secret, { path: '/', httpOnly: true, sameSite: 'strict', secure: Boolean(process.env.VERCEL), maxAge: 7 * 86400 })
     return { person, deviceId: id }
   })
   app.get('/api/me', async req => ({ person: req.identity.person, deviceId: req.identity.device_id }))
+  app.get('/api/characters/:id', async (req, reply) => {
+    const id = req.params.id
+    if (['yun-block', 'miles-block'].includes(id)) {
+      const bytes = await readFile(join(dataDir, 'characters', `${id}.glb`)).catch(() => null)
+      if (!bytes) throw bad(404, 'Scale study unavailable')
+      return reply.header('Cache-Control', 'private, no-store').type('model/gltf-binary').send(bytes)
+    }
+    if (!['miles', 'yun', 'pair'].includes(id)) throw bad(404, 'Unknown character')
+    const bytes = await readFile(join(dataDir, 'characters', `${id}.webp`)).catch(() => null)
+    if (!bytes) throw bad(404, 'Reference unavailable')
+    return reply.header('Cache-Control', 'private, no-store').type('image/webp').send(bytes)
+  })
   app.post('/api/logout', async (req, reply) => {
     await db.query('UPDATE session SET revoked_at=now() WHERE digest=$1', [digest(req.cookies.olu_session)])
     io.to(`person:${req.identity.person}`).disconnectSockets(true)
@@ -351,6 +369,83 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http
     }
     return reply.send(blob)
   })
+  app.get('/api/world/map', async () => ({ anchors: meetingPoints, floors: castleFloors, hosts: frameHosts }))
+  app.get('/api/frames', async () => {
+    const rows = (await db.query(
+      `SELECT host,memory_id AS "memoryId",revision,updated_by AS "updatedBy" FROM frame ORDER BY host`
+    )).rows
+    return frameHosts.map(host => rows.find(row => row.host === host) || { host, memoryId: null, revision: 0, updatedBy: null })
+  })
+  app.put('/api/frames', async req => {
+    const host = maxText(req.body?.host, 80, true)
+    if (!frameHosts.includes(host)) throw bad(404, 'Frame unavailable')
+    const memoryId = req.body?.memoryId ? assertId(req.body.memoryId) : null
+    const revision = integer(req.body?.revision)
+    return atomic(async tx => {
+      if (memoryId && !(await tx.query('SELECT 1 FROM memory WHERE id=$1', [memoryId])).rows.length) throw bad(404, 'Memory unavailable')
+      const current = await tx.query('SELECT revision FROM frame WHERE host=$1', [host])
+      if ((current.rows[0]?.revision || 0) !== revision) throw bad(412, 'Frame changed')
+      await tx.query(
+        `INSERT INTO frame(host,memory_id,revision,updated_by) VALUES($1,$2,1,$3)
+         ON CONFLICT (host) DO UPDATE SET memory_id=$2, revision=frame.revision+1, updated_by=$3, updated_at=now()`,
+        [host, memoryId, req.identity.person]
+      )
+      notify(other(req.identity.person), 'frames')
+      return { host, memoryId, revision: revision + 1 }
+    })
+  })
+  app.get('/api/diaries', async req => (await db.query(
+    `SELECT id,author,audience,title,body,day::text,updated_at AS "updatedAt" FROM diary
+     WHERE author=$1 OR audience='shared' ORDER BY day DESC,id DESC`, [req.identity.person]
+  )).rows)
+  app.post('/api/diaries', async req => {
+    const audience = req.body?.audience === 'shared' ? 'shared' : 'private'
+    const id = randomUUID()
+    await db.query(
+      `INSERT INTO diary(id,author,audience,title,body,day) VALUES($1,$2,$3,$4,$5,$6)`,
+      [id, req.identity.person, audience, maxText(req.body?.title, 120, true), maxText(req.body?.body, 8000, true), maxText(req.body?.day, 10, true)]
+    )
+    if (audience === 'shared') notify(other(req.identity.person), 'diaries')
+    return { id }
+  })
+  app.get('/api/letters', async req => (await db.query(
+    `SELECT id,author,recipient,title,
+      CASE WHEN recipient=$1 AND opened_at IS NULL THEN '' ELSE body END AS body,
+      sealed_at AS "sealedAt", opened_at AS "openedAt"
+     FROM letter WHERE author=$1 OR recipient=$1 ORDER BY sealed_at DESC`, [req.identity.person]
+  )).rows)
+  app.post('/api/letters', async req => {
+    const id = randomUUID()
+    await db.query(
+      `INSERT INTO letter(id,author,recipient,title,body) VALUES($1,$2,$3,$4,$5)`,
+      [id, req.identity.person, other(req.identity.person), maxText(req.body?.title, 120, true), maxText(req.body?.body, 8000, true)]
+    )
+    notify(other(req.identity.person), 'letters')
+    return { id }
+  })
+  app.post('/api/letters/:id/open', async req => {
+    const result = await db.query(
+      `UPDATE letter SET opened_at=coalesce(opened_at,now()) WHERE id=$1 AND recipient=$2 RETURNING id,body,opened_at AS "openedAt"`,
+      [assertId(req.params.id), req.identity.person]
+    )
+    if (!result.rows.length) throw bad(404, 'Letter unavailable')
+    return result.rows[0]
+  })
+  app.get('/api/capsules', async req => (await db.query(
+    `SELECT id,author,title, CASE WHEN open_at<=now() OR author=$1 THEN body ELSE '' END AS body,
+      open_at AS "openAt", open_at<=now() AS open FROM capsule ORDER BY open_at`, [req.identity.person]
+  )).rows)
+  app.post('/api/capsules', async req => {
+    const openAt = maxText(req.body?.openAt, 40, true)
+    if (Number.isNaN(Date.parse(openAt))) throw bad(400, 'Invalid opening time')
+    const id = randomUUID()
+    await db.query(
+      `INSERT INTO capsule(id,author,title,body,open_at) VALUES($1,$2,$3,$4,$5)`,
+      [id, req.identity.person, maxText(req.body?.title, 120, true), maxText(req.body?.body, 8000, true), openAt]
+    )
+    notify(other(req.identity.person), 'capsules')
+    return { id }
+  })
   app.get('/api/albums', async () => (await db.query('SELECT id,owner,title FROM album ORDER BY created_at DESC')).rows)
   app.post('/api/albums', async req => {
     const title = maxText(req.body?.title, 80, true), id = randomUUID()
@@ -408,10 +503,13 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http
     return { version: 1, exportedFor: req.identity.person, messages: messages.rows, memories: memories.rows, note: 'Media originals are separately available through authenticated /api/media/:id/content; this JSON is not a complete offline media export.' }
   })
   app.get('/api/export.zip', async (req, reply) => {
-    const [conversation, memories, albums, assets] = await Promise.all([
+    const [conversation, memories, albums, diaries, letters, capsules, assets] = await Promise.all([
       db.query('SELECT seq,sender,kind,body,media_id,created_at,deleted_at FROM message ORDER BY seq'),
       db.query('SELECT id,author,title,description,place,day::text,media_id,source_seq FROM memory ORDER BY day,id'),
       db.query('SELECT id,owner,title FROM album ORDER BY id'),
+      db.query(`SELECT id,author,audience,title,body,day::text FROM diary WHERE author=$1 OR audience='shared' ORDER BY day`, [req.identity.person]),
+      db.query(`SELECT id,author,recipient,title, CASE WHEN recipient=$1 AND opened_at IS NULL THEN '' ELSE body END AS body, sealed_at, opened_at FROM letter WHERE author=$1 OR recipient=$1`, [req.identity.person]),
+      db.query(`SELECT id,author,title, CASE WHEN open_at<=now() OR author=$1 THEN body ELSE '' END AS body, open_at FROM capsule`, [req.identity.person]),
       db.query(`SELECT DISTINCT m.id,m.name,m.mime,m.bytes,m.digest,m.owner,m.thumbnail
         FROM media m WHERE m.owner=$1
         OR EXISTS (SELECT 1 FROM message x WHERE x.media_id=m.id AND x.deleted_at IS NULL)
@@ -422,6 +520,9 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = 'http
       'messages.json': strToU8(JSON.stringify(conversation.rows, null, 2)),
       'memories.json': strToU8(JSON.stringify(memories.rows, null, 2)),
       'albums.json': strToU8(JSON.stringify(albums.rows, null, 2)),
+      'diaries.json': strToU8(JSON.stringify(diaries.rows, null, 2)),
+      'letters.json': strToU8(JSON.stringify(letters.rows, null, 2)),
+      'capsules.json': strToU8(JSON.stringify(capsules.rows, null, 2)),
     }
     const inventory = []
     let total = 0

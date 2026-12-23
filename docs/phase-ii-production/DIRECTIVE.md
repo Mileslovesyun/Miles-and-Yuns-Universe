@@ -1,6 +1,6 @@
 # Our Little Universe — production execution directive
 
-Gate II-A direction accepted conditionally. This development worktree implements **local-only Phases 1–5**; phases 6–14 are a roadmap, not authorization. Gate II-B for character likeness, protected castle changes and major visual direction remains open. Gate II-C awaits owner review and real-device notification evidence before release. Gate II-F requires separate authorization for cost, provider accounts, external connectivity and deployment. Preserving the original Moonpine six gates and Stage 11 package is nonnegotiable.
+Gate II-A direction accepted conditionally. Local Phases 1–5 were implemented and submitted at Gate II-C. On 23 December 2026 the owner approved the current character look, authorizing Phase 6 detailed production toward the supplied pair illustration. Gate II-B remains open for room finalization, protected castle changes and later likeness sign-off of finished models. Gate II-C awaits owner review and real-device notification evidence before release. Gate II-D owns world integration. Gate II-F requires separate authorization for cost, provider accounts, external connectivity and deployment. Preserving the original Moonpine six gates and Stage 11 package is nonnegotiable.
 
 ## Fourteen phases
 

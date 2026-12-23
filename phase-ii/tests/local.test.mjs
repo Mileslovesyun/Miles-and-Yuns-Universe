@@ -41,6 +41,9 @@ test('synthetic identity, ordered persistence, media access and recovery copy', 
       return response.headers['set-cookie'].split(';')[0]
     }
     let miles = await login('miles'), yun = await login('yun')
+    assert.equal((await request(null, '/api/characters/yun-block')).statusCode, 401)
+    assert.equal((await request(miles, '/api/characters/unknown-block')).statusCode, 404)
+    assert.equal((await request(miles, '/api/characters/yun-block')).statusCode, 404)
     await instance.db.exec('CREATE TABLE IF NOT EXISTS queue_probe (id int PRIMARY KEY,val int NOT NULL); INSERT INTO queue_probe(id,val) VALUES(1,0) ON CONFLICT DO NOTHING;')
     let entered, release
     const inside = new Promise(ok => { entered = ok })

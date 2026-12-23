@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, connect, type Album, type Identity, type Memory, type Message } from './api'
 import type { Socket } from 'socket.io-client'
+import Explore from './Explore'
+import { Characters, Portrait } from './Characters'
 
 type Page = 'Home' | 'World' | 'Chat' | 'Memories' | 'Us'
 const pages: Page[] = ['Home', 'World', 'Chat', 'Memories', 'Us']
@@ -81,11 +83,17 @@ export default function App() {
   const [memoryDay, setMemoryDay] = useState(dateNow)
   const [albumId, setAlbumId] = useState('')
   const [albumName, setAlbumName] = useState('')
+  const [memoryTab, setMemoryTab] = useState<'moments' | 'museum' | 'writing'>('moments')
+  const [frames, setFrames] = useState<{ host: string; memoryId: string | null; revision: number }[]>([])
+  const [diaries, setDiaries] = useState<{ id: string; author: string; audience: string; title: string; body: string; day: string }[]>([])
+  const [letters, setLetters] = useState<{ id: string; author: string; recipient: string; title: string; body: string; openedAt: string | null }[]>([])
+  const [capsules, setCapsules] = useState<{ id: string; author: string; title: string; body: string; openAt: string; open: boolean }[]>([])
+  const [noteTitle, setNoteTitle] = useState('')
+  const [noteBody, setNoteBody] = useState('')
   const [sourceSeq, setSourceSeq] = useState<number | null>(null)
   const [memoryPending, setMemoryPending] = useState(false)
   const [alerts, setAlerts] = useState(0)
   const [partnerTyping, setPartnerTyping] = useState(false)
-  const [worldLoaded, setWorldLoaded] = useState(false)
   const identityRevision = useRef(0)
   const clearPrivateState = () => {
     identityRevision.current++
@@ -102,7 +110,7 @@ export default function App() {
     setMemoryDialog(false); setMemoryFile(null); setMemoryTitle(''); setMemoryDescription('')
     setMemoryPlace(''); setMemoryDay(dateNow()); setAlbumId(''); setAlbumName('')
     setSourceSeq(null); setMemoryPending(false); setMemorySearch(''); setSearch('')
-    setMessages([]); setMemories([]); setAlbums([]); setReads({}); setDevices([])
+    setMessages([]); setMemories([]); setAlbums([]); setFrames([]); setDiaries([]); setLetters([]); setCapsules([]); setNoteTitle(''); setNoteBody(''); setReads({}); setDevices([])
     setAlerts(0); setPartnerTyping(false); setError('')
   }
   useEffect(() => {
@@ -114,8 +122,9 @@ export default function App() {
 
   const refresh = async () => {
     const revision = identityRevision.current
-    const [next, mem, groups, read, gear, notices, hidden] = await Promise.all([
+    const [next, mem, groups, nextFrames, nextDiaries, nextLetters, nextCapsules, read, gear, notices, hidden] = await Promise.all([
       api<Message[]>('messages'), api<Memory[]>('memories'), api<Album[]>('albums'),
+      api<typeof frames>('frames'), api<typeof diaries>('diaries'), api<typeof letters>('letters'), api<typeof capsules>('capsules'),
       api<Record<string, number>>('read'), api<typeof devices>('devices'),
       api<{ id: string }[]>('alerts'), api<number[]>('hidden'),
     ])
@@ -125,7 +134,7 @@ export default function App() {
       return [...all.values()].filter(item => !hidden.includes(item.seq)).sort((a, b) => a.seq - b.seq)
     })
     setHasOlder(next.length === 100)
-    setMemories(mem); setAlbums(groups); setReads(read); setDevices(gear); setAlerts(notices.length)
+    setMemories(mem); setAlbums(groups); setFrames(nextFrames); setDiaries(nextDiaries); setLetters(nextLetters); setCapsules(nextCapsules); setReads(read); setDevices(gear); setAlerts(notices.length)
   }
   useEffect(() => {
     const change = () => setPage(route())
@@ -153,8 +162,13 @@ export default function App() {
       if (revision === identityRevision.current) setReads(value => ({ ...value, [identity.person]: last }))
     }).catch(() => {})
   }, [page, messages.at(-1)?.seq, identity?.person])
-  useEffect(() => { if (page === 'Chat') chatEnd.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages.length, page])
-  useEffect(() => { setWorldLoaded(page === 'World'); return () => setWorldLoaded(false) }, [page])
+  useEffect(() => {
+    if (page === 'Chat') {
+      const history = chatEnd.current?.parentElement
+      if (history) history.scrollTop = history.scrollHeight
+    }
+  }, [messages.length, page])
+  useEffect(()=>{window.scrollTo(0,0)},[page])
   const select = (next: Page) => { location.hash = next.toLowerCase(); setPage(next); setError('') }
   const perform = async (action: () => Promise<unknown>) => {
     const revision = identityRevision.current
@@ -281,6 +295,7 @@ export default function App() {
     </form>
   </main>
 
+  if (page === 'World') return <Explore person={identity.person} leave={()=>select('Home')} zh={language==='zh'}/>
   return <div className="app">
     <aside className="sidebar">
       <a href="#home" className="brand" onClick={() => select('Home')}><span className="brand-mark">✦</span> OUR LITTLE<br /> UNIVERSE</a>
@@ -296,7 +311,7 @@ export default function App() {
     </aside>
     <div className="main-column">
       <header className="topbar"><div className="breadcrumbs">OUR LITTLE UNIVERSE <span>/</span> <b>{t[page]}</b></div>
-        <div className="top-actions"><span className="top-person">{identity.person === 'miles' ? 'M' : 'Y'}</span>
+        <div className="top-actions"><button title={t.Us} onClick={()=>select('Us')}><Portrait id={identity.person}/></button>
           <button aria-label="Switch language" onClick={() => setLanguage(language === 'en' ? 'zh' : 'en')}>{language === 'en' ? '中文' : 'EN'}</button></div>
       </header>
       {error && <div className="global-error" role="alert">{error}<button onClick={() => setError('')}>×</button></div>}
@@ -309,12 +324,8 @@ export default function App() {
         <section className="home-update"><span className="eyebrow">A NOTE FOR TODAY</span><p>{memories.length ? memories[0].title : t.empty}</p><button onClick={() => select('Memories')}>Explore memories →</button></section>
         <div className="home-stars" aria-hidden>✧　　✦　　　　　·　　　　✧　　　　　·　　✦</div>
       </main>}
-      {page === 'World' && <main className="world-page">
-        <div className="section-top"><div><span className="eyebrow">THE CASTLE IS WAITING</span><h1>Our World</h1><p>{t.worldNote}</p></div><button className="outline" onClick={() => select('Home')}>{t.leave}</button></div>
-        {worldLoaded && <iframe title="Moonpine Castle — original Stage 11" src="http://127.0.0.1:4320/?interior&castle&walk=garden" allow="fullscreen" />}
-      </main>}
       {page === 'Chat' && <main className="chat-page">
-        <div className="chat-head"><div className="avatar">{identity.person === 'miles' ? 'Y' : 'M'}</div>
+        <div className="chat-head"><Portrait id={identity.person === 'miles' ? 'yun' : 'miles'}/>
           <div><h1>{identity.person === 'miles' ? 'Yun' : 'Miles'}</h1><span>One conversation, kept close.</span></div>
           <label className="search"><span aria-hidden>⌕</span><input aria-label="Search conversation" placeholder="Search messages" value={search} onChange={e => setSearch(e.target.value)} /></label>
         </div>
@@ -386,7 +397,44 @@ export default function App() {
       </main>}
       {page === 'Memories' && <main className="memories-page">
         <div className="section-top"><div><span className="eyebrow">THE THINGS WE KEEP</span><h1>Our Memories</h1><p>Small moments become a place to return to.</p></div><button className="primary" onClick={() => setMemoryDialog(true)}>+ {t.newMemory}</button></div>
-        <div className="memory-controls"><input aria-label="Search memories" placeholder="Search memories" value={memorySearch} onChange={e => setMemorySearch(e.target.value)} />
+        <div className="memory-tabs">
+          {(['moments', 'museum', 'writing'] as const).map(tab => <button key={tab} className="outline" aria-pressed={memoryTab === tab} onClick={() => setMemoryTab(tab)}>{tab === 'moments' ? 'Moments' : tab === 'museum' ? 'Museum' : 'Writing'}</button>)}
+        </div>
+        {memoryTab === 'museum' && <section className="museum-frames">
+          <p>Existing gallery inserts hold shared memories. The castle itself is unchanged.</p>
+          {frames.map(frame => <article key={frame.host}>
+            <strong>{frame.host.replace('castle/11/', '')}</strong>
+            <select aria-label={frame.host} value={frame.memoryId || ''} onChange={e => perform(() => api('frames', 'PUT', { host: frame.host, memoryId: e.target.value || null, revision: frame.revision }))}>
+              <option value="">Empty frame</option>
+              {memories.map(memory => <option key={memory.id} value={memory.id}>{memory.title}</option>)}
+            </select>
+            {frame.memoryId && memories.find(memory => memory.id === frame.memoryId)?.mediaId &&
+              <Media id={memories.find(memory => memory.id === frame.memoryId)!.mediaId!} />}
+            <small>Revision {frame.revision}</small>
+          </article>)}
+        </section>}
+        {memoryTab === 'writing' && <section className="writing-grid">
+          <p>Private pages stay with their author. Shared pages, opened letters and released capsules are visible to both. No administrator can read them.</p>
+          <form onSubmit={e => { e.preventDefault(); perform(async () => { await api('diaries', 'POST', { title: noteTitle, body: noteBody, day: dateNow(), audience: 'private' }); setNoteTitle(''); setNoteBody('') }) }}>
+            <input aria-label="Diary title" placeholder="Private diary title" value={noteTitle} onChange={e => setNoteTitle(e.target.value)} />
+            <textarea aria-label="Diary page" placeholder="Write a private page" value={noteBody} onChange={e => setNoteBody(e.target.value)} />
+            <button className="outline">Keep private page</button>
+            <button type="button" className="outline" onClick={() => perform(async () => { await api('diaries', 'POST', { title: noteTitle, body: noteBody, day: dateNow(), audience: 'shared' }); setNoteTitle(''); setNoteBody('') })}>Share this page</button>
+          </form>
+          {diaries.map(entry => <article key={entry.id}><small>{entry.audience} · {entry.day} · {entry.author}</small><h2>{entry.title}</h2><p>{entry.body}</p></article>)}
+          <form onSubmit={e => { e.preventDefault(); perform(async () => { await api('letters', 'POST', { title: noteTitle, body: noteBody }); setNoteTitle(''); setNoteBody('') }) }}>
+            <button className="outline">Send a sealed letter</button>
+          </form>
+          {letters.map(letter => <article key={letter.id}><h2>{letter.title}</h2>
+            {letter.recipient === identity.person && !letter.openedAt
+              ? <button className="outline" onClick={() => perform(() => api(`letters/${letter.id}/open`, 'POST'))}>Open letter</button>
+              : <p>{letter.body}</p>}</article>)}
+          <form onSubmit={e => { e.preventDefault(); perform(async () => { await api('capsules', 'POST', { title: noteTitle || 'Capsule', body: noteBody || 'A sealed note.', openAt: new Date(Date.now() + 86400000).toISOString() }); setNoteTitle(''); setNoteBody('') }) }}>
+            <button className="outline">Seal a capsule for tomorrow</button>
+          </form>
+          {capsules.map(capsule => <article key={capsule.id}><h2>{capsule.title}</h2><p>{capsule.open || capsule.author === identity.person ? capsule.body : `Opens ${new Date(capsule.openAt).toLocaleString()}`}</p></article>)}
+        </section>}
+        {memoryTab === 'moments' && <><div className="memory-controls"><input aria-label="Search memories" placeholder="Search memories" value={memorySearch} onChange={e => setMemorySearch(e.target.value)} />
           <form onSubmit={e => { e.preventDefault(); perform(async () => { await api('albums', 'POST', { title: albumName }); setAlbumName('') }) }}>
             <input aria-label="New album name" placeholder="New album name" value={albumName} onChange={e => setAlbumName(e.target.value)} /><button className="outline">Create album</button></form></div>
         <div className="album-list"><span>All moments</span>{albums.map(album => <span key={album.id}>{album.title}</span>)}</div>
@@ -396,7 +444,7 @@ export default function App() {
             <div className="memory-body"><time>{memory.day}</time><h2>{memory.title}</h2><p>{memory.description || memory.place || 'A moment worth keeping.'}</p><small>{memory.author === 'miles' ? 'Miles' : 'Yun'}</small>
               {memory.author === identity.person && <button onClick={() => { if (confirm('Remove this memory? Shared messages remain.')) perform(() => api(`memories/${memory.id}`, 'DELETE')) }}>Remove memory</button>}</div>
           </article>)}</div>
-        {!memories.length && <div className="empty-note">{t.empty}</div>}
+        {!memories.length && <div className="empty-note">{t.empty}</div>}</>}
         {memoryDialog && <div className="dialog-backdrop"><form className="memory-dialog" onSubmit={newMemory}>
           <div className="dialog-title"><h2>Keep this moment</h2><button type="button" onClick={() => setMemoryDialog(false)}>×</button></div>
           <label>Title<input required maxLength={120} value={memoryTitle} onChange={e => setMemoryTitle(e.target.value)} /></label>
@@ -410,6 +458,7 @@ export default function App() {
         </form></div>}
       </main>}
       {page === 'Us' && <main className="us-page"><div className="section-top"><div><span className="eyebrow">TWO PEOPLE, ONE HOME</span><h1>Us</h1><p>Signed in as {identity.person === 'miles' ? 'Miles' : 'Yun'}.</p></div></div>
+        <Characters zh={language==='zh'}/>
         <section><h2>Trusted local sessions</h2><p>These are synthetic test accounts. Real account recovery remains a later security decision.</p>
           {devices.map(device => <div className="device" key={device.id}><span>{device.label} {device.id === identity.deviceId && '(this browser)'}</span><button onClick={async () => {
             try {

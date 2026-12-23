@@ -1,12 +1,37 @@
 import { PGlite } from '@electric-sql/pglite'
+import pg from 'pg'
 import { mkdir, readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { resolve, join } from 'node:path'
+
+async function localDatabaseUrl() {
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL
+  try {
+    const text = await readFile(new URL('../.env', import.meta.url), 'utf8')
+    const match = text.split(/\r?\n/).map(line => line.trim()).find(line => line.startsWith('DATABASE_URL='))
+    return match ? match.slice('DATABASE_URL='.length).replace(/^['"]|['"]$/g, '') : ''
+  } catch {
+    return ''
+  }
+}
+
+async function openPostgres(url) {
+  const client = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } })
+  await client.connect()
+  return {
+    query: (text, params) => client.query(text, params),
+    exec: async sql => { await client.query(sql) },
+    close: () => client.end(),
+  }
+}
 
 export async function openStore(root) {
   await mkdir(root, { recursive: true })
+  const url = await localDatabaseUrl()
+  if (url && (process.env.VERCEL || resolve(root) === resolve('.local-data'))) return openPostgres(url)
   const db = new PGlite(join(root, 'db'))
   await db.waitReady
-  const migration = await readFile(new URL('./migrations/001.sql', import.meta.url), 'utf8')
-  await db.exec(migration)
+  for (const file of ['001.sql', '002.sql']) {
+    await db.exec(await readFile(new URL(`./migrations/${file}`, import.meta.url), 'utf8'))
+  }
   return db
 }
