@@ -7,7 +7,6 @@ import { randomUUID } from 'node:crypto'
 import { openStore } from './store.mjs'
 import { token, digest, verifyPassword, assertId } from './security.mjs'
 import { zipSync, strToU8 } from 'fflate'
-import { attachWorld } from './world-live.mjs'
 import { castleFloors, frameHosts, meetingPoints } from './meeting-points.mjs'
 
 const bad = (statusCode, message) => Object.assign(new Error(message), { statusCode })
@@ -119,7 +118,10 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
       }
     })
   })
-  attachWorld(io, auth)
+  if (!process.env.VERCEL) {
+    const { attachWorld } = await import('./world-live.mjs')
+    attachWorld(io, auth)
+  }
   const sendMessage = async (id, input) => atomic(async tx => {
     const clientId = assertId(input.clientId)
     const kind = ['text', 'image', 'video', 'voice', 'file', 'sticker'].includes(input.kind) ? input.kind : 'text'

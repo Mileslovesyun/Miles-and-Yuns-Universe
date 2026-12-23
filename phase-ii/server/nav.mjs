@@ -1,4 +1,3 @@
-import { build } from 'vite'
 import { fileURLToPath } from 'node:url'
 
 const path = relative => fileURLToPath(new URL(relative, import.meta.url)).replaceAll('\\', '/')
@@ -6,6 +5,7 @@ let walk
 
 export async function loadWalk() {
   if (walk) return walk
+  const { build } = await import('vite')
   const input = path('../../src/navigation/walk.ts')
   const result = await build({
     configFile: false, logLevel: 'error',
