@@ -58,6 +58,8 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
   const [self, setSelf] = useState<Pose | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
   const partner = person === 'miles' ? 'yun' : 'miles'
+  const tab = useRef(sessionStorage.getItem('olu-world-tab') || crypto.randomUUID())
+  if (!sessionStorage.getItem('olu-world-tab')) sessionStorage.setItem('olu-world-tab', tab.current)
 
   useEffect(() => {
     if (!ready) return
@@ -83,15 +85,15 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
     setPeer(state.share?.status === 'active' ? state.peer : null)
   }
   const sendWorld = (path: string, body: Record<string, unknown> = {}) =>
-    api<{ share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }>(path, 'POST', body).then(applyState).catch(() => {})
+    api<{ share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }>(path, 'POST', { ...body, tab: tab.current }).then(applyState).catch(() => {})
 
   useEffect(() => {
     if (!localWorld) {
       let stop = false
-      const pull = () => api<{ share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }>('world/live').then(state => { if (!stop) applyState(state) }).catch(() => {})
+      const pull = () => api<{ share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }>(`world/live?tab=${encodeURIComponent(tab.current)}`).then(state => { if (!stop) applyState(state) }).catch(() => {})
       sendWorld('world/join')
       const timer = setInterval(pull, 120)
-      return () => { stop = true; clearInterval(timer); void api('world/leave', 'POST', {}).catch(() => {}) }
+      return () => { stop = true; clearInterval(timer); void api('world/leave', 'POST', { tab: tab.current }).catch(() => {}) }
     }
     const connection = io({ transports: ['websocket', 'polling'], withCredentials: true })
     socket.current = connection
@@ -119,7 +121,7 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
         setSelf(pose)
         if (controller) {
           if (localWorld) socket.current?.emit('world.pose', pose)
-          else void api('world/pose', 'POST', pose).catch(() => {})
+          else void api('world/pose', 'POST', { ...pose, tab: tab.current }).catch(() => {})
         }
       }
     }
@@ -158,7 +160,7 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
         <button onClick={() => localWorld ? socket.current?.emit('world.answer', { accept: false }) : void sendWorld('world/answer', { accept: false })}>{zh ? '先不了' : 'Not now'}</button>
       </div>}
       {invited && share?.from === person && <p>{zh ? '等待对方回应。独自位置不会显示。' : 'Waiting for a reply. Solo location stays private.'}</p>}
-      {share?.status === 'active' && <button onClick={() => localWorld ? socket.current?.emit('world.leaveShare') : void sendWorld('world/leave')}>{zh ? '结束同行' : 'End shared walk'}</button>}
+      {share?.status === 'active' && <button onClick={() => localWorld ? socket.current?.emit('world.leaveShare') : void sendWorld('world/leaveShare')}>{zh ? '结束同行' : 'End shared walk'}</button>}
       {share?.status === 'active' && peer && self && <button onClick={() => setMapOpen(true)}>{zh ? '寻找对方' : 'Find partner'}</button>}
     </div>
     {mapOpen && <aside className="world-map" aria-label={zh ? '地图' : 'Map'}>

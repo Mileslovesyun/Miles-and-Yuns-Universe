@@ -42,6 +42,12 @@ test('http world invite keeps solo poses private until both accept', async () =>
     await request('miles', '/api/world/pose', 'POST', { x: 0.2, y: 1.65, z: 9, yaw: 0.1, moving: true })
     const shared = (await request('yun', '/api/world/live')).json()
     assert.equal(shared.peer.z, 9)
+    const ended = (await request('miles', '/api/world/leaveShare', 'POST')).json()
+    assert.equal(ended.share, null)
+    const rejoined = (await request('miles', '/api/world/join', 'POST')).json()
+    assert.equal(rejoined.you, true)
+    const invitedAgain = (await request('miles', '/api/world/invite', 'POST', { anchorId: 'square.tree' })).json()
+    assert.equal(invitedAgain.share.status, 'invited')
   } finally {
     await instance.app.close()
     await rm(root, { recursive: true, force: true })

@@ -8,7 +8,7 @@ import { openStore } from './store.mjs'
 import { token, digest, verifyPassword, assertId } from './security.mjs'
 import { zipSync, strToU8 } from 'fflate'
 import { castleFloors, frameHosts, meetingPoints } from './meeting-points.mjs'
-import { answerWorld, inviteWorld, joinWorld, leaveWorld, poseWorld, takeWorld, worldSnapshot } from './world-http.mjs'
+import { answerWorld, inviteWorld, joinWorld, leaveShareWorld, leaveWorld, poseWorld, takeWorld, touchWorld } from './world-http.mjs'
 
 const bad = (statusCode, message) => Object.assign(new Error(message), { statusCode })
 const other = person => person === 'miles' ? 'yun' : 'miles'
@@ -383,13 +383,14 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     return reply.send(blob)
   })
   app.get('/api/world/map', async () => ({ anchors: meetingPoints, floors: castleFloors, hosts: frameHosts }))
-  app.get('/api/world/live', async req => worldSnapshot(db, req.identity))
-  app.post('/api/world/join', async req => joinWorld(db, req.identity))
-  app.post('/api/world/takeover', async req => takeWorld(db, req.identity))
-  app.post('/api/world/invite', async req => inviteWorld(db, req.identity, req.body?.anchorId))
-  app.post('/api/world/answer', async req => answerWorld(db, req.identity, !!req.body?.accept))
-  app.post('/api/world/leave', async req => leaveWorld(db, req.identity))
-  app.post('/api/world/pose', async req => poseWorld(db, req.identity, req.body || {}))
+  app.get('/api/world/live', async req => touchWorld(db, req.identity, req.query?.tab))
+  app.post('/api/world/join', async req => joinWorld(db, req.identity, req.body?.tab))
+  app.post('/api/world/takeover', async req => takeWorld(db, req.identity, req.body?.tab))
+  app.post('/api/world/invite', async req => inviteWorld(db, req.identity, req.body?.anchorId, req.body?.tab))
+  app.post('/api/world/answer', async req => answerWorld(db, req.identity, !!req.body?.accept, req.body?.tab))
+  app.post('/api/world/leaveShare', async req => leaveShareWorld(db, req.identity, req.body?.tab))
+  app.post('/api/world/leave', async req => leaveWorld(db, req.identity, req.body?.tab))
+  app.post('/api/world/pose', async req => poseWorld(db, req.identity, req.body || {}, req.body?.tab))
   app.get('/api/frames', async () => {
     const rows = (await db.query(
       `SELECT host,memory_id AS "memoryId",revision,updated_by AS "updatedBy" FROM frame ORDER BY host`
