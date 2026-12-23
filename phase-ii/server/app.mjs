@@ -86,7 +86,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
       const requestOrigin = req.headers.origin
       if (requestOrigin && requestOrigin !== origin && requestOrigin !== `http://${host}` && requestOrigin !== `https://${host}`) throw bad(403, 'Origin denied')
     }
-    if (req.url === '/api/login') return
+    if (req.url.split('?')[0] === '/api/login') return
     req.identity = await auth(req.cookies.olu_session)
     if (!req.identity) throw bad(401, 'Please sign in')
     if (req.method !== 'GET' && req.headers['x-olu-csrf'] !== '1') throw bad(403, 'CSRF protection')

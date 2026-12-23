@@ -18,10 +18,15 @@ async function app() {
 }
 
 function requestUrl(req) {
-  const path = req.query?.path
   const search = req.url?.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''
-  if (Array.isArray(path) && path.length) return `/api/${path.join('/')}${search}`
-  if (typeof path === 'string' && path) return `/api/${path}${search}`
+  const original = [req.headers['x-forwarded-uri'], req.headers['x-invoke-path'], req.url]
+    .map(value => String(value || '').split('?')[0])
+    .find(value => /^\/api\/(?!\[\.\.\.path\])/.test(value))
+  if (original) return original + search
+  const raw = req.query?.path
+  const parts = (Array.isArray(raw) ? raw : String(raw || '').split('/')).filter(Boolean)
+  const trimmed = parts[0] === 'api' ? parts.slice(1) : parts
+  if (trimmed.length) return `/api/${trimmed.join('/')}${search}`
   const url = req.url || '/api'
   return url.startsWith('/api') ? url : `/api${url.startsWith('/') ? url : `/${url}`}`
 }
