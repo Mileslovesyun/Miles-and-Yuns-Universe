@@ -26,15 +26,6 @@ function requestUrl(req) {
   return url.startsWith('/api') ? url : `/api${url.startsWith('/') ? url : `/${url}`}`
 }
 
-async function readBody(req) {
-  if (req.body !== undefined) return req.body
-  if (!req || typeof req[Symbol.asyncIterator] !== 'function') return undefined
-  const chunks = []
-  for await (const chunk of req) chunks.push(chunk)
-  if (!chunks.length) return undefined
-  return Buffer.concat(chunks.map(chunk => Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)))
-}
-
 function sendJson(res, status, body) {
   res.statusCode = status
   res.setHeader('content-type', 'application/json; charset=utf-8')
@@ -51,21 +42,15 @@ function publicError(error) {
 export default async function handler(req, res) {
   try {
     const instance = await app()
-    const method = req.method || 'GET'
-    const payload = method === 'GET' || method === 'HEAD' ? undefined : await readBody(req)
-    const response = await instance.inject({
-      method,
-      url: requestUrl(req),
-      headers: req.headers,
-      payload,
+    req.url = requestUrl(req)
+    await new Promise((resolve, reject) => {
+      res.on('finish', resolve)
+      res.on('close', resolve)
+      res.on('error', reject)
+      instance.server.emit('request', req, res)
     })
-    res.statusCode = response.statusCode
-    for (const [key, value] of Object.entries(response.headers)) {
-      if (value !== undefined) res.setHeader(key, value)
-    }
-    res.end(response.rawPayload)
   } catch (error) {
     pending = null
-    sendJson(res, 500, { error: publicError(error) })
+    if (!res.headersSent) sendJson(res, 500, { error: publicError(error) })
   }
 }
