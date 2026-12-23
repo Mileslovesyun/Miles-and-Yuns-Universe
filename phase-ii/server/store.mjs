@@ -1,10 +1,10 @@
-import { PGlite } from '@electric-sql/pglite'
 import pg from 'pg'
 import { mkdir, readFile } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 
 async function localDatabaseUrl() {
   if (process.env.DATABASE_URL) return process.env.DATABASE_URL
+  if (process.env.VERCEL) return ''
   try {
     const text = await readFile(new URL('../.env', import.meta.url), 'utf8')
     const match = text.split(/\r?\n/).map(line => line.trim()).find(line => line.startsWith('DATABASE_URL='))
@@ -27,7 +27,12 @@ async function openPostgres(url) {
 export async function openStore(root) {
   await mkdir(root, { recursive: true })
   const url = await localDatabaseUrl()
-  if (url && (process.env.VERCEL || resolve(root) === resolve('.local-data'))) return openPostgres(url)
+  if (process.env.VERCEL) {
+    if (!url) throw new Error('DATABASE_URL is not set')
+    return openPostgres(url)
+  }
+  if (url && resolve(root) === resolve('.local-data')) return openPostgres(url)
+  const { PGlite } = await import('@electric-sql/pglite')
   const db = new PGlite(join(root, 'db'))
   await db.waitReady
   for (const file of ['001.sql', '002.sql']) {

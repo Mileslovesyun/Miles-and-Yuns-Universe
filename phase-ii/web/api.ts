@@ -19,7 +19,10 @@ export async function api<T>(path: string, method = 'GET', value?: unknown, sign
     headers: { ...(method !== 'GET' ? { 'X-OLU-CSRF': '1', 'Content-Type': 'application/json' } : {}) },
     body: method !== 'GET' ? JSON.stringify(value ?? {}) : undefined,
   })
-  const data = await response.json()
+  const text = await response.text()
+  let data: { error?: string } = {}
+  try { data = text ? JSON.parse(text) : {} }
+  catch { throw new Error(response.ok ? 'Server returned an unreadable response' : 'Server unavailable') }
   if (!response.ok) throw new Error(data.error || 'Request failed')
   return data as T
 }

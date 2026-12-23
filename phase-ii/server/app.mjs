@@ -6,7 +6,6 @@ import { resolve, join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { openStore } from './store.mjs'
 import { token, digest, verifyPassword, assertId } from './security.mjs'
-import sharp from 'sharp'
 import { zipSync, strToU8 } from 'fflate'
 import { attachWorld } from './world-live.mjs'
 import { castleFloors, frameHosts, meetingPoints } from './meeting-points.mjs'
@@ -19,6 +18,14 @@ const maxText = (value, limit, required = false) => {
   const text = plain(value)
   if (text.length > limit || (required && !text)) throw bad(400, 'Invalid text')
   return text
+}
+const imageTool = async () => (await import('sharp')).default
+const silentIo = {
+  close() {},
+  use() {},
+  on() {},
+  to() { return { disconnectSockets() {} } },
+  in() { return { async fetchSockets() { return [] } } },
 }
 
 export async function makeApp({ dataDir = resolve('.local-data'), origin = process.env.OLU_ORIGIN || 'http://127.0.0.1:5174' } = {}) {
@@ -40,7 +47,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
   const app = Fastify({ logger: false, bodyLimit: 15 * 1024 * 1024 })
   await app.register(cookie)
   const attempts = new Map()
-  const io = new SocketServer(app.server, { path: '/socket.io', cors: { origin, credentials: true } })
+  const io = process.env.VERCEL ? silentIo : new SocketServer(app.server, { path: '/socket.io', cors: { origin, credentials: true } })
   const auth = async value => {
     if (!value) return null
     const r = await db.query(
@@ -74,7 +81,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
   app.addHook('onRequest', async (req) => {
     const host = req.headers.host
     const publicHost = process.env.OLU_PUBLIC_HOST
-    if (!host || !( /^127\.0\.0\.1:\d+$/.test(host) || (publicHost && host === publicHost) || /\.vercel\.app$/.test(host) )) throw bad(403, 'Host denied')
+    if (!host || !( /^127\.0\.0\.1:\d+$/.test(host) || (publicHost && host === publicHost) || /\.vercel\.app(?::\d+)?$/.test(host) )) throw bad(403, 'Host denied')
     if (!req.url.startsWith('/api')) return
     if (req.method !== 'GET') {
       const requestOrigin = req.headers.origin
@@ -307,6 +314,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     let thumb
     if (photo) {
       try {
+        const sharp = await imageTool()
         const metadata = await sharp(bytes, { limitInputPixels: 24_000_000, failOn: 'error' }).metadata()
         if (!metadata.width || !metadata.height || !['jpeg', 'png', 'webp'].includes(metadata.format)) throw Error('Invalid image')
         thumb = await sharp(bytes, { limitInputPixels: 24_000_000 }).rotate().resize(640, 640, { fit: 'inside', withoutEnlargement: true })
