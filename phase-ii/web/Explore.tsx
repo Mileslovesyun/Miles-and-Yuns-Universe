@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { io, type Socket } from 'socket.io-client'
 
-const origin = 'http://127.0.0.1:4320'
+const localWorld = typeof location !== 'undefined' && location.hostname === '127.0.0.1'
+const origin = localWorld ? 'http://127.0.0.1:4320' : `${location.origin}/world`
+const messageOrigin = localWorld ? 'http://127.0.0.1:4320' : location.origin
 type Anchor = { id: string; label: string; slots: { x: number; y: number; z: number }[] }
 type Share = { id: string; status: string; anchorId: string; from: string; to: string } | null
 type Pose = { x: number; y: number; z: number; yaw: number; moving: boolean }
@@ -67,8 +69,8 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
     }
     Promise.all([load(person), load(partner)]).then(([mine, theirs]) => {
       if (controllerFetch.signal.aborted) return
-      if (mine) target?.postMessage(mine, origin, [mine])
-      if (theirs) target?.postMessage({ type: 'world:peer-model', bytes: theirs }, origin, [theirs])
+      if (mine) target?.postMessage(mine, messageOrigin, [mine])
+      if (theirs) target?.postMessage({ type: 'world:peer-model', bytes: theirs }, messageOrigin, [theirs])
     }).catch(() => {})
     return () => controllerFetch.abort()
   }, [person, partner, ready])
@@ -85,18 +87,18 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
     })
     connection.on('world.peer', (pose: Pose) => {
       setPeer(pose)
-      frame.current?.contentWindow?.postMessage({ type: 'world:peer', pose }, origin)
+      frame.current?.contentWindow?.postMessage({ type: 'world:peer', pose }, messageOrigin)
     })
     return () => { connection.emit('world.leaveShare'); connection.disconnect(); socket.current = null }
   }, [])
 
   useEffect(() => {
-    frame.current?.contentWindow?.postMessage({ type: 'world:peer', pose: share?.status === 'active' ? peer : null }, origin)
+    frame.current?.contentWindow?.postMessage({ type: 'world:peer', pose: share?.status === 'active' ? peer : null }, messageOrigin)
   }, [peer, share, ready])
 
   useEffect(() => {
     function receive(e: MessageEvent) {
-      if (e.origin !== origin || e.source !== frame.current?.contentWindow) return
+      if (e.origin !== messageOrigin || e.source !== frame.current?.contentWindow) return
       if (e.data === 'world:leave') leave()
       if (e.data === 'world:ready') setReady(true)
       if (e.data?.type === 'world:pose' && typeof e.data.pose === 'string') {
@@ -115,7 +117,7 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
   const invited = share?.status === 'invited'
   return <main className="exploration">
     <iframe ref={frame} key={String(garden)} title={zh ? '我们的世界' : 'Our World'}
-      src={`${origin}/play?interior${garden ? '&castle&walk=garden' : ''}`} allow="fullscreen"/>
+      src={`${origin}/${localWorld ? 'play' : 'play.html'}?interior${garden ? '&castle&walk=garden' : ''}`} allow="fullscreen"/>
     <div className="walk-actions">
       <button title={zh ? '离开世界' : 'Leave the world'} onClick={leave}><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
       <button title={garden ? (zh ? '回到村庄' : 'Village') : (zh ? '城堡花园' : 'Castle garden')} disabled={!ready}
@@ -123,7 +125,7 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
         <svg viewBox="0 0 24 24">{garden ? <path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/> : <path d="M3 21V6h3v3h3V6h1L12 2l2 4h1v3h3V6h3v15H3Zm6 0v-4a3 3 0 0 1 6 0v4"/>}</svg>
       </button>
       <button title={zh ? '显示设置' : 'Display settings'} disabled={!ready}
-        onClick={() => { frame.current?.focus(); frame.current?.contentWindow?.postMessage('world:settings', origin) }}>
+        onClick={() => { frame.current?.focus(); frame.current?.contentWindow?.postMessage('world:settings', messageOrigin) }}>
         <svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
       </button>
       <button title={zh ? '地图' : 'Map'} disabled={!ready} onClick={() => setMapOpen(value => !value)}>⌖</button>

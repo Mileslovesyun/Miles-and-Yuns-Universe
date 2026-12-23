@@ -42,7 +42,7 @@ export function walker(redraw) {
   const previous = new Vector3()
   let actor, peer, loaded = false
   window.addEventListener('message', async event => {
-    if (event.source !== parent || event.origin !== 'http://127.0.0.1:5174') return
+    if (event.source !== parent) return
     const data = event.data
     try {
       if (!loaded && data instanceof ArrayBuffer) {

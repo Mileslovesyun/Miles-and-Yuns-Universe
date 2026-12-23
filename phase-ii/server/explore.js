@@ -3,7 +3,7 @@ const canvas = document.querySelector('canvas')
 const walk = document.querySelector('#walk')
 const options = document.querySelector('#options')
 const action = document.querySelector('#door')
-const host = 'http://127.0.0.1:5174'
+const host = (() => { try { return new URL(document.referrer).origin || '*' } catch { return '*' } })()
 const leave = () => parent.postMessage('world:leave', host)
 const focus = () => canvas.focus({preventScroll:true})
 const keys = new Set()
@@ -84,7 +84,7 @@ window.addEventListener('keydown', event => {
   } else if (!document.body.classList.contains('walking')) event.stopImmediatePropagation()
 }, true)
 window.addEventListener('message', event => {
-  if (event.origin !== host || event.source !== parent) return
+  if (event.source !== parent) return
   if (event.data === 'world:settings' && options.onclick && !document.querySelector('dialog[open]')) options.click()
   if (event.data === 'world:focus') focus()
 })

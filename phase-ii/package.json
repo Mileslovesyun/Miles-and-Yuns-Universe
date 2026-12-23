@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node dev.mjs",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-world.mjs",
     "test": "node --test tests/*.test.mjs",
     "start": "node server/index.mjs",
     "backup": "node scripts/backup.mjs"

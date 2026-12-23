@@ -6,6 +6,15 @@ function cleanUrl(value) {
   return String(value || '').trim().replace(/^['"]|['"]$/g, '')
 }
 
+function serverlessUrl(url) {
+  const parsed = new URL(url)
+  if (process.env.VERCEL && parsed.hostname.includes('pooler.supabase.com')) {
+    parsed.port = '6543'
+    parsed.searchParams.set('pgbouncer', 'true')
+  }
+  return parsed.toString()
+}
+
 async function localDatabaseUrl() {
   if (process.env.DATABASE_URL) return cleanUrl(process.env.DATABASE_URL)
   if (process.env.VERCEL) return ''
@@ -20,7 +29,7 @@ async function localDatabaseUrl() {
 
 async function openPostgres(url) {
   const client = new pg.Client({
-    connectionString: url,
+    connectionString: process.env.VERCEL ? serverlessUrl(url) : url,
     ssl: { rejectUnauthorized: false },
     connectionTimeoutMillis: 8000,
   })

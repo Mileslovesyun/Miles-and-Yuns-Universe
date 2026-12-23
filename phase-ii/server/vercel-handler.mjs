@@ -1,20 +1,9 @@
 import { makeApp } from './app.mjs'
 
-let pending
-
 function origin() {
   if (process.env.OLU_ORIGIN) return process.env.OLU_ORIGIN
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
   return 'http://127.0.0.1:5174'
-}
-
-async function app() {
-  if (!pending) {
-    pending = makeApp({ dataDir: '/tmp/olu', origin: origin() }).then(instance => instance.app)
-  }
-  const instance = await pending
-  await instance.ready()
-  return instance
 }
 
 function requestUrl(req) {
@@ -45,17 +34,20 @@ function publicError(error) {
 }
 
 export default async function handler(req, res) {
+  let instance
   try {
-    const instance = await app()
+    instance = await makeApp({ dataDir: '/tmp/olu', origin: origin() })
+    await instance.app.ready()
     req.url = requestUrl(req)
     await new Promise((resolve, reject) => {
       res.on('finish', resolve)
       res.on('close', resolve)
       res.on('error', reject)
-      instance.server.emit('request', req, res)
+      instance.app.server.emit('request', req, res)
     })
   } catch (error) {
-    pending = null
     if (!res.headersSent) sendJson(res, 500, { error: publicError(error) })
+  } finally {
+    await instance?.db.close().catch(() => {})
   }
 }
