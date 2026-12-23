@@ -8,6 +8,7 @@ import { openStore } from './store.mjs'
 import { token, digest, verifyPassword, assertId } from './security.mjs'
 import { zipSync, strToU8 } from 'fflate'
 import { castleFloors, frameHosts, meetingPoints } from './meeting-points.mjs'
+import { answerWorld, inviteWorld, joinWorld, leaveWorld, poseWorld, takeWorld, worldSnapshot } from './world-http.mjs'
 
 const bad = (statusCode, message) => Object.assign(new Error(message), { statusCode })
 const other = person => person === 'miles' ? 'yun' : 'miles'
@@ -176,9 +177,11 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
   app.get('/api/characters/:id', async (req, reply) => {
     const id = req.params.id
     if (['yun-block', 'miles-block'].includes(id)) {
-      const bytes = await readFile(join(dataDir, 'characters', `${id}.glb`)).catch(() => null)
+      const local = await readFile(join(dataDir, 'characters', `${id}.glb`)).catch(() => null)
+      const stored = local ? null : await db.query('SELECT bytes FROM character_asset WHERE id=$1', [id])
+      const bytes = local || stored?.rows[0]?.bytes
       if (!bytes) throw bad(404, 'Scale study unavailable')
-      return reply.header('Cache-Control', 'private, no-store').type('model/gltf-binary').send(bytes)
+      return reply.header('Cache-Control', 'private, no-store').type('model/gltf-binary').send(Buffer.from(bytes))
     }
     if (!['miles', 'yun', 'pair'].includes(id)) throw bad(404, 'Unknown character')
     const bytes = await readFile(join(dataDir, 'characters', `${id}.webp`)).catch(() => null)
@@ -380,6 +383,13 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     return reply.send(blob)
   })
   app.get('/api/world/map', async () => ({ anchors: meetingPoints, floors: castleFloors, hosts: frameHosts }))
+  app.get('/api/world/live', async req => worldSnapshot(db, req.identity))
+  app.post('/api/world/join', async req => joinWorld(db, req.identity))
+  app.post('/api/world/takeover', async req => takeWorld(db, req.identity))
+  app.post('/api/world/invite', async req => inviteWorld(db, req.identity, req.body?.anchorId))
+  app.post('/api/world/answer', async req => answerWorld(db, req.identity, !!req.body?.accept))
+  app.post('/api/world/leave', async req => leaveWorld(db, req.identity))
+  app.post('/api/world/pose', async req => poseWorld(db, req.identity, req.body || {}))
   app.get('/api/frames', async () => {
     const rows = (await db.query(
       `SELECT host,memory_id AS "memoryId",revision,updated_by AS "updatedBy" FROM frame ORDER BY host`

@@ -5,6 +5,10 @@ let walk
 
 export async function loadWalk() {
   if (walk) return walk
+  try {
+    walk = await import('./walk-clear.mjs')
+    return walk
+  } catch {}
   const { build } = await import('vite')
   const input = path('../../src/navigation/walk.ts')
   const result = await build({

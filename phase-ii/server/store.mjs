@@ -52,7 +52,7 @@ export async function openStore(root) {
   const { PGlite } = await import('@electric-sql/pglite')
   const db = new PGlite(join(root, 'db'))
   await db.waitReady
-  for (const file of ['001.sql', '002.sql']) {
+  for (const file of ['001.sql', '002.sql', '003.sql']) {
     await db.exec(await readFile(new URL(`./migrations/${file}`, import.meta.url), 'utf8'))
   }
   return db

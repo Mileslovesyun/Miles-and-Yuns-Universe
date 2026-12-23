@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { io, type Socket } from 'socket.io-client'
+import { api } from './api'
 
 const localWorld = typeof location !== 'undefined' && location.hostname === '127.0.0.1'
 const origin = localWorld ? 'http://127.0.0.1:4320' : `${location.origin}/world`
@@ -75,16 +76,27 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
     return () => controllerFetch.abort()
   }, [person, partner, ready])
 
+  const applyState = (state: { share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }) => {
+    setShare(state.share)
+    setAnchors(state.anchors || [])
+    if (state.you !== undefined) setController(state.you)
+    setPeer(state.share?.status === 'active' ? state.peer : null)
+  }
+  const sendWorld = (path: string, body: Record<string, unknown> = {}) =>
+    api<{ share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }>(path, 'POST', body).then(applyState).catch(() => {})
+
   useEffect(() => {
+    if (!localWorld) {
+      let stop = false
+      const pull = () => api<{ share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }>('world/live').then(state => { if (!stop) applyState(state) }).catch(() => {})
+      sendWorld('world/join')
+      const timer = setInterval(pull, 120)
+      return () => { stop = true; clearInterval(timer); void api('world/leave', 'POST', {}).catch(() => {}) }
+    }
     const connection = io({ transports: ['websocket', 'polling'], withCredentials: true })
     socket.current = connection
     connection.on('connect', () => connection.emit('world.join'))
-    connection.on('world.state', (state: { share: Share; anchors: Anchor[]; controller: string | null; you?: boolean; peer: Pose | null }) => {
-      setShare(state.share)
-      setAnchors(state.anchors || [])
-      if (state.you !== undefined) setController(state.you)
-      setPeer(state.share?.status === 'active' ? state.peer : null)
-    })
+    connection.on('world.state', applyState)
     connection.on('world.peer', (pose: Pose) => {
       setPeer(pose)
       frame.current?.contentWindow?.postMessage({ type: 'world:peer', pose }, messageOrigin)
@@ -105,7 +117,10 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
         const [x, y, z, yaw, moving] = e.data.pose.split(',').map(Number)
         const pose = { x, y, z, yaw, moving: !!moving }
         setSelf(pose)
-        if (controller) socket.current?.emit('world.pose', pose)
+        if (controller) {
+          if (localWorld) socket.current?.emit('world.pose', pose)
+          else void api('world/pose', 'POST', pose).catch(() => {})
+        }
       }
     }
     function escape(e: KeyboardEvent) { if (e.key === 'Escape') leave() }
@@ -131,19 +146,19 @@ export default function Explore({leave, zh, person}: {leave: () => void; zh: boo
       <button title={zh ? '地图' : 'Map'} disabled={!ready} onClick={() => setMapOpen(value => !value)}>⌖</button>
     </div>
     <div className="world-panel">
-      {!controller && <button onClick={() => socket.current?.emit('world.takeover')}>{zh ? '在此设备继续行走' : 'Walk from this tab'}</button>}
+      {!controller && <button onClick={() => localWorld ? socket.current?.emit('world.takeover') : void sendWorld('world/takeover')}>{zh ? '在此设备继续行走' : 'Walk from this tab'}</button>}
       {!share && <label>{zh ? '邀请同行' : 'Invite to walk'}
-        <select defaultValue="" onChange={e => { if (e.target.value) socket.current?.emit('world.invite', { anchorId: e.target.value }); e.target.value = '' }}>
+        <select defaultValue="" onChange={e => { if (e.target.value) { if (localWorld) socket.current?.emit('world.invite', { anchorId: e.target.value }); else void sendWorld('world/invite', { anchorId: e.target.value }) } e.target.value = '' }}>
           <option value="">{zh ? '选择见面地点' : 'Choose a meeting point'}</option>
           {anchors.map(anchor => <option key={anchor.id} value={anchor.id}>{anchor.label}</option>)}
         </select></label>}
       {invited && share?.to === person && <div>
         <p>{zh ? '对方邀请你一起走。' : 'You are invited to walk together.'}</p>
-        <button onClick={() => socket.current?.emit('world.answer', { accept: true })}>{zh ? '接受' : 'Accept'}</button>
-        <button onClick={() => socket.current?.emit('world.answer', { accept: false })}>{zh ? '先不了' : 'Not now'}</button>
+        <button onClick={() => localWorld ? socket.current?.emit('world.answer', { accept: true }) : void sendWorld('world/answer', { accept: true })}>{zh ? '接受' : 'Accept'}</button>
+        <button onClick={() => localWorld ? socket.current?.emit('world.answer', { accept: false }) : void sendWorld('world/answer', { accept: false })}>{zh ? '先不了' : 'Not now'}</button>
       </div>}
       {invited && share?.from === person && <p>{zh ? '等待对方回应。独自位置不会显示。' : 'Waiting for a reply. Solo location stays private.'}</p>}
-      {share?.status === 'active' && <button onClick={() => socket.current?.emit('world.leaveShare')}>{zh ? '结束同行' : 'End shared walk'}</button>}
+      {share?.status === 'active' && <button onClick={() => localWorld ? socket.current?.emit('world.leaveShare') : void sendWorld('world/leave')}>{zh ? '结束同行' : 'End shared walk'}</button>}
       {share?.status === 'active' && peer && self && <button onClick={() => setMapOpen(true)}>{zh ? '寻找对方' : 'Find partner'}</button>}
     </div>
     {mapOpen && <aside className="world-map" aria-label={zh ? '地图' : 'Map'}>
