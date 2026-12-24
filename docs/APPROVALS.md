@@ -46,3 +46,5 @@ Historic Moonpine Gates A–F remain closed and unchanged.
 23 December 2026 · Owner passed the eight local II-D checks and the smoothed partner walk. Gate II-D remains open.
 
 23 December 2026 · Owner left Gate II-D open and asked to return later. Next work is Chat and Memories. Owner asked to connect the database to a free Supabase project now, and to deploy on Vercel later for v1. This differs from the earlier hosting plan.
+
+24 December 2026 - Owner reopened the modeling process for Yun and Miles only. The current characters (BLOCK-03 with WALK-01) are frozen as Character V1 and must stay restorable. No gate is approved by this. V2 replaces the models in use only after owner approval.

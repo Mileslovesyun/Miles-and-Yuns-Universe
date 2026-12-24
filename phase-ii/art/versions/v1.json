@@ -1,0 +1,125 @@
+{
+  "version": "v1",
+  "frozenAt": "2026-12-24T00:11:06.979Z",
+  "gitTag": "characters-v1",
+  "runtime": {
+    "miles-block": "miles-block.glb",
+    "yun-block": "yun-block.glb"
+  },
+  "files": [
+    {
+      "name": "miles-block.glb",
+      "bytes": 2254860,
+      "sha256": "06661db6603f4c4130ca06f2fd932001641c937c0c470be5ea06b953f4030a12"
+    },
+    {
+      "name": "yun-block.glb",
+      "bytes": 2354216,
+      "sha256": "cb2443f3f9f3640fcd11801268ad4e083d19292ed150a23c1b77bbb02a0697e3"
+    },
+    {
+      "name": "miles-block.blend",
+      "bytes": 4144820,
+      "sha256": "424e5109300b506d5b57f081a5f3f856ebde1211bad076b1291ce9dc44f0490f"
+    },
+    {
+      "name": "yun-block.blend",
+      "bytes": 4144820,
+      "sha256": "b84a16c5f5eeb03da2116cf40b27ea62ce57329a87c6b0c15ec73ec0b69566db"
+    },
+    {
+      "name": "pair-block.blend",
+      "bytes": 4188108,
+      "sha256": "a72e55abb84513571bf0e9a5f128bc71f4935f680038e05953dc7165efbe7188"
+    },
+    {
+      "name": "miles-block-03.glb",
+      "bytes": 2254860,
+      "sha256": "06661db6603f4c4130ca06f2fd932001641c937c0c470be5ea06b953f4030a12"
+    },
+    {
+      "name": "yun-block-03.glb",
+      "bytes": 2354216,
+      "sha256": "cb2443f3f9f3640fcd11801268ad4e083d19292ed150a23c1b77bbb02a0697e3"
+    },
+    {
+      "name": "miles-block-03.blend",
+      "bytes": 4144820,
+      "sha256": "424e5109300b506d5b57f081a5f3f856ebde1211bad076b1291ce9dc44f0490f"
+    },
+    {
+      "name": "yun-block-03.blend",
+      "bytes": 4144820,
+      "sha256": "b84a16c5f5eeb03da2116cf40b27ea62ce57329a87c6b0c15ec73ec0b69566db"
+    },
+    {
+      "name": "miles.webp",
+      "bytes": 11976,
+      "sha256": "f8a82f402648890a03b17eeb42dbb6f3d2d0efad0d1dacb3c39b1e8f69bfa9be"
+    },
+    {
+      "name": "yun.webp",
+      "bytes": 14482,
+      "sha256": "2500aeab92e03a3a5e94ad90998c0727fbab73a20f42eb7f3ab17a2564bcbd9d"
+    },
+    {
+      "name": "pair.webp",
+      "bytes": 105430,
+      "sha256": "b8e6bb26efcd1f302e9d5b760b1c3caa56cadec5c13b556dadddc6e3119240be"
+    },
+    {
+      "name": "maps/denim.png",
+      "bytes": 9687,
+      "sha256": "6cc661ea255eba9581894df086cad72410e31f1494519f06844b48ea64ddd230"
+    },
+    {
+      "name": "maps/dress.png",
+      "bytes": 5768,
+      "sha256": "45394a160f0b3d7b0dc69b83a4ff68664abb41dce68da479b3821bd8de25b4ed"
+    },
+    {
+      "name": "maps/leather-brown.png",
+      "bytes": 159615,
+      "sha256": "5571d4e886e04b455d751bfe986be4dda05cf95b29f0c25b60ecce1dd4a4f6af"
+    },
+    {
+      "name": "maps/leather-red.png",
+      "bytes": 166896,
+      "sha256": "c9fc6b40ede66840a919a1dfa7241b2c8e0f16d018fa2d48069230b7a2952319"
+    },
+    {
+      "name": "maps/miles-hair.png",
+      "bytes": 8387,
+      "sha256": "836b17c58d9e3c9ca6dc2fedf28640f85c9df17b5ddcc8568e113450eb6d804f"
+    },
+    {
+      "name": "maps/shirt.png",
+      "bytes": 7848,
+      "sha256": "a946d0d3f6d0e60f5311e209fed25e54cbd05441b9521f30ab2f70a02c8b14de"
+    },
+    {
+      "name": "maps/skin.png",
+      "bytes": 203490,
+      "sha256": "0511d8567e070c154e4647c4c90f06f46927fcc79f623f2755619f9febfe3b76"
+    },
+    {
+      "name": "maps/yun-hair.png",
+      "bytes": 277329,
+      "sha256": "eac2c1ba1c98594c325aa27d773f79b27d80155585ebad07c65f888678c0c6ac"
+    }
+  ],
+  "sources": [
+    {
+      "name": "art/scripts/characters.py",
+      "sha256": "91b218bb320a9767cda6accfda5e6b8ac74a1d56574f44665043c56cb7effbce"
+    },
+    {
+      "name": "art/scripts/deformation.py",
+      "sha256": "c795a8a3cc0fabe816a10d3f841805a0955077f78e8ea2f7b13c8e4ca1e766a0"
+    },
+    {
+      "name": "server/walker.js",
+      "sha256": "186c8cf7033b99b590897482e6ae60cc376cf00e044076da0fa300ba70ad7ed0"
+    }
+  ]
+}

@@ -285,3 +285,4 @@ On 23 December 2026 the owner approved that illustration as the current characte
 - **MAP-01** — simple bird’s-eye of the existing village and castle route. Solo shows only the signed-in person. Shared walk shows Miles and Yun at their current locations. No remodeled floors.
 - **MUSEUM-01** — revisioned frames bound to existing gallery insert IDs. Castle meshes unchanged.
 - **WRITE-01** — pair-only diaries, sealed letters and capsules. No administrator access.
+- **CHARACTER-V1** - frozen 24 December 2026: YUN-BLOCK-03, MILES-BLOCK-03, PAIR-BLOCK-03 and WALK-01. Hashes in `phase-ii/art/versions/v1.json`; private copies in `.local-data/characters/versions/v1/` and Supabase `character_asset` `v1/<file>`; code at git tag `characters-v1`. Way back: `docs/phase-ii-production/CHARACTERS.md`. Never overwritten; V2 work uses separate files and entries.

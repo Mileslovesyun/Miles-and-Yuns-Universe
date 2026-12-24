@@ -1,5 +1,7 @@
 # Phase II — Release 1 local implementation
 
+24 December 2026 · Owner reopened character modeling for Yun and Miles. Character V1 (BLOCK-03 with WALK-01) is frozen; way back and evidence in `CHARACTERS.md`. V2 direction awaits the owner. The live site on Vercel and Supabase still serves V1. Two-device shared walk on the live site is NOT VERIFIED.
+
 23 December 2026 · Local API now uses the free Supabase project through the session pooler. Direct database host is IPv6-only on this network. Existing synthetic Chat and Memories rows were copied. Tests remain on isolated PGlite. Media files stay on local disk.
 
 23 December 2026 · Partner walk smoothing: pose reports every 50 ms, immediate peer handoff, and 80 ms interpolation. Pair browser still shows both characters. Owner visual smoothness recheck pending.
