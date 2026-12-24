@@ -7,6 +7,8 @@ import { randomUUID } from 'node:crypto'
 import { openStore } from './store.mjs'
 import { token, digest, verifyPassword, assertId } from './security.mjs'
 import { zipSync, strToU8 } from 'fflate'
+import * as webpush from 'web-push'
+
 import { castleFloors, frameHosts, meetingPoints } from './meeting-points.mjs'
 import { answerWorld, inviteWorld, joinWorld, leaveShareWorld, leaveWorld, poseWorld, takeWorld, touchWorld } from './world-http.mjs'
 
@@ -64,6 +66,32 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     }
   }
   const notify = (person, kind) => void emitAuthorized(person, 'changed', { kind }).catch(() => {})
+  async function vapidKeys() {
+    if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
+      return { publicKey: process.env.VAPID_PUBLIC_KEY, privateKey: process.env.VAPID_PRIVATE_KEY }
+    }
+    if (process.env.VERCEL) return null
+    const path = join(dataDir, 'vapid.json')
+    try { return JSON.parse(await readFile(path, 'utf8')) }
+    catch {
+      const keys = webpush.generateVAPIDKeys()
+      await writeFile(path, JSON.stringify(keys), { flag: 'wx' }).catch(() => {})
+      try { return JSON.parse(await readFile(path, 'utf8')) } catch { return keys }
+    }
+  }
+  async function pushTo(person, payload) {
+    const keys = await vapidKeys()
+    if (!keys) return
+    webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:miles@our-little-universe.local', keys.publicKey, keys.privateKey)
+    const rows = (await db.query('SELECT id,endpoint,p256dh,auth FROM push_subscription WHERE person=$1', [person])).rows
+    await Promise.all(rows.map(async row => {
+      try {
+        await webpush.sendNotification({ endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } }, JSON.stringify(payload), { TTL: 86400, urgency: 'high' })
+      } catch (error) {
+        if (error?.statusCode === 404 || error?.statusCode === 410) await db.query('DELETE FROM push_subscription WHERE id=$1', [row.id])
+      }
+    }))
+  }
   const output = m => ({
     seq: Number(m.seq), id: m.id, sender: m.sender, kind: m.kind, body: m.deleted_at ? '' : m.body,
     replyTo: m.reply_to ? Number(m.reply_to) : null, mediaId: m.deleted_at ? null : m.media_id,
@@ -189,6 +217,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     return reply.header('Cache-Control', 'private, no-store').type('image/webp').send(bytes)
   })
   app.post('/api/logout', async (req, reply) => {
+    await db.query('DELETE FROM push_subscription WHERE device_id=$1', [req.identity.device_id])
     await db.query('UPDATE session SET revoked_at=now() WHERE digest=$1', [digest(req.cookies.olu_session)])
     io.to(`person:${req.identity.person}`).disconnectSockets(true)
     reply.clearCookie('olu_session', { path: '/' })
@@ -201,6 +230,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     const id = assertId(req.params.id)
     const result = await db.query('UPDATE device SET revoked_at=now() WHERE id=$1 AND person=$2 AND revoked_at IS NULL RETURNING id', [id, req.identity.person])
     if (!result.rows.length) throw bad(404, 'Device unavailable')
+    await db.query('DELETE FROM push_subscription WHERE device_id=$1', [id])
     await db.query('UPDATE session SET revoked_at=now() WHERE device_id=$1', [id])
     if (id === req.identity.device_id) reply.clearCookie('olu_session', { path: '/' })
     io.to(`person:${req.identity.person}`).disconnectSockets(true)
@@ -228,6 +258,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     const message = await sendMessage(req.identity.person, req.body || {})
     notify(other(req.identity.person), 'messages')
     notify(req.identity.person, 'messages')
+    await pushTo(other(req.identity.person), { title: 'Our Little Universe', body: `${req.identity.person === 'miles' ? 'Miles' : 'Yun'} sent a message`, url: '/#chat' })
     return message
   })
   app.patch('/api/messages/:seq', async req => {
@@ -295,21 +326,98 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
   app.get('/api/alerts', async req => (await db.query(
     'SELECT id,kind,ref,created_at AS "createdAt" FROM alert_outbox WHERE person=$1 ORDER BY created_at DESC LIMIT 50', [req.identity.person]
   )).rows)
+  app.get('/api/profile', async () => {
+    const rows = (await db.query('SELECT person, media_id AS "mediaId" FROM profile_photo')).rows
+    return { miles: rows.find(row => row.person === 'miles')?.mediaId || null, yun: rows.find(row => row.person === 'yun')?.mediaId || null }
+  })
+  app.post('/api/profile/photo', async req => {
+    const mediaId = req.body?.mediaId ? assertId(req.body.mediaId) : null
+    if (!mediaId) {
+      await db.query('DELETE FROM profile_photo WHERE person=$1', [req.identity.person])
+      notify(other(req.identity.person), 'profile')
+      return { mediaId: null }
+    }
+    const media = await db.query('SELECT mime FROM media WHERE id=$1 AND owner=$2', [mediaId, req.identity.person])
+    if (!media.rows.length || !media.rows[0].mime.startsWith('image/')) throw bad(404, 'Photo unavailable')
+    await db.query(
+      `INSERT INTO profile_photo(person, media_id, updated_at) VALUES($1,$2,now())
+       ON CONFLICT (person) DO UPDATE SET media_id=$2, updated_at=now()`,
+      [req.identity.person, mediaId]
+    )
+    notify(other(req.identity.person), 'profile')
+    return { mediaId }
+  })
+  app.get('/api/push/key', async () => {
+    const keys = await vapidKeys()
+    return { publicKey: keys?.publicKey || null }
+  })
+  app.post('/api/push/subscribe', async req => {
+    const endpoint = maxText(req.body?.endpoint, 500, true)
+    const p256dh = maxText(req.body?.keys?.p256dh, 200, true)
+    const auth = maxText(req.body?.keys?.auth, 200, true)
+    if (!/^https:\/\//.test(endpoint)) throw bad(400, 'Invalid subscription')
+    await db.query(
+      `INSERT INTO push_subscription(id,person,device_id,endpoint,p256dh,auth)
+       VALUES($1,$2,$3,$4,$5,$6)
+       ON CONFLICT (endpoint) DO UPDATE SET person=$2, device_id=$3, p256dh=$5, auth=$6`,
+      [randomUUID(), req.identity.person, req.identity.device_id, endpoint, p256dh, auth]
+    )
+    return { ok: true }
+  })
+  app.post('/api/push/unsubscribe', async req => {
+    const endpoint = maxText(req.body?.endpoint, 500, true)
+    await db.query('DELETE FROM push_subscription WHERE person=$1 AND endpoint=$2', [req.identity.person, endpoint])
+    return { ok: true }
+  })
   const mediaFile = (id, variant = '') => join(dataDir, 'media', id + variant)
-  app.post('/api/media', async req => {
-    const { name, mime, data, uploadKey: candidateKey } = req.body || {}
-    const uploadKey = candidateKey == null ? null : assertId(candidateKey)
-    const filename = maxText(name, 120, true), type = maxText(mime, 80, true)
+  const asBuffer = value => Buffer.isBuffer(value) ? value : Buffer.from(value)
+  const decodeUpload = data => {
     if (typeof data !== 'string' || data.length > 12 * 1024 * 1024 || !/^[A-Za-z0-9+/]*={0,2}$/.test(data)) throw bad(413, 'Upload exceeds local limit')
-    const bytes = Buffer.from(data, 'base64')
+    return Buffer.from(data, 'base64')
+  }
+  const sniffType = (bytes, mime) => {
+    if (['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'audio/webm'].includes(mime)) return mime
+    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg'
+    if (bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'image/png'
+    if (bytes.subarray(0, 4).toString('ascii') === 'RIFF' && bytes.subarray(8, 12).toString('ascii') === 'WEBP') return 'image/webp'
+    if (bytes.length >= 8 && bytes.toString('ascii', 4, 8) === 'ftyp') return 'video/mp4'
+    if (bytes.subarray(0, 4).toString('hex') === '1a45dfa3') return 'audio/webm'
+    return mime
+  }
+  async function readMediaBytes(id, preview) {
+    const stored = await db.query('SELECT original, preview FROM media_blob WHERE id=$1', [id])
+    if (stored.rows[0]) {
+      const row = stored.rows[0]
+      return asBuffer(preview && row.preview ? row.preview : row.original)
+    }
+    return readFile(mediaFile(id, preview ? '.webp' : ''))
+  }
+  async function writeMediaBytes(id, bytes, thumb) {
+    await db.query(
+      `INSERT INTO media_blob(id, original, preview) VALUES($1,$2,$3)
+       ON CONFLICT (id) DO UPDATE SET original=EXCLUDED.original, preview=EXCLUDED.preview`,
+      [id, bytes, thumb || null]
+    )
+    try {
+      const temp = mediaFile(id, '.pending')
+      await writeFile(temp, bytes, { flag: 'wx' })
+      if (thumb) await writeFile(mediaFile(id, '.webp'), thumb, { flag: 'wx' })
+      await rename(temp, mediaFile(id))
+    } catch {
+      await rm(mediaFile(id, '.pending'), { force: true }).catch(() => {})
+    }
+  }
+  async function acceptUpload(person, { name, mime, bytes, uploadKey }) {
+    const filename = maxText(name, 120, true)
+    const type = sniffType(bytes, maxText(mime, 80) || '')
     if (bytes.length < 8 || bytes.length > 8 * 1024 * 1024) throw bad(413, 'Upload exceeds local limit')
     const photo = ['image/jpeg', 'image/png', 'image/webp'].includes(type)
-    const video = type === 'video/mp4' && bytes.toString('ascii', 4, 8) === 'ftyp'
+    const video = ['video/mp4', 'video/quicktime'].includes(type) && bytes.toString('ascii', 4, 8) === 'ftyp'
     const voice = type === 'audio/webm' && bytes.subarray(0, 4).toString('hex') === '1a45dfa3'
     if (!photo && !video && !voice) throw bad(415, 'Unsupported or unsafe format')
     const bytesDigest = digest(bytes)
     if (uploadKey) {
-      const old = await db.query('SELECT id,name,mime,bytes,digest FROM media WHERE owner=$1 AND upload_key=$2', [req.identity.person, uploadKey])
+      const old = await db.query('SELECT id,name,mime,bytes,digest FROM media WHERE owner=$1 AND upload_key=$2', [person, uploadKey])
       if (old.rows.length) {
         const m = old.rows[0]
         if (m.digest !== bytesDigest || m.mime !== type) throw bad(409, 'Upload key reused for different content')
@@ -326,36 +434,74 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
           .toFormat('webp', { quality: 75 }).toBuffer()
       } catch { throw bad(415, 'Could not validate image') }
     }
-    // Video/audio containers are header checked only in this local synthetic build; no malware/transcode certification.
-    const id = randomUUID(), temp = mediaFile(id, '.pending')
-    await writeFile(temp, bytes, { flag: 'wx' })
+    const id = randomUUID()
     try {
-      if (thumb) await writeFile(mediaFile(id, '.webp'), thumb, { flag: 'wx' })
-      // Publish file before metadata: a committed row may never reference a pending path.
-      await rename(temp, mediaFile(id))
       const inserted = await db.query(
         `INSERT INTO media(id,owner,name,mime,bytes,digest,thumbnail,upload_key)
          VALUES($1,$2,$3,$4,$5,$6,$7,$8)
          ON CONFLICT (owner,upload_key) WHERE upload_key IS NOT NULL DO NOTHING RETURNING id`,
-        [id, req.identity.person, filename, type, bytes.length, bytesDigest, !!thumb, uploadKey]
+        [id, person, filename, type, bytes.length, bytesDigest, !!thumb, uploadKey]
       )
       if (!inserted.rows.length) {
-        await rm(mediaFile(id), { force: true }); await rm(mediaFile(id, '.webp'), { force: true })
-        const existing = await db.query('SELECT id,name,mime,bytes,digest FROM media WHERE owner=$1 AND upload_key=$2', [req.identity.person, uploadKey])
+        const existing = await db.query('SELECT id,name,mime,bytes,digest FROM media WHERE owner=$1 AND upload_key=$2', [person, uploadKey])
         if (!existing.rows.length || existing.rows[0].digest !== bytesDigest || existing.rows[0].mime !== type) throw bad(409, 'Upload key conflict')
         const m = existing.rows[0]
         return { id: m.id, name: m.name, mime: m.mime, bytes: m.bytes }
       }
+      await writeMediaBytes(id, bytes, thumb)
     } catch (error) {
-      await rm(temp, { force: true }); await rm(mediaFile(id), { force: true }); await rm(mediaFile(id, '.webp'), { force: true })
+      await db.query('DELETE FROM media_blob WHERE id=$1', [id]).catch(() => {})
+      await db.query('DELETE FROM media WHERE id=$1', [id]).catch(() => {})
+      await rm(mediaFile(id, '.pending'), { force: true }); await rm(mediaFile(id), { force: true }); await rm(mediaFile(id, '.webp'), { force: true })
       throw error
     }
     return { id, name: filename, mime: type, bytes: bytes.length }
+  }
+  app.post('/api/media', async req => {
+    const { name, mime, data, uploadKey: candidateKey } = req.body || {}
+    const uploadKey = candidateKey == null ? null : assertId(candidateKey)
+    return acceptUpload(req.identity.person, { name, mime, bytes: decodeUpload(data), uploadKey })
+  })
+  app.post('/api/media/parts', async req => {
+    const { name, mime, data, uploadKey: candidateKey, index, total, bytes: expected } = req.body || {}
+    const uploadKey = assertId(candidateKey)
+    maxText(name, 120, true); maxText(mime, 80)
+    const part = integer(index), count = integer(total), size = integer(expected)
+    if (count < 1 || count > 32 || part >= count || size < 8 || size > 8 * 1024 * 1024) throw bad(400, 'Invalid upload part')
+    const chunk = decodeUpload(data)
+    if (chunk.length < 1 || chunk.length > 512 * 1024) throw bad(413, 'Upload exceeds local limit')
+    await db.query(
+      `INSERT INTO media_part(owner, upload_key, part, bytes) VALUES($1,$2,$3,$4)
+       ON CONFLICT (owner, upload_key, part) DO UPDATE SET bytes=EXCLUDED.bytes`,
+      [req.identity.person, uploadKey, part, chunk]
+    )
+    return { ok: true, index: part, total: count }
+  })
+  app.post('/api/media/complete', async req => {
+    const { name, mime, uploadKey: candidateKey, total, bytes: expected } = req.body || {}
+    const uploadKey = assertId(candidateKey)
+    const count = integer(total), size = integer(expected)
+    if (count < 1 || count > 32 || size < 8 || size > 8 * 1024 * 1024) throw bad(400, 'Invalid upload')
+    const old = await db.query('SELECT id,name,mime,bytes,digest FROM media WHERE owner=$1 AND upload_key=$2', [req.identity.person, uploadKey])
+    if (old.rows.length) {
+      await db.query('DELETE FROM media_part WHERE owner=$1 AND upload_key=$2', [req.identity.person, uploadKey])
+      const m = old.rows[0]
+      if (Number(m.bytes) !== size) throw bad(409, 'Upload key reused for different content')
+      return { id: m.id, name: m.name, mime: m.mime, bytes: m.bytes }
+    }
+    const parts = await db.query('SELECT part, bytes FROM media_part WHERE owner=$1 AND upload_key=$2 ORDER BY part', [req.identity.person, uploadKey])
+    if (parts.rows.length !== count || parts.rows.some((row, index) => Number(row.part) !== index)) throw bad(400, 'Upload is incomplete')
+    const bytes = Buffer.concat(parts.rows.map(row => asBuffer(row.bytes)))
+    if (bytes.length !== size) throw bad(400, 'Upload size mismatch')
+    const saved = await acceptUpload(req.identity.person, { name, mime, bytes, uploadKey })
+    await db.query('DELETE FROM media_part WHERE owner=$1 AND upload_key=$2', [req.identity.person, uploadKey])
+    return saved
   })
   async function allowedMedia(identity, id) {
     const r = await db.query(`SELECT m.* FROM media m WHERE m.id=$1 AND
       (m.owner=$2 OR EXISTS(SELECT 1 FROM message c WHERE c.media_id=m.id AND c.deleted_at IS NULL)
-       OR EXISTS(SELECT 1 FROM memory x WHERE x.media_id=m.id))`, [assertId(id), identity.person])
+       OR EXISTS(SELECT 1 FROM memory x WHERE x.media_id=m.id)
+       OR EXISTS(SELECT 1 FROM profile_photo p WHERE p.media_id=m.id))`, [assertId(id), identity.person])
     if (!r.rows.length) throw bad(404, 'Media unavailable')
     return r.rows[0]
   }
@@ -366,7 +512,8 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
   app.get('/api/media/:id/content', async (req, reply) => {
     const m = await allowedMedia(req.identity, req.params.id)
     const preview = req.query?.preview === '1' && m.thumbnail
-    const blob = await readFile(mediaFile(m.id, preview ? '.webp' : ''))
+    const blob = await readMediaBytes(m.id, preview).catch(() => null)
+    if (!blob) throw bad(404, 'Media unavailable')
     reply.header('Cache-Control', 'private, no-store')
     reply.header('X-Content-Type-Options', 'nosniff')
     reply.header('Content-Disposition', 'inline; filename="private-media"')
@@ -506,6 +653,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
       await tx.query('INSERT INTO alert_outbox(id,person,kind,ref) VALUES($1,$2,$3,$4)', [randomUUID(), other(req.identity.person), 'memory', id])
     })
     notify(other(req.identity.person), 'memories')
+    await pushTo(other(req.identity.person), { title: 'Our Little Universe', body: `${req.identity.person === 'miles' ? 'Miles' : 'Yun'} kept a memory`, url: '/#memories' })
     return { id }
   })
   app.delete('/api/memories/:id', async req => {
@@ -550,7 +698,7 @@ export async function makeApp({ dataDir = resolve('.local-data'), origin = proce
     for (const item of assets.rows) {
       total += item.bytes
       if (total > 32 * 1024 * 1024) throw bad(413, 'Local export too large; no data removed')
-      const bytes = await readFile(mediaFile(item.id))
+      const bytes = await readMediaBytes(item.id, false)
       if (digest(bytes) !== item.digest) throw bad(500, 'Original integrity failure')
       const file = `media/${item.id}`
       entries[file] = new Uint8Array(bytes)

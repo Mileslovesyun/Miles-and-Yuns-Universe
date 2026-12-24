@@ -1,5 +1,9 @@
 # Phase II — Release 1 local implementation
 
+24 December 2026 · Profile photos can be set from the M/Y top button. In-app toasts appear for the partner’s chat messages and memories. Web Push is added for closed-app alerts, with generic text only. Push send is awaited before the response, logout clears subscriptions, and TTL is one day. `npm test` 5/5 and build passed. Local preview showed the profile dialog, a message toast and a memory toast. Independent visual recheck PASS; technical code recheck PASS. Xiaomi closed-app delivery, VAPID keys on Vercel, and live redeploy remain NOT VERIFIED.
+
+24 December 2026 · Character V2 is saved privately and is not in the world. Live models remain V1. Memories and Chat pictures failed on the live site because uploads were stored only on temporary disk. New uploads now keep bytes in the database. `npm test` 5/5 and `npm run build` passed. Local preview showed a Memories picture and a Chat picture. Independent visual PASS for that local preview; technical code recheck PASS. The two pictures already on the live site cannot be recovered and must be uploaded again after deploy. Live redeploy of this fix is NOT VERIFIED until the owner asks to publish it.
+
 24 December 2026 · Owner reopened character modeling for Yun and Miles. Character V1 (BLOCK-03 with WALK-01) is frozen; way back and evidence in `CHARACTERS.md`. V2 direction awaits the owner. The live site on Vercel and Supabase still serves V1. Two-device shared walk on the live site is NOT VERIFIED.
 
 23 December 2026 · Local API now uses the free Supabase project through the session pooler. Direct database host is IPv6-only on this network. Existing synthetic Chat and Memories rows were copied. Tests remain on isolated PGlite. Media files stay on local disk.

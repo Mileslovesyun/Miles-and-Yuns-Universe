@@ -1,10 +1,12 @@
 import {useEffect,useRef,useState} from 'react'
 import './characters.css'
 
-export function Portrait({id}:{id:'yun'|'miles'}){
+export function Portrait({id, mediaId}:{id:'yun'|'miles', mediaId?: string | null}){
   const [failed,setFailed]=useState(false)
   const name=id==='yun'?'Yun':'Miles'
-  return failed?<span className="avatar">{name[0]}</span>:<img className="portrait" src={`/api/characters/${id}`} alt={name} onError={()=>setFailed(true)}/>
+  useEffect(()=>{ setFailed(false) }, [id, mediaId])
+  const src = mediaId ? `/api/media/${encodeURIComponent(mediaId)}/content?preview=1` : `/api/characters/${id}`
+  return failed?<span className="avatar">{name[0]}</span>:<img className="portrait" src={src} alt={name} onError={()=>setFailed(true)}/>
 }
 
 function Study({zh}:{zh:boolean}){

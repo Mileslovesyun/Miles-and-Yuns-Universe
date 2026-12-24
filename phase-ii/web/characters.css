@@ -25,7 +25,7 @@
 .museum-frames article,.writing-grid article{border:1px solid #e4ddd2;border-radius:8px;padding:14px;background:#fff}
 .memory-tabs{display:flex;gap:8px;margin-bottom:18px}
 .memory-tabs button[aria-pressed=true]{background:#17283f;color:#fff}
-.portrait{display:block;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #e4c9a5}
+.portrait{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #e4c9a5}
 .top-actions .portrait{width:34px;height:34px}
 .characters{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:26px}
 .characters h2{font-size:2rem;margin:12px 0}

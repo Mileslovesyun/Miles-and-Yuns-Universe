@@ -27,18 +27,44 @@ const sampleStickers = [
   ['Missing you', '💌 Missing you'],
   ['Virtual hug', '🫂 A hug for you'],
 ]
+function fileMime(file: File) {
+  if (file.type) return file.type
+  const name = file.name.toLowerCase()
+  if (name.endsWith('.jpg') || name.endsWith('.jpeg')) return 'image/jpeg'
+  if (name.endsWith('.png')) return 'image/png'
+  if (name.endsWith('.webp')) return 'image/webp'
+  if (name.endsWith('.mp4')) return 'video/mp4'
+  if (name.endsWith('.mov')) return 'video/quicktime'
+  if (name.endsWith('.webm')) return 'audio/webm'
+  return ''
+}
 async function upload(file: File, uploadKey: string = crypto.randomUUID(), signal?: AbortSignal) {
   if (file.size > 8 * 1024 * 1024) throw new Error('The local sample limit is 8 MB.')
-  const bytes = await file.arrayBuffer()
-  if (signal?.aborted) throw new Error('Upload cancelled')
-  const data = btoa(Array.from(new Uint8Array(bytes), byte => String.fromCharCode(byte)).join(''))
-  if (signal?.aborted) throw new Error('Upload cancelled')
-  return api<{ id: string }> ('media', 'POST', { name: file.name, mime: file.type, data, uploadKey }, signal)
+  const mime = fileMime(file)
+  const chunk = 512 * 1024
+  const total = Math.max(1, Math.ceil(file.size / chunk))
+  for (let index = 0; index < total; index++) {
+    const bytes = new Uint8Array(await file.slice(index * chunk, (index + 1) * chunk).arrayBuffer())
+    if (signal?.aborted) throw new Error('Upload cancelled')
+    const data = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''))
+    await api('media/parts', 'POST', { name: file.name, mime, data, uploadKey, index, total, bytes: file.size }, signal)
+  }
+  return api<{ id: string }>('media/complete', 'POST', { name: file.name, mime, uploadKey, total, bytes: file.size }, signal)
 }
 function Media({ id, kind, preview = true }: { id: string; kind?: string; preview?: boolean }) {
+  const [resolved, setResolved] = useState(kind || '')
+  useEffect(() => {
+    if (kind) { setResolved(kind); return }
+    let live = true
+    api<{ mime: string }>(`media/${encodeURIComponent(id)}`).then(media => {
+      if (!live) return
+      setResolved(media.mime.startsWith('video/') ? 'video' : media.mime.startsWith('audio/') ? 'voice' : 'image')
+    }).catch(() => { if (live) setResolved('image') })
+    return () => { live = false }
+  }, [id, kind])
   const url = `/api/media/${encodeURIComponent(id)}/content${preview ? '?preview=1' : ''}`
-  if (kind === 'voice') return <audio controls preload="none" src={`/api/media/${id}/content`} />
-  if (kind === 'video') return <video controls preload="none" src={`/api/media/${id}/content`} />
+  if (resolved === 'voice') return <audio controls preload="none" src={`/api/media/${id}/content`} />
+  if (resolved === 'video') return <video controls preload="none" src={`/api/media/${id}/content`} />
   return <a href={`/api/media/${id}/content`} target="_blank" rel="noreferrer"><img loading="lazy" src={url} alt="Shared moment" /></a>
 }
 
@@ -94,6 +120,13 @@ export default function App() {
   const [memoryPending, setMemoryPending] = useState(false)
   const [alerts, setAlerts] = useState(0)
   const [partnerTyping, setPartnerTyping] = useState(false)
+  const [profiles, setProfiles] = useState<{ miles: string | null; yun: string | null }>({ miles: null, yun: null })
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [profileBusy, setProfileBusy] = useState(false)
+  const [toast, setToast] = useState<{ title: string; body: string; page: Page } | null>(null)
+  const [pushNote, setPushNote] = useState('')
+  const knownAlerts = useRef(new Set<string>())
+  const alertsPrimed = useRef(false)
   const identityRevision = useRef(0)
   const clearPrivateState = () => {
     identityRevision.current++
@@ -112,6 +145,8 @@ export default function App() {
     setSourceSeq(null); setMemoryPending(false); setMemorySearch(''); setSearch('')
     setMessages([]); setMemories([]); setAlbums([]); setFrames([]); setDiaries([]); setLetters([]); setCapsules([]); setNoteTitle(''); setNoteBody(''); setReads({}); setDevices([])
     setAlerts(0); setPartnerTyping(false); setError('')
+    setProfiles({ miles: null, yun: null }); setProfileOpen(false); setToast(null); setPushNote('')
+    knownAlerts.current = new Set(); alertsPrimed.current = false
   }
   useEffect(() => {
     if (!mediaPreview) { setFilePreviewUrl(''); return }
@@ -122,13 +157,29 @@ export default function App() {
 
   const refresh = async () => {
     const revision = identityRevision.current
-    const [next, mem, groups, nextFrames, nextDiaries, nextLetters, nextCapsules, read, gear, notices, hidden] = await Promise.all([
+    const [next, mem, groups, nextFrames, nextDiaries, nextLetters, nextCapsules, read, gear, notices, hidden, nextProfiles] = await Promise.all([
       api<Message[]>('messages'), api<Memory[]>('memories'), api<Album[]>('albums'),
       api<typeof frames>('frames'), api<typeof diaries>('diaries'), api<typeof letters>('letters'), api<typeof capsules>('capsules'),
       api<Record<string, number>>('read'), api<typeof devices>('devices'),
-      api<{ id: string }[]>('alerts'), api<number[]>('hidden'),
+      api<{ id: string; kind: string }[]>('alerts'), api<number[]>('hidden'),
+      api<{ miles: string | null; yun: string | null }>('profile'),
     ])
     if (revision !== identityRevision.current) return
+    setProfiles(nextProfiles)
+    if (!alertsPrimed.current) {
+      notices.forEach(item => knownAlerts.current.add(item.id))
+      alertsPrimed.current = true
+    } else {
+      const fresh = notices.filter(item => !knownAlerts.current.has(item.id) && (item.kind === 'message' || item.kind === 'memory'))
+      notices.forEach(item => knownAlerts.current.add(item.id))
+      const item = fresh[0]
+      if (item && identity) {
+        const who = identity.person === 'miles' ? 'Yun' : 'Miles'
+        setToast(item.kind === 'memory'
+          ? { title: `${who} kept a memory`, body: 'Open Memories to see it.', page: 'Memories' }
+          : { title: `${who} sent a message`, body: 'Open Chat to read it.', page: 'Chat' })
+      }
+    }
     setMessages(previous => {
       const all = new Map([...previous, ...next].map(item => [item.seq, item]))
       return [...all.values()].filter(item => !hidden.includes(item.seq)).sort((a, b) => a.seq - b.seq)
@@ -152,7 +203,8 @@ export default function App() {
     socket.current = connection
     const onFocus = () => refresh().catch(() => {})
     addEventListener('focus', onFocus)
-    return () => { connection.disconnect(); socket.current = null; removeEventListener('focus', onFocus) }
+    const poll = setInterval(() => refresh().catch(() => {}), 4000)
+    return () => { connection.disconnect(); socket.current = null; removeEventListener('focus', onFocus); clearInterval(poll) }
   }, [identity?.deviceId])
   useEffect(() => {
     if (!identity || page !== 'Chat' || !messages.length) return
@@ -211,7 +263,8 @@ export default function App() {
         const uploaded = await upload(file, attempt.uploadKey, controller.signal)
         if (revision !== identityRevision.current) return
         attempt.mediaId = uploaded.id
-        attempt.kind = kind !== 'text' ? kind : file.type.startsWith('image/') ? 'image' : file.type.startsWith('video/') ? 'video' : 'file'
+        const mime = fileMime(file)
+        attempt.kind = kind !== 'text' ? kind : mime.startsWith('image/') ? 'image' : mime.startsWith('video/') ? 'video' : 'file'
       }
       if (revision !== identityRevision.current) return
       await api('messages', 'POST', {
@@ -311,10 +364,11 @@ export default function App() {
     </aside>
     <div className="main-column">
       <header className="topbar"><div className="breadcrumbs">OUR LITTLE UNIVERSE <span>/</span> <b>{t[page]}</b></div>
-        <div className="top-actions"><button title={t.Us} onClick={()=>select('Us')}><Portrait id={identity.person}/></button>
+        <div className="top-actions"><button title="Profile photo" aria-label="Set profile photo" onClick={() => setProfileOpen(true)}><Portrait id={identity.person} mediaId={profiles[identity.person]}/></button>
           <button aria-label="Switch language" onClick={() => setLanguage(language === 'en' ? 'zh' : 'en')}>{language === 'en' ? '中文' : 'EN'}</button></div>
       </header>
       {error && <div className="global-error" role="alert">{error}<button onClick={() => setError('')}>×</button></div>}
+      {toast && <div className="toast" role="status"><div><b>{toast.title}</b><p>{toast.body}</p></div><button className="outline" onClick={() => { select(toast.page); setToast(null) }}>Open</button><button aria-label="Dismiss notification" onClick={() => setToast(null)}>×</button></div>}
       {page === 'Home' && <main className="home">
         <span className="eyebrow">A PLACE BETWEEN SHENZHEN & CHONGQING</span>
         <h1>Somewhere between<br /><em>here and there,</em><br />there is us.</h1>
@@ -325,7 +379,7 @@ export default function App() {
         <div className="home-stars" aria-hidden>✧　　✦　　　　　·　　　　✧　　　　　·　　✦</div>
       </main>}
       {page === 'Chat' && <main className="chat-page">
-        <div className="chat-head"><Portrait id={identity.person === 'miles' ? 'yun' : 'miles'}/>
+        <div className="chat-head"><Portrait id={identity.person === 'miles' ? 'yun' : 'miles'} mediaId={profiles[identity.person === 'miles' ? 'yun' : 'miles']}/>
           <div><h1>{identity.person === 'miles' ? 'Yun' : 'Miles'}</h1><span>One conversation, kept close.</span></div>
           <label className="search"><span aria-hidden>⌕</span><input aria-label="Search conversation" placeholder="Search messages" value={search} onChange={e => setSearch(e.target.value)} /></label>
         </div>
@@ -372,7 +426,8 @@ export default function App() {
           {mediaPreview && <div className="attachment-preview">
             {mediaPreview.name} ({(mediaPreview.size / 1024).toFixed(0)} KB)
             {mediaPreview.type.startsWith('audio/') && <audio controls src={filePreviewUrl} />}
-            {mediaPreview.type.startsWith('image/') && <img alt="Unsent preview" src={filePreviewUrl} />}
+            {fileMime(mediaPreview).startsWith('image/') && <img alt="Unsent preview" src={filePreviewUrl} />}
+            {fileMime(mediaPreview).startsWith('video/') && <video controls src={filePreviewUrl} />}
             <button disabled={pending} onClick={() => { setMediaPreview(null); pendingAttempt.current = null; setRetryAvailable(false) }}>Remove</button></div>}
           {retryAvailable && <div className="retry"><span>Delivery uncertain; retry uses the same message ID.</span><button disabled={pending} onClick={() => void send()}>Retry</button><button disabled={pending} onClick={() => { pendingAttempt.current = null; setRetryAvailable(false) }}>Discard retry</button></div>}
           {stickersOpen && <div className="stickers" aria-label="Text sticker placeholders">
@@ -381,7 +436,7 @@ export default function App() {
             }}>{sticker}</button>)}
             <small>Character sticker artwork awaits Miles and Yun’s approval.</small>
           </div>}
-          <div className="composer-row"><label className="attach">+<span className="sr-only">Attach file</span><input type="file" disabled={pending} accept="image/png,image/jpeg,image/webp,video/mp4,audio/webm" onChange={e => {
+          <div className="composer-row"><label className="attach">+<span className="sr-only">Attach file</span><input type="file" disabled={pending} accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,audio/webm" onChange={e => {
             pendingAttempt.current = null; setRetryAvailable(false); setMediaPreview(e.target.files?.[0] || null)
           }} /></label>
             <button className="voice" disabled={pending} title="Add emoji" onClick={() => setDraft(value => value + ' ♥')}>☺</button>
@@ -392,7 +447,7 @@ export default function App() {
               onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) { e.preventDefault(); void send() } }} />
             <button className="voice" disabled={pending} title={recording ? 'Finish voice note' : 'Record voice note'} onClick={recording ? endRecord : startRecord}>{recording ? '■' : '◉'}</button>
             <button className="primary" disabled={pending || (!draft.trim() && !mediaPreview)} onClick={() => void send()}>{pending ? '…' : t.send} ↗</button></div>
-          <small>Enter to send · Shift+Enter for a new line · This local preview cannot send push alerts.</small>
+          <small>Enter to send · Shift+Enter for a new line</small>
         </div>
       </main>}
       {page === 'Memories' && <main className="memories-page">
@@ -459,6 +514,27 @@ export default function App() {
       </main>}
       {page === 'Us' && <main className="us-page"><div className="section-top"><div><span className="eyebrow">TWO PEOPLE, ONE HOME</span><h1>Us</h1><p>Signed in as {identity.person === 'miles' ? 'Miles' : 'Yun'}.</p></div></div>
         <Characters zh={language==='zh'}/>
+        <section><h2>Profile photo</h2><p>Tap the M or Y picture at the top to change your photo.</p>
+          <button className="outline" onClick={() => setProfileOpen(true)}>Change profile photo</button></section>
+        <section><h2>Phone notifications</h2><p>Allow notifications on this phone so a message or memory can appear even when the app is closed. Xiaomi may still delay them unless Autostart is on and battery is set to No restrictions.</p>
+          <button className="outline" onClick={() => perform(async () => {
+            if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+              setPushNote('This browser cannot receive closed-app notifications.')
+              return
+            }
+            const permission = await Notification.requestPermission()
+            if (permission !== 'granted') { setPushNote('Notifications are blocked. Allow them in the phone settings for this app.'); return }
+            const registration = await navigator.serviceWorker.ready
+            const { publicKey } = await api<{ publicKey: string | null }>('push/key')
+            if (!publicKey) { setPushNote('Closed-app notifications are not configured on this server yet.'); return }
+            const padding = '='.repeat((4 - publicKey.length % 4) % 4)
+            const raw = atob((publicKey + padding).replace(/-/g, '+').replace(/_/g, '/'))
+            const key = Uint8Array.from(raw, char => char.charCodeAt(0))
+            const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+            await api('push/subscribe', 'POST', subscription.toJSON())
+            setPushNote('Notifications are on for this phone.')
+          })}>Enable notifications</button>
+          {pushNote && <p>{pushNote}</p>}</section>
         <section><h2>Trusted local sessions</h2><p>These are synthetic test accounts. Real account recovery remains a later security decision.</p>
           {devices.map(device => <div className="device" key={device.id}><span>{device.label} {device.id === identity.deviceId && '(this browser)'}</span><button onClick={async () => {
             try {
@@ -484,10 +560,37 @@ export default function App() {
             }
           })}>Download synthetic archive</button></section>
         <button className="outline" onClick={async () => {
-          try { await api('logout', 'POST') } catch (e) { setError(e instanceof Error ? e.message : 'Sign out failed'); return }
+          try {
+            const registration = await navigator.serviceWorker?.getRegistration()
+            const subscription = await registration?.pushManager.getSubscription()
+            if (subscription) {
+              await api('push/unsubscribe', 'POST', { endpoint: subscription.endpoint }).catch(() => {})
+              await subscription.unsubscribe().catch(() => {})
+            }
+            await api('logout', 'POST')
+          } catch (e) { setError(e instanceof Error ? e.message : 'Sign out failed'); return }
           clearPrivateState(); setIdentity(null)
         }}>{t.logout}</button>
       </main>}
+      {profileOpen && <div className="dialog-backdrop"><form className="memory-dialog" onSubmit={async e => {
+        e.preventDefault()
+        const file = (e.currentTarget.elements.namedItem('photo') as HTMLInputElement).files?.[0]
+        if (!file) return
+        setProfileBusy(true)
+        await perform(async () => {
+          const uploaded = await upload(file)
+          await api('profile/photo', 'POST', { mediaId: uploaded.id })
+          setProfileOpen(false)
+          await refresh()
+        })
+        setProfileBusy(false)
+      }}>
+        <div className="dialog-title"><h2>Profile photo</h2><button type="button" onClick={() => setProfileOpen(false)}>×</button></div>
+        <div className="profile-preview"><Portrait id={identity.person} mediaId={profiles[identity.person]} /></div>
+        <label>Choose a photo<input name="photo" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+        <button className="primary" disabled={profileBusy}>{profileBusy ? 'Saving…' : 'Save photo'}</button>
+        {profiles[identity.person] && <button type="button" className="outline" onClick={() => perform(async () => { await api('profile/photo', 'POST', { mediaId: null }); await refresh() })}>Remove photo</button>}
+      </form></div>}
     </div>
     <nav className="mobile-nav" aria-label="Mobile navigation">{pages.map((item, index) =>
       <button key={item} className={page === item ? 'current' : ''} onClick={() => select(item)}><span aria-hidden>{['⌂', '✧', '✉', '▧', '♡'][index]}</span>{t[item]}</button>)}</nav>

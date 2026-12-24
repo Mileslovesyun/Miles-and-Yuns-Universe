@@ -1,0 +1,36 @@
+{
+  "version": "v2",
+  "savedAt": "2026-12-24T09:39:22.825Z",
+  "runtime": {
+    "miles-block": "miles-block.glb",
+    "yun-block": "yun-block.glb"
+  },
+  "note": "Study only. The world and Us preview continue to use Character V1.",
+  "files": [
+    {
+      "name": "yun-v2.glb",
+      "bytes": 1846756,
+      "sha256": "130aeef8848314179c3b7ea8634c250dabd0b90da806bef2ea1bded8a82a339e"
+    },
+    {
+      "name": "miles-v2.glb",
+      "bytes": 1643796,
+      "sha256": "5d3e08963c6f20a35dbbf5f762d5914305c088157b3158dc7f47afa649b2b318"
+    },
+    {
+      "name": "pair-v2.blend",
+      "bytes": 9028156,
+      "sha256": "c3217414beb005f62ba5e5b27dcec7cbc8c3f777804603b44f01a8633c4ca5e6"
+    }
+  ],
+  "sources": [
+    {
+      "name": "art/scripts/characters_v2.py",
+      "sha256": "1490d97563f1622a42dc6190b771cf3326213636240ab3c2d96bf1a496309b8e"
+    },
+    {
+      "name": "scripts/model-v2.mjs",
+      "sha256": "39538e3bcc0608c916b29a8250b4fff06e565ec2d793721cd03742cec021c7e9"
+    }
+  ]
+}

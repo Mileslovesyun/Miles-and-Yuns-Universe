@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, rm, readFile, cp } from 'node:fs/promises'
+import { mkdtemp, rm, readFile, cp, unlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
@@ -97,6 +97,38 @@ test('synthetic identity, ordered persistence, media access and recovery copy', 
     assert.equal((await request(yun, `/api/media/${mediaId}/content`, 'GET')).statusCode, 200)
     assert.equal((await request(yun, `/api/media/${mediaId}/content`, 'GET')).rawPayload.length, png.length)
     assert.equal((await request(yun, `/api/media/${mediaId}/content`, 'GET')).headers['cache-control'], 'private, no-store')
+    await unlink(join(dataDir, 'media', mediaId))
+    await unlink(join(dataDir, 'media', mediaId + '.webp'))
+    const kept = await request(yun, `/api/media/${mediaId}/content?preview=1`, 'GET')
+    assert.equal(kept.statusCode, 200, 'preview survives missing disk files')
+    assert.equal(kept.headers['content-type'], 'image/webp')
+    const original = await request(yun, `/api/media/${mediaId}/content`, 'GET')
+    assert.equal(original.statusCode, 200, 'original survives missing disk files')
+    assert.equal(original.rawPayload.length, png.length)
+    const partKey = randomUUID()
+    const part = await request(miles, '/api/media/parts', 'POST', {
+      name: 'chunk.png', mime: 'image/png', data: png.toString('base64'), uploadKey: partKey, index: 0, total: 1, bytes: png.length
+    })
+    assert.equal(part.statusCode, 200, part.body)
+    const finished = await request(miles, '/api/media/complete', 'POST', {
+      name: 'chunk.png', mime: 'image/png', uploadKey: partKey, total: 1, bytes: png.length
+    })
+    assert.equal(finished.statusCode, 200, finished.body)
+    const mp4 = Buffer.alloc(32); mp4.write('xxxxftypisom')
+    const videoKey = randomUUID()
+    assert.equal((await request(miles, '/api/media/parts', 'POST', {
+      name: 'clip.mp4', mime: 'video/mp4', data: mp4.toString('base64'), uploadKey: videoKey, index: 0, total: 1, bytes: mp4.length
+    })).statusCode, 200)
+    const video = await request(miles, '/api/media/complete', 'POST', {
+      name: 'clip.mp4', mime: 'video/mp4', uploadKey: videoKey, total: 1, bytes: mp4.length
+    })
+    assert.equal(video.statusCode, 200, video.body)
+    const videoMsg = await request(miles, '/api/messages', 'POST', { clientId: randomUUID(), kind: 'video', body: '', mediaId: video.json().id })
+    assert.equal(videoMsg.statusCode, 200, videoMsg.body)
+    const played = await request(yun, `/api/media/${video.json().id}/content`, 'GET')
+    assert.equal(played.statusCode, 200)
+    assert.equal(played.headers['content-type'], 'video/mp4')
+    assert.equal(played.rawPayload.length, mp4.length)
     const partial = await instance.app.inject({ method: 'GET', url: `/api/media/${mediaId}/content`,
       headers: { host: '127.0.0.1:4174', cookie: yun, range: 'bytes=0-7' } })
     assert.equal(partial.statusCode, 206)
@@ -113,7 +145,7 @@ test('synthetic identity, ordered persistence, media access and recovery copy', 
     assert.equal(exportZip.statusCode, 200)
     const archived = unzipSync(new Uint8Array(exportZip.rawPayload))
     assert.equal(digest(archived[`media/${mediaId}`]), digest(png), 'offline export preserved original bytes')
-    assert.equal(JSON.parse(Buffer.from(archived['manifest.json']).toString()).media[0].sha256, digest(png))
+    assert.equal(JSON.parse(Buffer.from(archived['manifest.json']).toString()).media.find(item => item.id === mediaId).sha256, digest(png))
     const album = await request(miles, '/api/albums', 'POST', { title: 'A private winter' })
     assert.equal(album.statusCode, 200)
     const joint = await request(yun, '/api/memories', 'POST', {
@@ -122,23 +154,34 @@ test('synthetic identity, ordered persistence, media access and recovery copy', 
     assert.equal(joint.statusCode, 200)
     assert.equal((await request(miles, `/api/memories/${joint.json().id}`, 'DELETE')).statusCode, 404)
     assert.equal((await request(miles, '/api/alerts')).json().length >= 1, true)
+    const portrait = await request(miles, '/api/media', 'POST', { name: 'face.png', mime: 'image/png', data: png.toString('base64') })
+    assert.equal(portrait.statusCode, 200, portrait.body)
+    assert.equal((await request(miles, '/api/profile/photo', 'POST', { mediaId: portrait.json().id })).statusCode, 200)
+    assert.equal((await request(yun, '/api/profile')).json().miles, portrait.json().id)
+    assert.equal((await request(yun, `/api/media/${portrait.json().id}/content?preview=1`)).statusCode, 200)
+    assert.equal((await request(yun, '/api/push/key')).json().publicKey.length > 20, true)
+    assert.equal((await request(yun, '/api/push/subscribe', 'POST', { endpoint: 'https://push.example/sub', keys: { p256dh: 'abc', auth: 'def' } })).statusCode, 200)
+    assert.equal((await instance.db.query('SELECT count(*)::int AS n FROM push_subscription WHERE person=$1', ['yun'])).rows[0].n, 1)
+    assert.equal((await request(yun, '/api/logout', 'POST')).statusCode, 200)
+    assert.equal((await instance.db.query('SELECT count(*)::int AS n FROM push_subscription WHERE person=$1', ['yun'])).rows[0].n, 0)
+    yun = await login('yun')
     const devices = (await request(miles, '/api/devices')).json()
     assert.equal(devices.length, 1)
     assert.equal((await request(yun, `/api/devices/${devices[0].id}`, 'DELETE')).statusCode, 404)
     await instance.app.close()
     instance = await makeApp({ dataDir })
-    assert.equal((await request(miles, '/api/messages')).json().length, 3, 'restart kept messages')
+    assert.equal((await request(miles, '/api/messages')).json().length, 4, 'restart kept messages')
     assert.equal((await request(yun, '/api/memories')).json().length, 2, 'restart kept memories')
     await instance.app.close()
     instance = null
     await cp(dataDir, join(root, 'restore'), { recursive: true })
     instance = await makeApp({ dataDir: join(root, 'restore') })
-    assert.equal((await request(yun, '/api/messages')).json().length, 3)
-    assert.equal(digest(await readFile(join(root, 'restore', 'media', mediaId))), digest(png))
+    assert.equal((await request(yun, '/api/messages')).json().length, 4)
+    assert.equal((await request(yun, `/api/media/${mediaId}/content`, 'GET')).rawPayload.length, png.length, 'restore kept media bytes')
     await request(yun, '/api/messages/1/bookmark', 'POST', { hidden: true })
     assert.deepEqual((await request(yun, '/api/hidden')).json(), [1])
-    assert.equal((await request(yun, '/api/messages')).json().length, 2)
-    assert.equal((await request(miles, '/api/messages')).json().length, 3)
+    assert.equal((await request(yun, '/api/messages')).json().length, 3)
+    assert.equal((await request(miles, '/api/messages')).json().length, 4)
     await request(miles, `/api/devices/${devices[0].id}`, 'DELETE')
     assert.equal((await request(miles, '/api/messages')).statusCode, 401)
     assert.equal((await request(yun, '/api/messages')).statusCode, 200)
