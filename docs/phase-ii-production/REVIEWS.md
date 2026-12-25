@@ -2,6 +2,12 @@
 
 Both reviewers were inspection-only. Neither implemented fixes or independently ran the test suite. A verdict applies only to reviewed scope; a build never substitutes for an image or a real device.
 
+## 25 December 2026 — Hobby function-limit deploy fix
+
+Visual reviewer **PASS** for this routing-only change: UI, CSS, characters and world files were unchanged, and Character V2 stayed out of the world. Live visual recheck of the unpublished fix is **NOT VERIFIED**. The previous live deploy still shows broken Chat and Memories pictures.
+
+Technical reviewer first found that nested live `/api` paths already 404 on Vercel, so deleting the extra function files alone would not restore media, profile or push. After the rewrite and path-recovery corrections, the technical recheck found **no remaining code major**. Independent `npm test` 8/8 and `npm run build` passed. Hobby redeploy and live nested-route restoration remain **NOT VERIFIED** until publish.
+
 ## G — technical
 
 Initial verdict **REVISION REQUIRED**: `phase-ii/server/app.mjs` permitted queries to overlap transactions; media row preceded its file; `web/App.tsx` recreated client IDs after uncertain sends; Socket.IO events were not reauthorized after session expiry. After lead corrections, G found a stale attachment/retry race, then an in-flight draft/discard race. Lead serialized every query and transaction on PGlite's single connection; reversed file/metadata publication, added an idempotent owner/upload key and a foreign key; rechecked socket membership before typing/outbound; guarded sends with stable IDs and a synchronous in-flight lock and fenced retry controls. G's last **scoped PASS on code inspection** found no remaining critical/major in these investigated paths. G did not run tests; `tests/local.test.mjs` contains independent lead-run rollback, FK, upload retry and expired socket checks.

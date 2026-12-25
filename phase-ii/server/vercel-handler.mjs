@@ -6,18 +6,32 @@ function origin() {
   return 'http://127.0.0.1:5174'
 }
 
-function requestUrl(req) {
-  const search = req.url?.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''
-  const original = [req.headers['x-forwarded-uri'], req.headers['x-invoke-path'], req.url]
-    .map(value => String(value || '').split('?')[0])
-    .find(value => /^\/api\/(?!\[\.\.\.path\])/.test(value))
-  if (original) return original + search
-  const raw = req.query?.path
-  const parts = (Array.isArray(raw) ? raw : String(raw || '').split('/')).filter(Boolean)
+function searchWithoutPath(search) {
+  const params = new URLSearchParams(String(search || '').replace(/^\?/, ''))
+  params.delete('path')
+  const text = params.toString()
+  return text ? `?${text}` : ''
+}
+
+export function requestUrl(req) {
+  const candidates = [req.headers['x-forwarded-uri'], req.headers['x-invoke-path'], req.url]
+    .map(value => String(value || ''))
+  const original = candidates.find(value => {
+    const path = value.split('?')[0]
+    return /^\/api\/(?!\[\.\.\.path\])/.test(path) && path !== '/api/index' && path !== '/api/index.mjs'
+  })
+  const search = searchWithoutPath(
+    (original?.includes('?') ? original.slice(original.indexOf('?')) : '')
+    || (req.url?.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')
+  )
+  if (original) return original.split('?')[0] + search
+  const raw = req.query?.path || new URLSearchParams(String(req.url || '').split('?')[1] || '').get('path')
+  const decoded = Array.isArray(raw) ? raw.join('/') : (() => { try { return decodeURIComponent(String(raw || '')) } catch { return String(raw || '') } })()
+  const parts = decoded.split('/').filter(Boolean)
   const trimmed = parts[0] === 'api' ? parts.slice(1) : parts
   if (trimmed.length) return `/api/${trimmed.join('/')}${search}`
   const url = req.url || '/api'
-  return url.startsWith('/api') ? url : `/api${url.startsWith('/') ? url : `/${url}`}`
+  return url.startsWith('/api') ? url.split('?')[0] + search : `/api${url.startsWith('/') ? url : `/${url}`}`
 }
 
 function sendJson(res, status, body) {
